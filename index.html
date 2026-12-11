@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kryštofův trénink</title>
-<meta name="claude:search" content="Hravá fotbalová tréninková aplikace pro děti: trénink dne, který se každý den skládá z jiných cviků, vlastní trénink s nastavitelnou délkou a obtížností, animovaný hráč s rozfázováním pohybu a tipy na techniku, běžecká abeceda, a krátké 5–10minutové tréninky doma (žebřík, kužely, švihadlo, doteky s míčem) a na zahradě (sprinty, střelba na bránu, kličky, žonglování). Odpočet, hlasové pokyny v češtině, animovaný panáček, který předvádí každý cvik, a odkazy na videa. Body, levely, série dní a odznaky jako ve hře, na pozadí fotbalového hřiště se světelnou tabulí.">
+<meta name="claude:search" content="Hravá fotbalová tréninková aplikace pro děti: trénink dne, který se každý den skládá z jiných cviků, vlastní trénink s nastavitelnou délkou a obtížností, velký animovaný hráč s kamerou, rozfázováním pohybu a tipy na techniku, běžecká abeceda, a krátké 5–10minutové tréninky doma (žebřík, kužely, švihadlo, doteky s míčem) a na zahradě (sprinty, střelba na bránu, kličky, žonglování). Odpočet, hlasové pokyny v češtině, animovaný panáček, který předvádí každý cvik, a odkazy na videa. Body, levely, série dní a odznaky jako ve hře, na pozadí fotbalového hřiště se světelnou tabulí.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -109,7 +109,7 @@ main{padding:22px max(4vw,16px) 60px}
 .sheet h2{font-size:34px}
 .steps{list-style:none;padding:0;margin:14px 0}
 .steps li{display:grid;grid-template-columns:44px 96px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);align-items:center}
-.mini{background:var(--pitch);border-radius:10px;height:58px;display:block;overflow:hidden}
+.mini{background:var(--pitch);border-radius:10px;height:68px;display:block;overflow:hidden}
 .mini svg{width:100%;height:100%;display:block}
 @media(max-width:480px){.steps li{grid-template-columns:40px 72px minmax(0,1fr)}.steps li a{grid-column:3}.mini{height:44px}}
 .steps li.r{color:var(--mut);font-size:14px}
@@ -126,8 +126,8 @@ main{padding:22px max(4vw,16px) 60px}
 .segs i.d{background:var(--yel)}
 .segs i.c{background:#fff}
 .rhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-weight:800}
-.rbody{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 28px;align-items:center;max-width:1100px;width:100%;margin:10px auto}
-.ring{position:relative;width:min(100%,340px);aspect-ratio:1;margin:0 auto}
+.rbody{flex:1;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.25fr);gap:18px 28px;align-items:center;max-width:1100px;width:100%;margin:10px auto}
+.ring{position:relative;width:min(100%,300px);aspect-ratio:1;margin:0 auto}
 .ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .ring .num{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(72px,16vw,120px) "Baloo 2";font-variant-numeric:tabular-nums}
 .call{position:absolute;inset:18%;border-radius:50%;display:none;place-items:center;text-align:center;font:800 clamp(30px,7vw,48px) "Baloo 2";color:#10261a;animation:pop .25s}
@@ -135,14 +135,14 @@ main{padding:22px max(4vw,16px) 60px}
 @keyframes pop{from{transform:scale(.6)}to{transform:scale(1)}}
 .rname{font-size:clamp(30px,5vw,48px)}
 .rtxt{font-size:clamp(17px,2.2vw,21px);font-weight:700;margin:10px 0 12px;max-width:32em}
-.demo{background:rgba(0,0,0,.22);border-radius:16px;height:clamp(150px,26vh,240px);overflow:hidden}
+.demo{background:rgba(0,0,0,.22);border-radius:16px;height:clamp(200px,36vh,340px);overflow:hidden}
 .demo svg{width:100%;height:100%;display:block}
 .demo{position:relative}
 .slow{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.45);color:#fff;border-radius:10px;padding:8px 12px;font-weight:800;font-size:14px;min-height:40px}
 .slow[aria-pressed=true]{background:var(--yel);color:#3a2b00}
 .how{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;margin-top:10px;align-items:center}
 .phs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.ph{position:relative;background:rgba(0,0,0,.2);border-radius:10px;height:64px}
+.ph{position:relative;background:rgba(0,0,0,.2);border-radius:10px;height:80px}
 .ph svg{width:100%;height:100%;display:block}
 .ph b{position:absolute;left:6px;top:3px;font-size:13px;color:var(--yel)}
 .cues{margin:0;padding-left:18px;font-weight:700;font-size:15px}
@@ -501,24 +501,27 @@ const lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
 function figure(name,still,sp){const m=MOT[name]||MOT.jog;const fa=m.loop===false?m.frames:[...m.frames,m.frames[0]];const fr=still==null?fa:[fa[Math.min(still,fa.length-1)]];const P=fr.map(pose),d=(m.dur*(sp||1)).toFixed(2),n=fr.length;
  const ez=m.loop!==false&&n>1?` calcMode="spline" keyTimes="${fr.map((_,i)=>(i/(n-1)).toFixed(3)).join(';')}" keySplines="${Array(n-1).fill('.4 0 .6 1').join(';')}"`:'';
  const an=(at,v)=>n<2?'':`<animate attributeName="${at}" dur="${d}s" repeatCount="indefinite" values="${v.join(';')}"${ez}/>`;
- const path=(g,c,w)=>`<path d="${g(P[0])}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none">${an('d',P.map(g))}</path>`;
- const dot=(g,r,c)=>{const v=P.map(g);return`<circle r="${r}" cx="${v[0][0].toFixed(1)}" cy="${v[0][1].toFixed(1)}" fill="${c}">${an('cx',v.map(p=>p[0].toFixed(1)))}${an('cy',v.map(p=>p[1].toFixed(1)))}</circle>`};
- const leg=(k,sk,sh,shoe)=>path(p=>pd(p[k]),sk,6)+path(p=>pd([p[k][0],lerp(p[k][0],p[k][1],.55)]),sh,9)+dot(p=>p[k][2],3.8,shoe);
- const arm=(k,sk)=>path(p=>pd(p[k]),sk,5)+path(p=>pd([p[k][0],lerp(p[k][0],p[k][1],.45)]),k==='aL'?'#e0b52f':'#ffd23f',7)+dot(p=>p[k][2],2.8,sk);
- let o=`<line x1="0" y1="${GR}" x2="200" y2="${GR}" stroke="rgba(255,255,255,.3)" stroke-width="2"/>`+(m.props||'');
+ const path=(g,c,w,ol)=>{const v=P.map(g),mk=(cc,ww)=>`<path d="${v[0]}" stroke="${cc}" stroke-width="${ww}" stroke-linecap="round" stroke-linejoin="round" fill="none">${an('d',v)}</path>`;return(ol===false?'':mk('#0b2414',w+3))+mk(c,w)};
+ const dot=(g,r,c)=>{const v=P.map(g);return`<circle r="${r}" cx="${v[0][0].toFixed(1)}" cy="${v[0][1].toFixed(1)}" fill="${c}" stroke="#0b2414" stroke-width="1.5">${an('cx',v.map(p=>p[0].toFixed(1)))}${an('cy',v.map(p=>p[1].toFixed(1)))}</circle>`};
+ const leg=(k,sk,sh,shoe)=>path(p=>pd(p[k]),sk,7)+path(p=>pd([p[k][0],lerp(p[k][0],p[k][1],.55)]),sh,10,false)+dot(p=>p[k][2],4.2,shoe);
+ const arm=(k,sk)=>path(p=>pd(p[k]),sk,5.5)+path(p=>pd([p[k][0],lerp(p[k][0],p[k][1],.45)]),k==='aL'?'#e0b52f':'#ffd23f',8,false)+dot(p=>p[k][2],3,sk);
+ let o=`<line x1="-120" y1="${GR}" x2="320" y2="${GR}" stroke="rgba(255,255,255,.3)" stroke-width="2"/>`+(m.props||'');
  const sh=P.map(p=>p.hip[0].toFixed(1));o+=`<ellipse cx="${sh[0]}" cy="${GR}" rx="16" ry="3" fill="rgba(0,0,0,.25)">${an('cx',sh)}</ellipse>`;
  o+=leg('lL',SKB,SHOB,SHOEB)+arm('aL',SKB);
- o+=path(p=>pd([lerp(p.hip,p.neck,.02),lerp(p.hip,p.neck,.9)]),'#ffd23f',12)+path(p=>pd([p.hip,lerp(p.hip,p.neck,.12)]),SHO,12);
+ o+=path(p=>pd([lerp(p.hip,p.neck,.02),lerp(p.hip,p.neck,.9)]),'#ffd23f',13)+path(p=>pd([p.hip,lerp(p.hip,p.neck,.12)]),SHO,13,false);
  o+=leg('lR',SK,SHO,SHOE)+arm('aR',SK);
- o+=dot(p=>p.head,8.5,SK);
- o+=path(p=>{const[x,y]=p.head;return`M${(x-8.6).toFixed(1)},${(y-1).toFixed(1)} A8.6,8.6 0 0 1 ${(x+8.6).toFixed(1)},${(y-1).toFixed(1)}`},HAIR,4);
+ o+=dot(p=>p.head,9,SK);
+ o+=path(p=>{const[x,y]=p.head;return`M${(x-9).toFixed(1)},${(y-1).toFixed(1)} A9,9 0 0 1 ${(x+9).toFixed(1)},${(y-1).toFixed(1)}`},HAIR,4);
  if(m.rope){const rv=P.map((p,i)=>{const a=p.aL[2],b=p.aR[2];return`M${a[0].toFixed(1)},${a[1].toFixed(1)} Q${((a[0]+b[0])/2).toFixed(1)},${fr[i].rp} ${b[0].toFixed(1)},${b[1].toFixed(1)}`});o+=`<path d="${rv[0]}" stroke="#ff7a2f" stroke-width="2.5" fill="none">${an('d',rv)}</path>`}
  if(fa.some(f=>f.b)){let last=fa.find(f=>f.b).b;const all=fa.map(f=>last=f.b||last);const bs=still==null?all:[all[Math.min(still,all.length-1)]];o+=`<circle r="7" cx="${bs[0][0]}" cy="${bs[0][1]}" fill="#fff" stroke="#10261a" stroke-width="2">${an('cx',bs.map(b=>b[0]))}${an('cy',bs.map(b=>b[1]))}</circle>`}
+ const WIDE=['kick','wall','shuffle','skater'],follow=m.loop===false&&!WIDE.includes(name);
+ if(follow){const vb=P.map(p=>`${(p.hip[0]-83).toFixed(1)} 8 166 106`);o+=n>1?`<animate attributeName="viewBox" dur="${d}s" repeatCount="indefinite" values="${vb.join(';')}"/>`:'';figure.vb=vb[0]}else figure.vb=WIDE.includes(name)?'0 4 200 110':'17 8 166 106';
  return o}
+const figSvg=(name,still,sp)=>{const inner=figure(name,still,sp);return`<svg viewBox="${figure.vb}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${inner}</svg>`};
 const CUES={jog:['Lehce po špičkách','Ruce volně, lokty ohnuté','Klidně dýchej'],highknees:['Koleno do výšky pasu','Došlap na špičku pod tělo','Loket ohnutý, ruka k bradě'],buttkicks:['Pata letí k zadku','Kolena míří dolů','Rychlé krátké kroky'],sprint:['Předklon celým tělem','Silné ruce dozadu a dopředu','Došlap na přední část chodidla'],start:['Nízko, váha na přední noze','Na povel výbuch, první kroky krátké','Ruce pracují naplno'],kneel:['Přední noha pod tělem','Na povel se odraz oběma nohama','Hlava v prodloužení těla'],ladderRun:['Jedna noha do každého pole','Na špičkách, malé kroky','Ruce pracují jako při běhu'],ladderTwo:['Snožmo, nohy u sebe','Odraz z kotníků, měkký dopad','Hned další skok'],ladderSide:['Bokem, nohy na šířku boků','Dovnitř, dovnitř, ven, ven','Nedívej se pořád dolů'],shuffle:['Nízko v kolenou','Nohy se nekříží','U kuželu rychle změň směr'],jacks:['Ruce i nohy najednou','Dopad na špičky','Rychle a rytmicky'],squat:['Zadek dozadu jako na židli','Ruce švihni nahoru','Dopadni měkce do podřepu'],rope:['Malé skoky, jen pár centimetrů','Točí zápěstí, ne celé ruce','Lokty u těla'],skater:['Odraz daleko do strany','Dopad na jednu nohu a vydrž','Druhá noha jde za tělo'],toeTaps:['Jen se dotkni míče podrážkou','Na špičkách, rychle střídej','Míč stojí na místě'],inside:['Vnitřní strana nohy','Míč jen kousek mezi nohama','Malé rychlé doteky'],pullPush:['Podrážka na vršek míče','Stáhni k sobě, pošli dopředu','Stojná noha mírně pokrčená'],dribble:['Míč blízko u nohy','Dotek skoro každý krok','Hlava nahoru, koukej kolem'],slalom:['Malé doteky kolem kuželů','Používej obě strany nohy','Míč nesmí kužel shodit'],turn:['Stáhni míč podrážkou nebo vnitřkem','Otoč se celým tělem','Hned vyraz na druhou stranu'],kick:['Stojná noha vedle míče','Kotník pevně, špička dolů','Kopni nártem do středu míče'],juggle:['Kopni lehce, míč do výšky pasu','Kotník zpevněný','Dívej se na míč'],stretch:['Pomalu, bez houpání','Vydrž a dýchej','Nesmí to bolet'],ankling:['Nohy skoro rovné','Odraz jen z kotníků','Rychle a lehce'],arms:['Loket ohnutý v pravém úhlu','Ruka od kapsy k bradě','Ramena dole a uvolněná'],wallDrill:['Tělo rovné jako prkno','Koleno nahoru, špička k sobě','Rychle vyměň nohy'],fallStart:['Celé tělo padá jako strom','Nohy vyrazí až na poslední chvíli','První kroky krátké a rychlé'],aMarch:['Koleno vysoko, špička nahoru','Stojná noha natažená','Ruce jako při běhu'],bskip:['Koleno nahoru','Bérec vykopni dopředu','Stáhni nohu pod tělo jako hrábě'],bounding:['Dlouhý odraz z nohy na nohu','Koleno vysoko dopředu','Ruce pomáhají'],carioca:['Boky se točí, ramena zůstávají','Noha střídavě před a za','Na špičkách'],stepover:['Noha jde přes míč zvenku dovnitř','Rameno naznačí směr','Pak vyraz na druhou stranu'],wall:['Přihrávej vnitřní stranou','Stojná noha vedle míče','Míč zastav a hned znovu']};
-const phases=x=>{const nm=motionOf(x),m=MOT[nm]||MOT.jog,L=m.frames.length,ix=[0,1,2].map(i=>Math.round(i*(L-1)/(m.loop===false?2:3)));return`<div class="phs">${ix.map((f,i)=>`<div class="ph"><b>${i+1}</b><svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${figure(nm,f)}</svg></div>`).join('')}</div>`};
+const phases=x=>{const nm=motionOf(x),m=MOT[nm]||MOT.jog,L=m.frames.length,ix=[0,1,2].map(i=>Math.round(i*(L-1)/(m.loop===false?2:3)));return`<div class="phs">${ix.map((f,i)=>`<div class="ph"><b>${i+1}</b>${figSvg(nm,f)}</div>`).join('')}</div>`};
 const cues=x=>`<ul class="cues">${(CUES[motionOf(x)]||[]).map(c=>`<li>${c}</li>`).join('')}</ul>`;
-const demo=(x,sp)=>`<svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${figure(motionOf(x),null,sp)}</svg>`;
+const demo=(x,sp)=>figSvg(motionOf(x),null,sp);
 const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q)+'&sp=EgIYAQ%3D%3D';
 const mainKind=w=>{const c={};w.steps.forEach(s=>{if(s.k&&s.k!=='warm'&&s.k!=='stretch')c[s.k]=(c[s.k]||0)+s.s});return Object.keys(c).sort((a,b)=>c[b]-c[a])[0]||'warm'};
 
