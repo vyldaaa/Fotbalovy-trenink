@@ -4,55 +4,55 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kryštofův trénink</title>
-<meta name="claude:search" content="Hravá fotbalová tréninková aplikace pro děti: trénink dne, který se každý den skládá z jiných cviků, vlastní trénink s nastavitelnou délkou a obtížností, realisticky kreslený animovaný hráč s přirozeným pohybem a kamerou, týdenní výzvy, test reakce, rekordy, klubové modro-žluté barvy, rozfázováním pohybu a tipy na techniku, běžecká abeceda, a krátké 5–10minutové tréninky doma (žebřík, kužely, švihadlo, doteky s míčem) a na zahradě (sprinty, střelba na bránu, kličky, žonglování). Odpočet, hlasové pokyny v češtině, animovaný panáček, který předvádí každý cvik, a odkazy na videa. Body, levely, série dní a odznaky jako ve hře, na pozadí fotbalového hřiště se světelnou tabulí.">
+<meta name="claude:search" content="Hravá fotbalová tréninková aplikace pro děti: trénink dne, který se každý den skládá z jiných cviků, vlastní trénink s nastavitelnou délkou a obtížností, realisticky kreslený animovaný hráč s přirozeným pohybem a kamerou, týdenní výzvy, test reakce, rekordy, klubové modrobílé barvy, rozfázováním pohybu a tipy na techniku, běžecká abeceda, a krátké 5–10minutové tréninky doma (žebřík, kužely, švihadlo, doteky s míčem) a na zahradě (sprinty, střelba na bránu, kličky, žonglování). Odpočet, hlasové pokyny v češtině, animovaný panáček, který předvádí každý cvik, a odkazy na videa. Body, levely, série dní a odznaky jako ve hře, na pozadí fotbalového hřiště se světelnou tabulí.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion for a kid: playful, loud, clear
    IDEA a football pitch with a stadium scoreboard; workouts are match cards
    PICTURE the scoreboard (level, XP, streak, week) and in the runner a huge countdown ring with an animated drill diagram
-   COLOUR pitch green field, chalk white, scoreboard yellow, flame orange
+   COLOUR club blue and white only (SK Union Vršovice): blue stripes, white accents, navy scoreboard
    TYPE Baloo 2 display + Nunito text
    LAYOUT laptop: title + scoreboard band, tabs, card grid; phone: stacked, full-screen runner */
-:root{color-scheme:light dark;--bg:light-dark(#eef6ea,#0a1f12);--ink:light-dark(#10261a,#eaf5ec);--pitch:#23913f;--pitch2:#1c7a34;--deep:#0d3a1f;--yel:#ffd23f;--org:#ff7a2f;--card:light-dark(#fff,#122d1c);--line:light-dark(#cfe3cc,#24462f);--mut:light-dark(#4a6152,#a9c3b1)}
+:root{color-scheme:light dark;--bg:light-dark(#eef3fb,#07173a);--ink:light-dark(#0b1f45,#e9f0fb);--pitch:#1d55b3;--pitch2:#164594;--deep:#0b2a5e;--yel:#ffffff;--org:#8cc0ff;--card:light-dark(#fff,#0f2550);--line:light-dark(#cddbf0,#1f3a6b);--mut:light-dark(#475a7a,#a9bcd9)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.disp{font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;letter-spacing:.01em;line-height:1.05;margin:0}
 button{font:inherit;cursor:pointer;border:0;color:inherit}
-button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-.top{background:#1a4a9c repeating-linear-gradient(90deg,#1a4a9c 0 64px,#1d55b3 64px 128px);border-bottom:6px solid #ffd23f;color:#fff;padding:22px max(4vw,16px) 26px;position:relative;overflow:hidden}
+button:focus-visible,a:focus-visible{outline:3px solid #3f86ff;outline-offset:2px}
+.top{background:#1a4a9c repeating-linear-gradient(90deg,#1a4a9c 0 64px,#1d55b3 64px 128px);border-bottom:6px solid #fff;color:#fff;padding:22px max(4vw,16px) 26px;position:relative;overflow:hidden}
 .top::after{content:"";position:absolute;right:-90px;top:50%;width:240px;height:240px;border:4px solid rgba(255,255,255,.35);border-radius:50%;transform:translateY(-50%);pointer-events:none}
 .wrap{max-width:1180px;margin:0 auto;position:relative;z-index:1}
 .hrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:22px;align-items:center}
-.club{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-weight:900;font-size:15px;color:#ffe680}
+.club{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-weight:900;font-size:15px;color:#fff}
 .crest{width:46px;height:54px;flex:none;filter:drop-shadow(0 3px 0 rgba(0,0,0,.25))}
 .hi h1{font-size:clamp(34px,5vw,52px);text-shadow:0 3px 0 rgba(0,0,0,.18)}
 .hi p{margin:8px 0 0;font-weight:700;opacity:.95;max-width:34em}
 .voice{margin-top:14px;display:inline-flex;gap:8px;align-items:center;background:rgba(0,0,0,.22);padding:8px 14px;border-radius:99px;font-weight:800;min-height:44px}
-.board{background:#0f1712;border:5px solid #2c3a31;border-radius:18px;padding:16px 18px;box-shadow:0 10px 0 rgba(0,0,0,.22);display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;color:#fff}
+.board{background:#0a1a3a;border:5px solid #1f3a6b;border-radius:18px;padding:16px 18px;box-shadow:0 10px 0 rgba(0,0,0,.22);display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;color:#fff}
 .lvl{grid-row:span 2;width:96px;height:108px;display:grid;place-items:center;position:relative}
 .lvl svg{position:absolute;inset:0}
-.lvl b{position:relative;font:800 40px "Baloo 2";color:#0f1712;margin-top:-6px}
+.lvl b{position:relative;font:800 40px "Baloo 2";color:#0a1a3a;margin-top:-6px}
 .bn{font:800 24px "Baloo 2";color:var(--yel)}
-.bar{height:16px;background:#26332b;border-radius:99px;overflow:hidden;margin:6px 0 4px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--yel),#ffe98a);border-radius:99px;transition:width .6s}
-.small{font-size:14px;color:#c9d6cd;font-weight:700}
+.bar{height:16px;background:#1a3160;border-radius:99px;overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#8cc0ff,#fff);border-radius:99px;transition:width .6s}
+.small{font-size:14px;color:#c6d4ec;font-weight:700}
 .stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
-.st{background:#18241c;border-radius:12px;padding:8px 10px;text-align:center}
+.st{background:#132a55;border-radius:12px;padding:8px 10px;text-align:center}
 .st b{display:block;font:800 30px "Baloo 2";color:var(--yel);line-height:1.1}
 .st.f b{color:var(--org)}
-.st span{font-size:13px;color:#c9d6cd;font-weight:700}
+.st span{font-size:13px;color:#c6d4ec;font-weight:700}
 .week{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:4px}
-.dy{text-align:center;font-size:13px;font-weight:800;color:#c9d6cd}
-.dy i{display:block;margin:3px auto 0;width:26px;height:26px;border-radius:50%;border:2px solid #3b4b40}
-.dy.on i{background:var(--yel);border-color:var(--yel);box-shadow:0 0 10px rgba(255,210,63,.6)}
+.dy{text-align:center;font-size:13px;font-weight:800;color:#c6d4ec}
+.dy i{display:block;margin:3px auto 0;width:26px;height:26px;border-radius:50%;border:2px solid #2e4a7a}
+.dy.on i{background:var(--yel);border-color:var(--yel);box-shadow:0 0 10px rgba(255,255,255,.6)}
 .dy.now{color:#fff}
 .tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
 .tabs .wrap{display:flex;gap:8px;padding:10px max(4vw,16px) 0}
 .tab{padding:12px 20px;border-radius:14px 14px 0 0;font:800 20px "Baloo 2";background:transparent;color:var(--mut);min-height:48px}
-.tab[aria-selected=true]{background:#1d55b3;color:#fff;box-shadow:inset 0 -4px 0 #ffd23f}
+.tab[aria-selected=true]{background:#1d55b3;color:#fff;box-shadow:inset 0 -4px 0 #0b2a5e}
 main{padding:22px max(4vw,16px) 60px}
 .sec{max-width:1180px;margin:0 auto}
 .lead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:baseline;margin-bottom:14px}
@@ -70,7 +70,7 @@ main{padding:22px max(4vw,16px) 60px}
 .opt[aria-pressed=true]{background:var(--pitch);color:#fff}
 .bgo{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:4px}
 .flt{margin:0 0 12px}
-.chip.l1{background:#2ec27e;color:#05301a}.chip.l2{background:#ffd23f;color:#3a2b00}.chip.l3{background:#e63946;color:#fff}
+.chip.l1{background:#d6e6ff;color:#0b2a5e}.chip.l2{background:#6fa3ef;color:#06204a}.chip.l3{background:#0b2a5e;color:#fff}
 .wc.wide{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr)}
 .wc.wide .pic{height:auto;min-height:150px}
 @media(max-width:640px){.wc.wide{grid-template-columns:minmax(0,1fr)}.wc.wide .pic{height:120px;min-height:0}}
@@ -82,10 +82,10 @@ main{padding:22px max(4vw,16px) 60px}
 .wc p{margin:0;color:var(--mut);font-size:15px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
 .chip{font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--pitch) 15%,transparent);color:var(--ink);white-space:nowrap}
-.chip.y{background:var(--yel);color:#3a2b00}
+.chip.y{background:#1d55b3;color:#fff}
 .chip.d{background:color-mix(in srgb,var(--org) 22%,transparent)}
-.ribbon{position:absolute;left:10px;top:10px;background:var(--yel);color:#3a2b00;font:800 15px "Baloo 2";padding:4px 10px;border-radius:8px}
-.done{position:absolute;right:10px;top:10px;background:#0f1712;color:var(--yel);font-weight:900;font-size:13px;padding:4px 9px;border-radius:8px}
+.ribbon{position:absolute;left:10px;top:10px;background:#fff;color:#0b2a5e;box-shadow:0 2px 0 #0b2a5e;font:800 15px "Baloo 2";padding:4px 10px;border-radius:8px}
+.done{position:absolute;right:10px;top:10px;background:#0a1a3a;color:var(--yel);font-weight:900;font-size:13px;padding:4px 9px;border-radius:8px}
 .vz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 @media(max-width:800px){.vz{grid-template-columns:minmax(0,1fr)}}
 .wkc,.rtc{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px}
@@ -94,14 +94,14 @@ main{padding:22px max(4vw,16px) 60px}
 .wbar{height:14px;border-radius:99px;background:color-mix(in srgb,var(--pitch) 15%,transparent);overflow:hidden;margin-top:4px}.wbar i{display:block;height:100%;background:linear-gradient(90deg,#1d55b3,#3f86ff);border-radius:99px}
 .rpad{min-height:220px;border-radius:16px;display:grid;place-content:center;text-align:center;gap:6px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;background:#1d55b3;color:#fff;padding:16px}
 .rpad b{font:800 clamp(34px,7vw,56px) "Baloo 2";line-height:1}.rpad span{font-weight:700}
-.rpad.wait{background:#c0392b}.rpad.go{background:#2ec27e;color:#05301a}.rpad.early{background:#ff7a2f}.rpad.res{background:#1d55b3}
+.rpad.wait{background:#0b2a5e}.rpad.go{background:#fff;color:#1d55b3;box-shadow:inset 0 0 0 6px #1d55b3}.rpad.early{background:#6fa3ef;color:#06204a}.rpad.res{background:#1d55b3}
 .recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px}
 .rec{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px}.rec b{display:block;font:800 30px "Baloo 2";color:#1d55b3}.rec span{font-size:14px;font-weight:700;color:var(--mut)}
 .note{margin:18px 0 0;font-size:14px;color:var(--mut);font-weight:700}
 .bgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
 .bg{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;text-align:center}
 .bg .md{width:72px;height:72px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;background:#c9d1cb;color:#fff}
-.bg.got .md{background:radial-gradient(circle at 35% 30%,#ffe98a,var(--yel) 55%,#d9a400);color:#5a3d00;box-shadow:0 4px 0 #b88a00}
+.bg.got .md{background:radial-gradient(circle at 35% 30%,#8cc0ff,#1d55b3 60%,#0b2a5e);color:#fff;box-shadow:0 4px 0 #0b2a5e;outline:3px solid #fff;outline-offset:-6px}
 .bg:not(.got){opacity:.6}
 .bg b{display:block;font:800 18px "Baloo 2"}
 .bg span{font-size:13px;color:var(--mut);font-weight:700}
@@ -129,34 +129,34 @@ main{padding:22px max(4vw,16px) 60px}
 .steps .tm{font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
 .steps a{font-size:13px;font-weight:800;color:var(--pitch);white-space:nowrap}
 .btns{display:flex;gap:10px;flex-wrap:wrap}
-.big{background:var(--yel);color:#3a2b00;font:800 24px "Baloo 2";padding:14px 26px;border-radius:16px;box-shadow:0 5px 0 #c99d00;min-height:56px}
+.big{background:#1d55b3;color:#fff;font:800 24px "Baloo 2";padding:14px 26px;border-radius:16px;box-shadow:0 5px 0 #0b2a5e;min-height:56px}
 .big:active{transform:translateY(3px);box-shadow:0 2px 0 #c99d00}
 .ghost{background:transparent;border:2px solid var(--line);border-radius:16px;padding:12px 20px;font-weight:900;min-height:56px}
-.run{position:absolute;inset:0;background:var(--deep) repeating-linear-gradient(90deg,#0d3a1f 0 60px,#0f4224 60px 120px);color:#fff;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));overflow:auto}
-.run.rest{background:#173a4f repeating-linear-gradient(90deg,#173a4f 0 60px,#1a4259 60px 120px)}
+.run{position:absolute;inset:0;background:var(--deep) repeating-linear-gradient(90deg,#0b2a5e 0 60px,#0e3170 60px 120px);color:#fff;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));overflow:auto}
+.run.rest{background:#163a6e repeating-linear-gradient(90deg,#163a6e 0 60px,#1a427a 60px 120px)}
 .segs{display:flex;gap:4px}
 .segs i{flex:1;height:8px;border-radius:9px;background:rgba(255,255,255,.18)}
 .segs i.d{background:var(--yel)}
-.segs i.c{background:#fff}
+.segs i.c{background:#8cc0ff}
 .rhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-weight:800}
 .rbody{flex:1;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;max-width:1200px;width:100%;margin:8px auto}
 .ring{position:relative;width:clamp(96px,14vw,150px);aspect-ratio:1}
 .ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .ring .num{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(40px,6vw,64px) "Baloo 2";font-variant-numeric:tabular-nums}
-.call{position:absolute;left:50%;top:12px;transform:translateX(-50%);border-radius:99px;padding:6px 28px;display:none;text-align:center;font:800 clamp(30px,7vw,52px) "Baloo 2";color:#10261a;animation:pop .25s;border:4px solid #fff;z-index:2;white-space:nowrap}
+.call{position:absolute;left:50%;top:12px;transform:translateX(-50%);border-radius:99px;padding:6px 28px;display:none;text-align:center;font:800 clamp(30px,7vw,52px) "Baloo 2";color:#0b2a5e;animation:pop .25s;border:4px solid #fff;z-index:2;white-space:nowrap}
 .call.on{display:block}
 @keyframes pop{from{transform:translateX(-50%) scale(.6)}to{transform:translateX(-50%) scale(1)}}
 .rname{font-size:clamp(26px,4.4vw,44px)}
 .rtop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
 .rbot{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start}
 .zoom{position:absolute;right:8px;top:8px;background:rgba(0,0,0,.45);color:#fff;border-radius:10px;padding:8px 12px;font-weight:800;font-size:14px;min-height:40px}
-.demo.full{position:fixed;inset:0;z-index:30;height:auto;border-radius:0;background:#0d3a1f}
+.demo.full{position:fixed;inset:0;z-index:30;height:auto;border-radius:0;background:linear-gradient(#3b78d8,#2a63c4 70%,#2457b0)}
 .rtxt{font-size:clamp(16px,2vw,20px);font-weight:700;margin:6px 0 0;max-width:40em}
-.demo{background:rgba(0,0,0,.22);border-radius:16px;height:clamp(280px,56vh,620px);background:#123f24;border:3px solid rgba(255,255,255,.18);overflow:hidden}
+.demo{background:rgba(0,0,0,.22);border-radius:16px;height:clamp(280px,56vh,620px);background:linear-gradient(#3b78d8,#2a63c4 70%,#2457b0);border:3px solid rgba(255,255,255,.18);overflow:hidden}
 .demo svg{width:100%;height:100%;display:block}
 .demo{position:relative}
 .slow{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.45);color:#fff;border-radius:10px;padding:8px 12px;font-weight:800;font-size:14px;min-height:40px}
-.slow[aria-pressed=true]{background:var(--yel);color:#3a2b00}
+.slow[aria-pressed=true]{background:var(--yel);color:#0b2a5e}
 .how{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;margin-top:10px;align-items:center}
 .phs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .ph{position:relative;background:rgba(0,0,0,.2);border-radius:10px;height:80px}
@@ -169,7 +169,7 @@ main{padding:22px max(4vw,16px) 60px}
 .vid{display:inline-block;margin-top:10px;color:var(--yel);font-weight:900;min-height:44px;padding:10px 0}
 .nxt{margin-top:6px;font-weight:800;opacity:.85}
 .hit{margin-top:12px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.hit button{background:var(--yel);color:#3a2b00;font:800 28px "Baloo 2";padding:12px 28px;border-radius:18px;box-shadow:0 5px 0 #c99d00;min-height:64px}
+.hit button{background:var(--yel);color:#0b2a5e;font:800 28px "Baloo 2";padding:12px 28px;border-radius:18px;box-shadow:0 5px 0 #8fb3e8;min-height:64px}
 .hit b{font:800 40px "Baloo 2";color:var(--yel)}
 .ctl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .ctl button{background:rgba(255,255,255,.14);padding:12px 22px;border-radius:14px;font-weight:900;min-height:52px;color:#fff}
@@ -178,7 +178,7 @@ main{padding:22px max(4vw,16px) 60px}
 .fin h2{font-size:clamp(40px,8vw,64px);color:var(--yel)}
 .fin .xpb{font:800 64px "Baloo 2";margin:8px 0}
 .fin ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.fin li{background:var(--yel);color:#3a2b00;padding:6px 12px;border-radius:99px;font-weight:900}
+.fin li{background:var(--yel);color:#0b2a5e;padding:6px 12px;border-radius:99px;font-weight:900}
 @media(max-width:820px){.hrow{grid-template-columns:minmax(0,1fr)}.top::after{display:none}}
 @media(max-width:700px){.rbot{grid-template-columns:minmax(0,1fr)}.ring{width:96px}.ring .num{font-size:40px}.demo{height:auto;aspect-ratio:166/130}.rtop{gap:12px}}
 @media(max-width:420px){.lvl{width:78px;height:88px}.lvl b{font-size:32px}.st b{font-size:24px}.tab{padding:10px 14px;font-size:18px}.dy i{width:22px;height:22px}}
@@ -189,13 +189,13 @@ main{padding:22px max(4vw,16px) 60px}
 <header class="top">
   <div class="wrap hrow">
     <div class="hi">
-      <div class="club"><svg class="crest" viewBox="0 0 60 70" aria-hidden="true"><defs><clipPath id="cr"><path d="M30 3 56 11v22c0 17-12 29-26 34C16 62 4 50 4 33V11Z"/></clipPath></defs><g clip-path="url(#cr)"><rect width="60" height="70" fill="#fff"/><rect x="4" width="9" height="70" fill="#1d55b3"/><rect x="22" width="9" height="70" fill="#1d55b3"/><rect x="40" width="9" height="70" fill="#1d55b3"/><circle cx="30" cy="36" r="13" fill="#ffd23f" stroke="#0d2a5c" stroke-width="2.5"/><path d="M30 28l5 4-2 6h-6l-2-6z" fill="#0d2a5c"/></g><path d="M30 3 56 11v22c0 17-12 29-26 34C16 62 4 50 4 33V11Z" fill="none" stroke="#ffd23f" stroke-width="3.5"/></svg><span>Hráč SK Union Vršovice</span></div>
+      <div class="club"><svg class="crest" viewBox="0 0 60 70" aria-hidden="true"><defs><clipPath id="cr"><path d="M30 3 56 11v22c0 17-12 29-26 34C16 62 4 50 4 33V11Z"/></clipPath></defs><g clip-path="url(#cr)"><rect width="60" height="70" fill="#fff"/><rect x="4" width="9" height="70" fill="#1d55b3"/><rect x="22" width="9" height="70" fill="#1d55b3"/><rect x="40" width="9" height="70" fill="#1d55b3"/><circle cx="30" cy="36" r="13" fill="#fff" stroke="#0d2a5c" stroke-width="2.5"/><path d="M30 28l5 4-2 6h-6l-2-6z" fill="#0d2a5c"/></g><path d="M30 3 56 11v22c0 17-12 29-26 34C16 62 4 50 4 33V11Z" fill="none" stroke="#0b2a5e" stroke-width="3.5"/></svg><span>Hráč SK Union Vršovice</span></div>
       <h1>Kryštofův trénink</h1>
       <p>Krátké tréninky na 5 až 10 minut. Spusť, poslouchej trenéra v telefonu a sbírej body, levely a odznaky.</p>
       <button class="voice" id="vbtn" type="button" aria-pressed="true">Hlas trenéra: zapnutý</button>
     </div>
     <div class="board" aria-label="Světelná tabule">
-      <div class="lvl"><svg viewBox="0 0 96 108" aria-hidden="true"><path d="M48 4 88 18v34c0 26-18 44-40 52C26 96 8 78 8 52V18Z" fill="#ffd23f" stroke="#fff" stroke-width="4"/></svg><b id="lvn">1</b></div>
+      <div class="lvl"><svg viewBox="0 0 96 108" aria-hidden="true"><path d="M48 4 88 18v34c0 26-18 44-40 52C26 96 8 78 8 52V18Z" fill="#fff" stroke="#8cc0ff" stroke-width="4"/></svg><b id="lvn">1</b></div>
       <div><div class="bn" id="lvname">Nováček</div><div class="bar"><i id="xpbar" style="width:0"></i></div><div class="small" id="xptxt">0 XP</div></div>
       <div class="stats">
         <div class="st f"><b id="sStreak">0</b><span>dní v řadě</span></div>
@@ -209,6 +209,7 @@ main{padding:22px max(4vw,16px) 60px}
 <nav class="tabs"><div class="wrap" role="tablist">
   <button class="tab" role="tab" id="t-doma" data-t="doma" aria-selected="true">Doma</button>
   <button class="tab" role="tab" id="t-zahrada" data-t="zahrada" aria-selected="false">Zahrada</button>
+  <button class="tab" role="tab" id="t-zapas" data-t="zapas" aria-selected="false">Zápas</button>
   <button class="tab" role="tab" id="t-vyzvy" data-t="vyzvy" aria-selected="false">Výzvy</button>
   <button class="tab" role="tab" id="t-trofeje" data-t="trofeje" aria-selected="false">Trofeje</button>
 </div></nav>
@@ -431,15 +432,54 @@ zahrada:[
  Mo(H('Zeď a střela',45,'Přihraj o zeď, zpracuj a vystřel na bránu.','shoot','wall pass and shoot drill kids'),'wall'),R(20),
  H('Do rohů',40,'Miř do rohů branky.','shoot','soccer shooting accuracy drill kids'),
  STR()]}]};
-const ALL=[...W.doma,...W.zahrada];
-const LVL0={h1:1,h2:2,h3:1,h4:1,h5:2,h6:3,h7:3,h8:2,h9:2,h10:2,h11:3,g1:1,g2:1,g3:2,g4:2,g5:2,g6:3,g7:3,g8:1,g9:3,g10:1};ALL.forEach(w=>w.lvl=LVL0[w.id]||2);
+W.zapas=[
+{id:'z1',name:'Předzápasová rozcvička',focus:'Celý tým',eq:'kužely, míče',d:'Klasická rozcvička před zápasem pro U8: rozběhání, dynamické protažení, míč, starty a střelba.',steps:[
+ Mo(E('Lehký klus',60,'Všichni lehce klušou kolem kuželů. Krouží rukama dopředu a dozadu.','warm','football team warm up jog kids'),'jog'),
+ Mo(E('Skipink',30,'Kolena nahoru, malé rychlé krůčky ke kuželu a zpátky.','sprint','high knees drill kids football'),'highknees'),
+ Mo(E('Zakopávání',30,'Paty letí ke kraťasům. Lehce po špičkách.','sprint','butt kicks drill kids'),'buttkicks'),
+ Mo(E('Koleno k hrudi',30,'Při chůzi přitáhni koleno k hrudi, postav se na špičku a vyměň nohu.','warm','walking knee hug dynamic stretch kids'),'aMarch'),
+ Mo(E('Bokem a překřižování',30,'Cestou tam bokem, cestou zpátky nohy střídavě před a za.','shuffle','carioca drill kids football'),'carioca'),
+ Mo(E('Výpady s otočkou',30,'Velký krok dopředu, pokrč koleno a otoč trup k přední noze. Střídej nohy.','stretch','lunge with twist dynamic warm up kids'),'stretch'),
+ R(15),
+ X('Semafor s míčem',60,'Každý vede svůj míč. Zelená: jeď rychle. Žlutá: pomalu. Červená: zastav míč podrážkou.','dribble','traffic light dribbling game kids football',['Zelená!','Žlutá!','Červená!'],[3,5]),
+ Mo(E('Přihrávky ve dvojicích',60,'Ve dvojici na pět kroků. Přihraj vnitřní stranou, zastav a vrať.','shoot','passing in pairs kids football'),'wall'),
+ R(15),
+ X('Reakční starty',40,'Všichni v řadě v podřepu. Na povel vyrazte ke kuželu, pět kroků, a zpátky.','sprint','reaction sprint start kids football',['Teď!','Start!','Jeď!'],[4,6]),
+ Mo(E('Rychle s míčem ke kuželu',30,'Vyveď míč rychle ke kuželu, otoč se a vrať se zpátky.','dribble','dribble sprint turn kids'),'dribble'),
+ H('Střelba na brankáře',60,'Každý jednou vystřelí na branku. Brankář se rozchytá. Počítej góly.','shoot','shooting warm up goalkeeper kids','Gól'),
+ Mo(E('Pokřik',20,'Všichni do kroužku, ruce dohromady a společně: Union! Jdeme na to!','stretch','team huddle kids football'),'jacks')]},
+{id:'z2',name:'Krátká rozcvička',focus:'Celý tým',eq:'kužely, míče',d:'Když je málo času: za 6 minut rozběhané nohy, míč a pár startů.',steps:[
+ Mo(E('Lehký klus',45,'Lehce klušeme a krouží rukama.','warm','football team warm up jog kids'),'jog'),
+ Mo(E('Skipink',20,'Kolena nahoru, rychlé krůčky.','sprint','high knees drill kids'),'highknees'),
+ Mo(E('Zakopávání',20,'Paty ke kraťasům.','sprint','butt kicks drill kids'),'buttkicks'),
+ Mo(E('Bokem',20,'Pohyb bokem, nohy se nekříží.','shuffle','side shuffle drill kids'),'shuffle'),
+ R(10),
+ Mo(E('Vedení míče',45,'Každý vede svůj míč mezi kužely. Hlava nahoru, ať do nikoho nevrazíš.','dribble','dribbling warm up kids'),'dribble'),
+ Mo(E('Přihrávky ve dvojicích',45,'Přihraj, zastav, vrať. Obě nohy.','shoot','passing in pairs kids football'),'wall'),
+ R(10),
+ X('Starty na povel',30,'Na povel krátký sprint ke kuželu.','sprint','reaction sprint start kids',['Teď!','Start!'],[4,6]),
+ H('Střela na branku',45,'Každý jedna nebo dvě střely na branku.','shoot','shooting warm up kids','Gól'),
+ Mo(E('Pokřik',15,'Do kroužku a společně: Union!','stretch','team huddle kids football'),'jacks')]},
+{id:'z3',name:'Rozcvička hrou',focus:'Celý tým',eq:'rozlišováky, míče',d:'Rozcvička hlavně přes hry, děti U8 to baví nejvíc.',steps:[
+ Mo(E('Na babu',60,'Jeden je baba a honí ostatní. Koho chytí, ten je baba. Jen v prostoru mezi kužely.','react','tag game warm up kids football'),'sprint'),
+ Mo(E('Zvířátka',45,'Když řeknu zvíře, ukaž ho: zajíc skáče snožmo, čáp jde s vysokým kolenem, rak couvá.','warm','animal movements warm up kids'),'aMarch'),
+ X('Na povel',40,'Běháme po prostoru. Na povel se zastav, lehni nebo vyskoč.','react','command game warm up kids',['Stop!','Lehni!','Výskok!','Běž!'],[3,5]),
+ R(15),
+ Mo(E('Zloději míčů',60,'Polovina má míč a vede ho. Druhá polovina se snaží míč vypíchnout. Pak se vyměníte.','dribble','steal the ball game kids football'),'dribble'),
+ X('Semafor s míčem',45,'Zelená: rychle. Žlutá: pomalu. Červená: zastav míč.','dribble','traffic light dribbling game kids',['Zelená!','Žlutá!','Červená!'],[3,5]),
+ R(15),
+ X('Závody dvojic',40,'Dva vedle sebe. Na povel závod ke kuželu a zpátky.','sprint','partner race sprint kids',['Teď!','Start!'],[5,7]),
+ H('Střelba na brankáře',60,'Každý vystřelí na branku. Kdo dá gól, zvedne ruce.','shoot','shooting warm up kids','Gól'),
+ Mo(E('Pokřik',20,'Všichni do kroužku a společně: Union!','stretch','team huddle kids football'),'jacks')]}];
+const ALL=[...W.doma,...W.zahrada,...W.zapas];
+const LVL0={h1:1,h2:2,h3:1,h4:1,h5:2,h6:3,h7:3,h8:2,h9:2,h10:2,h11:3,g1:1,g2:1,g3:2,g4:2,g5:2,g6:3,g7:3,g8:1,g9:3,g10:1,z1:1,z2:1,z3:1};ALL.forEach(w=>w.lvl=LVL0[w.id]||2);
 const byId=id=>{if(/^D-(doma|zahrada)-\d{4}-\d\d-\d\d$/.test(id)){const [,p,...d]=id.split('-');return daily(p,d.join('-'))}if(/^C-/.test(id)){const q=id.split('-');return custom(q[1],+q[3]||7,+q[2]||2,q[4]||'Mix','x')}return ALL.find(w=>w.id===id)};
 const dur=w=>w.steps.reduce((a,s)=>a+s.s,0);
 const SPEEDF=['Rychlost','Reakce','Dynamika','Běh'];
 // ---------- drill diagrams ----------
-const cone=(x,y,c)=>`<path d="M${x-7},${y+7} L${x},${y-9} L${x+7},${y+7}Z" fill="${c||'#ff7a2f'}" stroke="#fff" stroke-width="1.5"/>`;
+const cone=(x,y,c)=>`<path d="M${x-7},${y+7} L${x},${y-9} L${x+7},${y+7}Z" fill="${c||'#fff'}" stroke="#0b2a5e" stroke-width="1.5"/>`;
 const ball=(dur,path,extra)=>`<circle r="6" fill="#fff" stroke="#10261a" stroke-width="1.5"><animateMotion dur="${dur}s" repeatCount="indefinite" path="${path}" ${extra||''}/></circle>`;
-const ladderG=()=>`<g stroke="#ffd23f" stroke-width="2.5" fill="none"><rect x="20" y="42" width="160" height="36" rx="2"/>${[40,60,80,100,120,140,160].map(x=>`<line x1="${x}" y1="42" x2="${x}" y2="78"/>`).join('')}</g>`;
+const ladderG=()=>`<g stroke="#fff" stroke-width="2.5" fill="none"><rect x="20" y="42" width="160" height="36" rx="2"/>${[40,60,80,100,120,140,160].map(x=>`<line x1="${x}" y1="42" x2="${x}" y2="78"/>`).join('')}</g>`;
 const foot=(dur,path,beg)=>`<ellipse rx="5" ry="3.5" fill="#fff"><animateMotion dur="${dur}s" begin="${beg||0}s" repeatCount="indefinite" path="${path}" calcMode="discrete" keyPoints="${Array.from({length:9},(_,i)=>(i/8).toFixed(3)).join(';')}" keyTimes="${Array.from({length:9},(_,i)=>(i/8).toFixed(3)).join(';')}"/></ellipse>`;
 const zig=()=>{let d='M30,96',x=30;for(let i=0;i<4;i++){d+=` L${x},60 L${x+20},60 L${x+20},96 L${x+40},96`;x+=40}return d};
 const slal=()=>{let d='M15,60';[40,70,100,130,160].forEach((x,i)=>{d+=` Q${x},${i%2?92:28} ${x+15},60`});return d};
@@ -447,14 +487,14 @@ const DEMO={
  ladder:()=>ladderG()+foot(2.4,'M10,56 L190,56')+foot(2.4,'M10,64 L190,64',.15),
  ladder2:()=>ladderG()+foot(3.2,'M10,55 L190,55')+foot(3.2,'M10,65 L190,65',.08),
  lside:()=>ladderG()+`<circle r="7" fill="#fff"><animateMotion dur="4s" repeatCount="indefinite" path="${zig()}"/></circle>`,
- rope:()=>`<g transform="translate(100,0)"><g><animateTransform attributeName="transform" type="translate" values="0,0;0,-12;0,0" dur=".6s" repeatCount="indefinite"/><circle cy="36" r="9" fill="#fff"/><path d="M0,45 L0,76 M0,76 L-8,96 M0,76 L8,96 M0,52 L-16,64 M0,52 L16,64" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g><ellipse cy="62" rx="26" ry="48" fill="none" stroke="#ffd23f" stroke-width="3"><animate attributeName="ry" values="48;6;48" dur=".6s" repeatCount="indefinite"/></ellipse></g><line x1="40" y1="108" x2="160" y2="108" stroke="rgba(255,255,255,.4)" stroke-width="2"/>`,
+ rope:()=>`<g transform="translate(100,0)"><g><animateTransform attributeName="transform" type="translate" values="0,0;0,-12;0,0" dur=".6s" repeatCount="indefinite"/><circle cy="36" r="9" fill="#fff"/><path d="M0,45 L0,76 M0,76 L-8,96 M0,76 L8,96 M0,52 L-16,64 M0,52 L16,64" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g><ellipse cy="62" rx="26" ry="48" fill="none" stroke="#fff" stroke-width="3"><animate attributeName="ry" values="48;6;48" dur=".6s" repeatCount="indefinite"/></ellipse></g><line x1="40" y1="108" x2="160" y2="108" stroke="rgba(255,255,255,.4)" stroke-width="2"/>`,
  slalom:()=>[40,70,100,130,160].map((x,i)=>cone(x+15-15+0,60)).join('')+`<path d="${slal()}" stroke="rgba(255,255,255,.35)" stroke-dasharray="4 5" fill="none" stroke-width="2"/>`+ball(4,slal()),
  turn:()=>cone(160,60)+`<path d="M30,60 L148,60" stroke="rgba(255,255,255,.35)" stroke-dasharray="4 5" stroke-width="2"/>`+ball(3,'M30,58 L146,58 A7,7 0 1 1 146,66 L30,66'),
- touch:()=>`<circle cx="100" cy="62" r="13" fill="#fff" stroke="#10261a" stroke-width="2"/><ellipse cx="76" cy="84" rx="9" ry="6" fill="#ffd23f"><animate attributeName="cy" values="84;66;84;84" dur="1s" repeatCount="indefinite"/></ellipse><ellipse cx="124" cy="84" rx="9" ry="6" fill="#ffd23f"><animate attributeName="cy" values="84;84;66;84" dur="1s" repeatCount="indefinite"/></ellipse>`,
+ touch:()=>`<circle cx="100" cy="62" r="13" fill="#fff" stroke="#10261a" stroke-width="2"/><ellipse cx="76" cy="84" rx="9" ry="6" fill="#fff"><animate attributeName="cy" values="84;66;84;84" dur="1s" repeatCount="indefinite"/></ellipse><ellipse cx="124" cy="84" rx="9" ry="6" fill="#fff"><animate attributeName="cy" values="84;84;66;84" dur="1s" repeatCount="indefinite"/></ellipse>`,
  react:()=>cone(40,24,'#ffd23f')+cone(160,24,'#e63946')+cone(40,98,'#3a86ff')+cone(160,98,'#2ec27e')+`<circle r="8" fill="#fff"><animateMotion dur="6s" repeatCount="indefinite" path="M100,60 L48,30 L100,60 L152,92 L100,60 L152,30 L100,60 L48,92 L100,60"/></circle>`,
  sprint:()=>cone(25,60)+cone(178,60)+`<circle r="8" fill="#fff"><animateMotion dur="4s" repeatCount="indefinite" path="M30,72 L172,72 L30,72" keyPoints="0;.5;1" keyTimes="0;.28;1" calcMode="linear"/></circle>`,
  shoot:()=>`<g stroke="#fff" stroke-width="3" fill="none"><path d="M168,22 L192,22 L192,98 L168,98 Z"/></g><g stroke="rgba(255,255,255,.35)">${[30,40,50,60,70,80,90].map(y=>`<line x1="168" y1="${y}" x2="192" y2="${y}"/>`).join('')}</g>`+cone(40,84)+ball(1.8,'M40,72 Q110,20 182,34'),
- juggle:()=>`<path d="M80,104 L110,104 L118,98" stroke="#ffd23f" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="104" r="11" fill="#fff" stroke="#10261a" stroke-width="2"><animate attributeName="cy" values="90;32;90" dur="1s" keySplines=".2 .7 .4 1;.6 0 .8 .3" calcMode="spline" repeatCount="indefinite"/></circle>`,
+ juggle:()=>`<path d="M80,104 L110,104 L118,98" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="104" r="11" fill="#fff" stroke="#10261a" stroke-width="2"><animate attributeName="cy" values="90;32;90" dur="1s" keySplines=".2 .7 .4 1;.6 0 .8 .3" calcMode="spline" repeatCount="indefinite"/></circle>`,
  dribble:()=>`<path d="M30,60 C30,18 95,18 100,60 S170,102 170,60 S105,18 100,60 S30,102 30,60" stroke="rgba(255,255,255,.35)" stroke-dasharray="4 5" fill="none" stroke-width="2"/>`+ball(5,'M30,60 C30,18 95,18 100,60 S170,102 170,60 S105,18 100,60 S30,102 30,60'),
  warm:()=>`<ellipse cx="100" cy="60" rx="70" ry="34" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="2" stroke-dasharray="4 5"/><circle r="8" fill="#fff"><animateMotion dur="5s" repeatCount="indefinite" path="M30,60 A70,34 0 1 1 170,60 A70,34 0 1 1 30,60"/></circle>`,
  jump:()=>`<g transform="translate(100,0)"><g><animateTransform attributeName="transform" type="translate" values="0,10;0,-16;0,10" dur=".9s" repeatCount="indefinite"/><circle cy="36" r="9" fill="#fff"/><path d="M0,45 L0,76 M0,76 L-10,96 M0,76 L10,96 M0,52 L-14,36 M0,52 L14,36" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g></g><line x1="50" y1="108" x2="150" y2="108" stroke="rgba(255,255,255,.4)" stroke-width="2"/>`,
@@ -465,7 +505,7 @@ const DEMO={
 // ---------- animated figure ----------
 const GR=108,rad=d=>d*Math.PI/180;
 const sg=(p,a,l)=>[p[0]+Math.sin(rad(a))*l,p[1]+Math.cos(rad(a))*l];
-const TH=20,SH=20,UA=15,FA=14,TO=28;
+const TH=21.5,SH=21.5,UA=15,FA=14,TO=28;
 function pose(f,front){const s=f.f?-1:1,A=v=>v*s,lL=[A(f.l[0]),A(f.l[1])],lR=[A(f.l[2]),A(f.l[3])];const fy=(a,b)=>TH*Math.cos(rad(a))+SH*Math.cos(rad(b));const y=GR-3-Math.max(fy(...lL),fy(...lR))-(f.air||0);const hip=[f.x,y],t=180-A(f.t||0),neck=sg(hip,t,TO),head=sg(neck,t,11);const lb=(o,a,b,l1,l2)=>{const m=sg(o,a,l1);return[o,m,sg(m,b,l2)]};const ho=front?5:0,so=front?8.5:0;const hl=[hip[0]-ho,hip[1]],hr=[hip[0]+ho,hip[1]],sl=[neck[0]-so,neck[1]+2],sr=[neck[0]+so,neck[1]+2];return{s,front,hip,neck,head,aL:lb(sl,A(f.a[0]),A(f.a[1]),UA,FA),aR:lb(sr,A(f.a[2]),A(f.a[3]),UA,FA),lL:lb(hl,...lL,TH,SH),lR:lb(hr,...lR,TH,SH)}}
 const pd=ps=>'M'+ps.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L');
 const FR=(x,t,a,l,o)=>Object.assign({x,t,a,l},o||{});
@@ -476,7 +516,7 @@ const SPR=cyc({c:8,th:46,f0:15,fl:105,arm:55,t:17,bob:4});
 const JOG=cyc({c:4,th:22,f0:12,fl:55,arm:24,t:5,bob:1.5});
 const gait=(g,n,x0,x1,o)=>{const L=g.length,N=n*L;return Array.from({length:N},(_,i)=>({...g[i%L],x:x0+(x1-x0)*i/(N-1),...(o?o(i,x0+(x1-x0)*i/(N-1)):{})}))};
 const swap=a=>[a[2],a[3],a[0],a[1]];
-const ladderP=`<g stroke="#ffd23f" stroke-width="2"><path d="M18,104 L182,104 M14,113 L186,113" />${Array.from({length:9},(_,i)=>`<path d="M${22+i*19},104 L${18+i*20},113"/>`).join('')}</g>`;
+const ladderP=`<g stroke="#fff" stroke-width="2"><path d="M18,104 L182,104 M14,113 L186,113" />${Array.from({length:9},(_,i)=>`<path d="M${22+i*19},104 L${18+i*20},113"/>`).join('')}</g>`;
 const goalP=`<path d="M170,108 V28 H196 V108" stroke="#fff" stroke-width="3" fill="none"/><g stroke="rgba(255,255,255,.35)">${[40,52,64,76,88,100].map(y=>`<line x1="170" y1="${y}" x2="196" y2="${y}"/>`).join('')}</g>`;
 const cones=xs=>xs.map(x=>cone(x,100)).join('');
 const BALLY=101;
@@ -519,34 +559,38 @@ const K2M={ladder:'ladderRun',ladder2:'ladderTwo',lside:'ladderSide',rope:'rope'
 function motionOf(x){if(typeof x==='string')return K2M[x]||'jog';if(x.m)return x.m;if(x.k==='ladder'&&/snožmo/i.test(x.n||''))return/bokem/i.test(x.n)?'ladderSide':'ladderTwo';const n=x.n||'';if(x.k==='jump'&&/^Panák/.test(n))return'jacks';if(/Skipink/.test(n))return'highknees';if(/Zakopáv/.test(n))return'buttkicks';if(/nohy na nohu/.test(n))return'inside';if(/Tah podrážkou|Podrážkou bokem/.test(n))return'pullPush';if(/kleku/.test(n))return'kneel';if(x.k==='sprint'&&x.calls)return'start';return K2M[x.k]||'jog'}
 const lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
 const FRONT=['jacks','squat','rope','skater','shuffle','ladderSide','inside','stepover','carioca'];
-const COLS={f:{sk:'#f0c08a',skd:'#d9a56d',sh:'#ffd23f',shd:'#e6b800',sl:'#ffd23f',pa:'#1d55b3',so:'#1d55b3',sost:'#ffd23f',bo:'#ff6a1a',hair:'#5a3b1e'},b:{sk:'#c98f58',skd:'#b67d48',sh:'#e0b52f',shd:'#c99f1f',sl:'#d9ad25',pa:'#163f86',so:'#173f86',sost:'#c99f1f',bo:'#c24f12',hair:'#5a3b1e'}};
+const COLS={f:{sk:'#f0c08a',skd:'#d9a56d',sh:'#ffffff',sl:'#ffffff',pa:'#ffffff',so:'#ffffff',bo:'#16181d',hair:'#5a3b1e'},b:{sk:'#c98f58',skd:'#b67d48',sh:'#dfe7f3',sl:'#d5dfee',pa:'#d3ddec',so:'#d3ddec',bo:'#0b0c0f',hair:'#5a3b1e'}};let FIGN=0;
+const shade=(a,b,wa,wb,k,sc)=>{const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||.001,nx=-dy/L,ny=dx/L;return capsule([a[0]+nx*k*wa,a[1]+ny*k*wa],[b[0]+nx*k*wb,b[1]+ny*k*wb],wa*sc,wb*sc)};
 const f1=v=>v.toFixed(1);
 function capsule(a,b,wa,wb){const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||.001,nx=-dy/L,ny=dx/L,ra=wa/2,rb=wb/2;return`M${f1(a[0]+nx*ra)},${f1(a[1]+ny*ra)} L${f1(b[0]+nx*rb)},${f1(b[1]+ny*rb)} A${f1(rb)},${f1(rb)} 0 0 0 ${f1(b[0]-nx*rb)},${f1(b[1]-ny*rb)} L${f1(a[0]-nx*ra)},${f1(a[1]-ny*ra)} A${f1(ra)},${f1(ra)} 0 0 0 ${f1(a[0]+nx*ra)},${f1(a[1]+ny*ra)} Z`}
 function calf(k,an,w1,w2,s){const dx=an[0]-k[0],dy=an[1]-k[1],L=Math.hypot(dx,dy)||.001,nx=-dy/L,ny=dx/L,m=lerp(k,an,.35),bul=s*2.2;const r1=w1/2,r2=w2/2;return`M${f1(k[0]+nx*r1)},${f1(k[1]+ny*r1)} Q${f1(m[0]+nx*(r1+bul))},${f1(m[1]+ny*(r1+bul))} ${f1(an[0]+nx*r2)},${f1(an[1]+ny*r2)} A${f1(r2)},${f1(r2)} 0 0 0 ${f1(an[0]-nx*r2)},${f1(an[1]-ny*r2)} Q${f1(m[0]-nx*(r1+.3))},${f1(m[1]-ny*(r1+.3))} ${f1(k[0]-nx*r1)},${f1(k[1]-ny*r1)} A${f1(r1)},${f1(r1)} 0 0 0 ${f1(k[0]+nx*r1)},${f1(k[1]+ny*r1)} Z`}
-function boot(k,an,p){const dx=an[0]-k[0],dy=an[1]-k[1],L=Math.hypot(dx,dy)||.001,ux=dx/L,uy=dy/L;if(p.front)return capsule([an[0]+ux*.5,an[1]+uy*.5],[an[0]+ux*2.5,an[1]+uy*2.5],6.4,6);const tx=uy*p.s,ty=-ux*p.s;return capsule([an[0]-tx*2+ux*2,an[1]-ty*2+uy*2],[an[0]+tx*6.5+ux*2.4,an[1]+ty*6.5+uy*2.4],6.4,4.6)}
+function boot(k,an,p,sole){const dx=an[0]-k[0],dy=an[1]-k[1],L=Math.hypot(dx,dy)||.001,ux=dx/L,uy=dy/L;const o=sole?2.4:0;if(p.front)return capsule([an[0]+ux*(.5+o*.7),an[1]+uy*(.5+o*.7)],[an[0]+ux*(2.8+o*.5),an[1]+uy*(2.8+o*.5)],sole?7.2:7,sole?2.2:6.6);const tx=uy*p.s,ty=-ux*p.s;return sole?capsule([an[0]-tx*2.2+ux*4.6,an[1]-ty*2.2+uy*4.6],[an[0]+tx*7.6+ux*4.4,an[1]+ty*7.6+uy*4.4],2,1.8):capsule([an[0]-tx*2.2+ux*2,an[1]-ty*2.2+uy*2],[an[0]+tx*7.4+ux*2.5,an[1]+ty*7.4+uy*2.5],7,5.2)}
 function figure(name,still,sp){const m=MOT[name]||MOT.jog,front=FRONT.includes(name);const fa=m.loop===false?m.frames:[...m.frames,m.frames[0]];const fr=still==null?fa:[fa[Math.min(still,fa.length-1)]];const P=fr.map(f=>pose(f,front)),d=(m.dur*(sp||1)).toFixed(2),n=fr.length;
  const ez=m.loop!==false&&n>1?` calcMode="spline" keyTimes="${fr.map((_,i)=>(i/(n-1)).toFixed(3)).join(';')}" keySplines="${Array(n-1).fill('.42 0 .58 1').join(';')}"`:'';
- const an=(at,v)=>n<2?'':`<animate attributeName="${at}" dur="${d}s" repeatCount="indefinite" values="${v.join(';')}"${ez}/>`;
- const shp=(g,fill,stroke)=>{const v=P.map(g);return`<path d="${v[0]}" fill="${fill}" stroke="${stroke||'#3b2410'}" stroke-width=".8" stroke-linejoin="round">${an('d',v)}</path>`};
+ let BEG='';const an=(at,v)=>n<2?'':`<animate attributeName="${at}" dur="${d}s"${BEG} repeatCount="indefinite" values="${v.join(';')}"${ez}/>`;
+ const shp=(g,fill,stroke)=>{const v=P.map(g);return`<path d="${v[0]}" fill="${fill}" stroke="${stroke||'#3b2410'}" stroke-width="${stroke==='none'?0:.9}" stroke-linejoin="round">${an('d',v)}</path>`};
+ const DK='rgba(8,22,60,.26)',LT='rgba(255,255,255,.22)';
+ const sd=(a,b,wa,wb,dir)=>shp(p=>shade(a(p),b(p),wa,wb,.24*dir*p.s,.52),DK,'none')+shp(p=>shade(a(p),b(p),wa,wb,-.26*dir*p.s,.24),LT,'none');
  const ell=(g,rx,ry,fill,stroke)=>{const v=P.map(g);return`<ellipse rx="${rx}" ry="${ry}" cx="${f1(v[0][0])}" cy="${f1(v[0][1])}" fill="${fill}" stroke="${stroke||'#2a1606'}" stroke-width=".8">${an('cx',v.map(p=>f1(p[0])))}${an('cy',v.map(p=>f1(p[1])))}</ellipse>`};
  const fwd=p=>front?0:p.s;
- const leg=(k,c)=>{const g=p=>p[k];return shp(p=>capsule(g(p)[0],g(p)[1],11,8.2),c.sk)+shp(p=>calf(g(p)[1],g(p)[2],8,5.4,-fwd(p)*(g(p)[2][0]>g(p)[1][0]?1:1)),c.sk)+shp(p=>calf(lerp(g(p)[1],g(p)[2],.28),g(p)[2],7.6,5.8,-fwd(p)),c.so,'#0a1f45')+shp(p=>capsule(g(p)[0],lerp(g(p)[0],g(p)[1],.42),12.5,11),c.pa,'#0a1424')+shp(p=>boot(g(p)[1],g(p)[2],p),c.bo,'#5a2200')};
- const arm=(k,c)=>{const g=p=>p[k];return shp(p=>capsule(g(p)[0],g(p)[1],6.6,5.4),c.sk)+shp(p=>capsule(g(p)[1],g(p)[2],5.4,4.2),c.sk)+shp(p=>capsule(g(p)[0],lerp(g(p)[0],g(p)[1],.5),8.8,7.6),c.sl,'#8a6a00')+ell(p=>g(p)[2],2.9,3.1,c.sk)};
+ const leg=(k,c)=>{const g=p=>p[k],K=p=>g(p)[1],A=p=>g(p)[2],H=p=>g(p)[0];return shp(p=>capsule(H(p),K(p),11.5,8.4),c.sk)+sd(H,K,11.5,8.4,1)+shp(p=>calf(K(p),A(p),8.4,5.4,-fwd(p)),c.sk)+sd(K,A,8,5,1)+ell(p=>lerp(K(p),A(p),.02),2.6,2.4,'rgba(255,255,255,.28)','none')+shp(p=>calf(lerp(K(p),A(p),.28),A(p),7.8,5.8,-fwd(p)),c.so,'#0a1f45')+sd(p=>lerp(K(p),A(p),.3),A,7.6,5.6,1)+shp(p=>capsule(H(p),lerp(H(p),K(p),.44),13,11.6),c.pa,'#0a1f45')+sd(H,p=>lerp(H(p),K(p),.44),13,11.6,1)+shp(p=>boot(K(p),A(p),p),c.bo,'#000')+shp(p=>boot(K(p),A(p),p,1),'#fff','none')};
+ const arm=(k,c)=>{const g=p=>p[k],S=p=>g(p)[0],E=p=>g(p)[1],W=p=>g(p)[2];return shp(p=>capsule(S(p),E(p),6.8,5.4),c.sk)+sd(S,E,6.8,5.4,1)+shp(p=>capsule(E(p),W(p),5.6,4.2),c.sk)+sd(E,W,5.6,4.2,1)+shp(p=>capsule(S(p),lerp(S(p),E(p),.52),9,7.8),c.sl,'#0a1f45')+sd(S,p=>lerp(S(p),E(p),.5),9,7.8,1)+ell(p=>g(p)[2],2.9,3.1,c.sk)};
  const F=COLS.f,B=COLS.b;
  let o=`<line x1="-120" y1="${GR}" x2="320" y2="${GR}" stroke="rgba(255,255,255,.3)" stroke-width="2"/>`+(m.props||'');
  const sx=P.map(p=>f1(p.hip[0]));o+=`<ellipse cx="${sx[0]}" cy="${GR}" rx="17" ry="3.2" fill="rgba(0,0,0,.3)">${an('cx',sx)}</ellipse>`;
+ if(still==null&&n>1){[[.07,.3],[.14,.16]].forEach(([lg,op])=>{BEG=` begin="${(-(d-d*lg*2)).toFixed(2)}s"`;const gl=k=>shp(p=>capsule(p[k][0],p[k][1],10,8),'#fff','none')+shp(p=>capsule(p[k][1],p[k][2],7.4,5.4),'#fff','none')+shp(p=>boot(p[k][1],p[k][2],p),'#fff','none');o+=`<g opacity="${op}">${gl('lL')+gl('lR')}</g>`});BEG=''}
  o+=arm('aL',B)+leg('lL',B);
- o+=shp(p=>capsule(lerp(p.hip,p.neck,.06),lerp(p.hip,p.neck,.93),p.front?17:13.5,p.front?20:12.5),F.sh,'#8a6a00');
- o+=shp(p=>capsule(p.hip,lerp(p.hip,p.neck,.17),p.front?18:14,p.front?17.5:13.5),F.pa,'#0a1424');
+ const tid='kst'+(++FIGN),T0=p=>lerp(p.hip,p.neck,.06),T1=p=>lerp(p.hip,p.neck,.93),tw=p=>p.front?17:13.5,tw2=p=>p.front?20:12.5;o+=`<defs><pattern id="${tid}" patternUnits="objectBoundingBox" patternContentUnits="objectBoundingBox" width="${front?.25:.34}" height="1"><rect x="0" width="${front?.125:.17}" height="1" fill="#1d55b3"/></pattern></defs>`;o+=shp(p=>capsule(T0(p),T1(p),tw(p),tw2(p)),F.sh,'#0a1f45');o+=shp(p=>capsule(T0(p),T1(p),tw(p),tw2(p)),`url(#${tid})`,'none');o+=shp(p=>shade(T0(p),T1(p),tw(p),tw2(p),-.25*p.s,.5),DK,'none');
+ if(!front)o+=shp(p=>capsule(p.hip,lerp(p.hip,p.neck,.17),14,13.5),F.pa,'#0a1f45');
  o+=shp(p=>capsule(p.neck,lerp(p.neck,p.head,.45),5.2,5),F.skd);
- o+=leg('lR',F);if(front)o+=shp(p=>capsule(lerp(p.hip,p.neck,.16),[p.hip[0],p.hip[1]+5],19,21),F.pa,'#0a1424');o+=arm('aR',F);
- o+=ell(p=>[p.head[0]-(p.front?0:p.s*1.6),p.head[1]-1.2],7.6,7.4,COLS.f.hair,'#2a1606');
- o+=ell(p=>[p.head[0]+(p.front?0:p.s*.8),p.head[1]+.6],6.6,7.4,F.sk);
+ o+=leg('lR',F);if(front)o+=shp(p=>{const[x,y]=p.hip,kl=lerp(p.lL[0],p.lL[1],.42),kr=lerp(p.lR[0],p.lR[1],.42);return`M${f1(x-9)},${f1(y-5)} L${f1(x+9)},${f1(y-5)} L${f1(kr[0]+6)},${f1(kr[1])} L${f1(kr[0]-5)},${f1(kr[1]+1)} L${f1(x)},${f1(y+3)} L${f1(kl[0]+5)},${f1(kl[1]+1)} L${f1(kl[0]-6)},${f1(kl[1])} Z`},F.pa,'#0a1f45')+shp(p=>capsule([p.hip[0]-8.5,p.hip[1]-4.5],[p.hip[0]+8.5,p.hip[1]-4.5],1.6,1.6),'#1d55b3','none');o+=arm('aR',F);
+ o+=ell(p=>[p.head[0]-(p.front?0:p.s*1.4),p.head[1]-1],6.8,6.7,COLS.f.hair,'#2a1606');
+ o+=ell(p=>[p.head[0]+(p.front?0:p.s*.8),p.head[1]+.8],5.9,6.8,F.sk);o+=ell(p=>[p.head[0]+(p.front?0:p.s*6.1),p.head[1]+1.6],front?0:1.1,1.4,F.sk,'none');
  o+=ell(p=>[p.head[0]-(p.front?0:p.s*2.4),p.head[1]+.8],1.5,2.2,F.skd,'none');
  o+=shp(p=>{const[x,y]=p.head,c=p.front?0:p.s*.8;return`M${f1(x-7+c)},${f1(y-1.5)} Q${f1(x+c)},${f1(y-10.5)} ${f1(x+7+c)},${f1(y-1.5)} Q${f1(x+c)},${f1(y-5.5)} ${f1(x-7+c)},${f1(y-1.5)} Z`},COLS.f.hair,'#2a1606');
  o+=ell(p=>[p.head[0]+(p.front?-2.4:p.s*4),p.head[1]+.4],1,1.2,'#1b1b1b','none');
  if(true){const v=P.map(p=>[p.head[0]+(p.front?2.4:p.s*4),p.head[1]+.4]);o+=`<ellipse rx="1" ry="1.2" cx="${f1(v[0][0])}" cy="${f1(v[0][1])}" fill="#1b1b1b" opacity="${front?1:0}">${an('cx',v.map(q=>f1(q[0])))}${an('cy',v.map(q=>f1(q[1])))}</ellipse>`}
- if(m.rope){const rv=P.map((p,i)=>{const a=p.aL[2],b=p.aR[2];return`M${f1(a[0])},${f1(a[1])} Q${f1((a[0]+b[0])/2)},${fr[i].rp} ${f1(b[0])},${f1(b[1])}`});o+=`<path d="${rv[0]}" stroke="#ff7a2f" stroke-width="2.2" fill="none">${an('d',rv)}</path>`}
+ if(m.rope){const rv=P.map((p,i)=>{const a=p.aL[2],b=p.aR[2];return`M${f1(a[0])},${f1(a[1])} Q${f1((a[0]+b[0])/2)},${fr[i].rp} ${f1(b[0])},${f1(b[1])}`});o+=`<path d="${rv[0]}" stroke="#fff" stroke-width="2.2" fill="none">${an('d',rv)}</path>`}
  if(fa.some(f=>f.b)){let last=fa.find(f=>f.b).b;const all=fa.map(f=>last=f.b||last);const bs=still==null?all:[all[Math.min(still,all.length-1)]];o+=`<g><circle r="7" cx="${bs[0][0]}" cy="${bs[0][1]}" fill="#fff" stroke="#10261a" stroke-width="1.6">${an('cx',bs.map(b=>b[0]))}${an('cy',bs.map(b=>b[1]))}</circle></g>`}
  const WIDE=['kick','wall','shuffle','skater'],follow=m.loop===false&&!WIDE.includes(name);
  if(follow){const vb=P.map(p=>`${(p.hip[0]-83).toFixed(1)} -14 166 126`);o+=n>1?`<animate attributeName="viewBox" dur="${d}s" repeatCount="indefinite" values="${vb.join(';')}"/>`:'';figure.vb=vb[0]}else figure.vb=WIDE.includes(name)?'0 -8 200 120':'17 -14 166 126';
@@ -724,6 +768,7 @@ const xpOf=w=>Math.round(dur(w)/6*MULT[w.lvl||2]);
 function dcard(w){const done=S.sessions.some(s=>s.w===w.id);const ex=w.steps.filter(s=>!s.rest&&s.k!=='warm'&&s.k!=='stretch');return`<button class="wc wide" data-w="${w.id}" type="button"><div class="pic">${demo(ex[0])}<span class="ribbon">Každý den jiný</span>${done?'<span class="done">dnes hotovo</span>':''}</div><div class="bd"><h3>${esc(w.name)}: ${ex.length} cviků za ${Math.round(dur(w)/60)} minut</h3><p>${esc(w.d)}</p><div class="chips">${ex.map(s=>`<span class="chip">${esc(s.n)}</span>`).join('')}</div></div></button>`}
 let B={min:7,lvl:2,foc:'Mix'},FL=0;try{const b=JSON.parse(localStorage.getItem('kt_build')||'null');if(b&&b.min)B=Object.assign(B,b)}catch(e){}
 function render(){renderTop();document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));const v=document.getElementById('view'),st=stats(),ch=chalId();
+ if(tab==='zapas'){v.innerHTML=`<div class="lead"><h2>Před zápasem</h2><p>Rozcvička pro celý tým U8, trenér vede s telefonem</p></div><div class="grid">${W.zapas.map(w=>card(w,st,false)).join('')}</div><p class="note">Tip pro trenéra: pusť hlas nahlas, ať ho slyší všichni. Kužely na 5 až 10 kroků, každý kluk svůj míč. U osmiletých víc her a krátké pauzy, rozcvička 6 až 10 minut stačí. Před každým cvikem hlas řekne, co se bude dělat.</p>`;return}
  if(tab==='vyzvy'){const wp=weekProg(),k=wkKey(),claimed=(S.bonus||[]).some(b=>b.wk===k),md=parseD(k),su=parseD(addD(k,6));v.innerHTML=`<div class="lead"><h2>Výzvy</h2><p>Týden ${md.getDate()}. ${md.getMonth()+1}. až ${su.getDate()}. ${su.getMonth()+1}.</p></div><div class="vz"><div class="wkc"><h3>Týdenní výzva ${claimed?'· splněno!':'· +'+WK_XP+' XP'}</h3>${wp.map(g=>`<div class="wg"><div class="wgt"><span>${g.t}</span><b>${g.v} / ${g.target}</b></div><div class="wbar"><i style="width:${Math.round(g.v/g.target*100)}%"></i></div></div>`).join('')}<p class="note">Každé pondělí nová výzva. Splň všechny tři a dostaneš bonus.</p></div><div class="rtc"><h3>Test reakce</h3>${reactView()}</div></div><h2 style="font-size:28px;margin-top:26px">Rekordy</h2>${recordsView(st)}`;return}
  if(tab==='trofeje'){const got=new Set(earned(st));const hist=S.sessions.slice().reverse().slice(0,30);v.innerHTML=`<div class="lead"><h2>Trofeje</h2><p>${got.size} z ${BADGES.length} odznaků · nejdelší série ${st.best} dní</p></div><div class="bgs">${BADGES.map(b=>`<div class="bg${got.has(b[0])?' got':''}"><div class="md"><svg width="38" height="38" viewBox="0 0 24 24"><path d="${IC[b[3]]}" fill="currentColor" fill-rule="evenodd"/></svg></div><b>${b[1]}</b><span>${b[2]}</span></div>`).join('')}</div><h2 style="font-size:28px;margin-top:30px">Odehrané tréninky</h2><div class="hist">${hist.length?hist.map(s=>{const w=byId(s.w);const d=parseD(String(s.d));return`<div class="hr"><span class="dt">${d.getDate()}. ${d.getMonth()+1}.</span><span><b>${esc(w?w.name:'Trénink')}</b>${s.g?` · ${Number(s.g)} gólů`:''}${s.j?` · ${Number(s.j)} sérií`:''}${s.c?' · výzva dne':''}</span><span class="xp">+${Number(s.xp)||0} XP</span></div>`}).join(''):'<p class="note">Zatím žádný trénink. První odznak čeká!</p>'}</div><button class="reset" id="reset" type="button">Smazat celý postup</button>`;return}
  const list=W[tab].filter(w=>!FL||w.lvl===FL),fo=Object.keys(FOC[tab]);if(!fo.includes(B.foc))B.foc='Mix';const pv=custom(tab,B.min,B.lvl,B.foc,'p'),nx=pv.steps.filter(s=>!s.rest&&s.k!=='warm'&&s.k!=='stretch').length;
@@ -753,17 +798,17 @@ document.getElementById('shade').onclick=close;
 // ---------- runner ----------
 let R0=null,raf=0,lock=null,SLOW=false;
 const COLMAP={'Žlutý!':'#ffd23f','Červený!':'#e63946','Modrý!':'#3a86ff','Zelený!':'#2ec27e'};
-function startRun(w){const steps=[{n:'Připrav se',s:5,rest:1,prep:1,t:'Za chvilku to začne.'},...w.steps];R0={w,steps,i:-1,end:0,left:0,paused:false,hits:{},chal:w.id===chalId(),next:0,last:'',lastSec:-1};beep(660,.08);go(0)}
+function startRun(w){const steps=[{n:'Připrav se',s:12,rest:1,prep:1,t:'Poslouchej trenéra, co budeš dělat.'},...w.steps];R0={w,steps,i:-1,end:0,left:0,paused:false,hits:{},chal:w.id===chalId(),next:0,last:'',lastSec:-1};beep(660,.08);go(0)}
 function stopRun(){cancelAnimationFrame(raf);R0=null;try{lock&&lock.release()}catch(e){}lock=null;try{speechSynthesis.cancel()}catch(e){}}
 function realIdx(){return R0.steps.slice(1).filter(s=>!s.rest)}
 function nextEx(i){for(let j=i+1;j<R0.steps.length;j++)if(!R0.steps[j].rest)return R0.steps[j];return null}
 function go(i){const r=R0;if(!r)return;if(i>=r.steps.length)return finish();r.i=i;const s=r.steps[i];r.end=performance.now()+s.s*1000;r.left=s.s;r.next=performance.now()+(s.calls?2500:1e12);r.lastSec=-1;
  const nx=nextEx(i),shown=s.rest?(nx||s):s,exs=r.steps.filter(x=>!x.rest),ei=s.rest?-1:exs.indexOf(s);
- ovc.innerHTML=`<div class="run${s.rest?' rest':''}"><div class="segs">${exs.map((x,j)=>`<i class="${j<ei||(s.rest&&nx&&j<exs.indexOf(nx))?'d':j===ei?'c':''}"></i>`).join('')}</div><div class="rhead"><span>${esc(r.w.name)}</span><span id="tot"></span></div><div class="rbody"><div class="rtop"><div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="10"/><circle id="arc" cx="50" cy="50" r="44" fill="none" stroke="${s.rest?'#8fd3ff':'#ffd23f'}" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/></svg><div class="num" id="num">${s.s}</div></div><div><div class="small" style="color:#fff;opacity:.8">${s.prep?'Začínáme':s.rest?'Pauza · další cvik':'Cvik '+(ei+1)+' z '+exs.length}</div><h2 class="rname">${esc(s.rest?(nx?nx.n:'Konec'):s.n)}</h2><p class="rtxt">${esc(s.rest?(nx?nx.t:''):s.t)}</p></div></div><div class="demo" id="demo">${demo(shown,SLOW?2.4:1)}<div class="call" id="call"></div><button class="slow" id="slow" type="button" aria-pressed="${SLOW}">${SLOW?"Normální rychlost":"Zpomalit"}</button><button class="zoom" id="zoom" type="button">Zvětšit</button></div><div class="rbot"><div class="how">${phases(shown)}${cues(shown)}</div><div>${s.hit?`<div class="hit"><button id="hitb" type="button">+ ${esc(s.hit)}</button><b id="hitn">${r.hits[i]||0}</b></div>`:''}${shown.q?`<a class="vid" id="vid" href="${yt(shown.q)}" target="_blank" rel="noopener">Krátká videa na YouTube</a>`:''}${!s.rest&&nx?`<div class="nxt">Potom: ${esc(nx.n)}</div>`:''}</div></div></div><div class="ctl"><button id="pz" type="button" class="p">Pauza</button><button id="sk" type="button">Přeskočit</button><button id="ex" type="button">Ukončit</button></div></div>`;
+ ovc.innerHTML=`<div class="run${s.rest?' rest':''}"><div class="segs">${exs.map((x,j)=>`<i class="${j<ei||(s.rest&&nx&&j<exs.indexOf(nx))?'d':j===ei?'c':''}"></i>`).join('')}</div><div class="rhead"><span>${esc(r.w.name)}</span><span id="tot"></span></div><div class="rbody"><div class="rtop"><div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="10"/><circle id="arc" cx="50" cy="50" r="44" fill="none" stroke="${s.rest?'#8cc0ff':'#fff'}" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/></svg><div class="num" id="num">${s.s}</div></div><div><div class="small" style="color:#fff;opacity:.8">${s.prep?'Začínáme':s.rest?'Pauza · další cvik':'Cvik '+(ei+1)+' z '+exs.length}</div><h2 class="rname">${esc(s.rest?(nx?nx.n:'Konec'):s.n)}</h2><p class="rtxt">${esc(s.rest?(nx?nx.t:''):s.t)}</p></div></div><div class="demo" id="demo">${demo(shown,SLOW?2.4:1)}<div class="call" id="call"></div><button class="slow" id="slow" type="button" aria-pressed="${SLOW}">${SLOW?"Normální rychlost":"Zpomalit"}</button><button class="zoom" id="zoom" type="button">Zvětšit</button></div><div class="rbot"><div class="how">${phases(shown)}${cues(shown)}</div><div>${s.hit?`<div class="hit"><button id="hitb" type="button">+ ${esc(s.hit)}</button><b id="hitn">${r.hits[i]||0}</b></div>`:''}${shown.q?`<a class="vid" id="vid" href="${yt(shown.q)}" target="_blank" rel="noopener">Krátká videa na YouTube</a>`:''}${!s.rest&&nx?`<div class="nxt">Potom: ${esc(nx.n)}</div>`:''}</div></div></div><div class="ctl"><button id="pz" type="button" class="p">Pauza</button><button id="sk" type="button">Přeskočit</button><button id="ex" type="button">Ukončit</button></div></div>`;
  document.getElementById('pz').onclick=togglePause;document.getElementById('sk').onclick=()=>go(r.i+1);document.getElementById('ex').onclick=()=>{if(confirmExit())close()};
  const sl=document.getElementById('slow');if(sl)sl.onclick=()=>{SLOW=!SLOW;const dm=document.getElementById('demo');dm.firstElementChild.outerHTML=demo(shown,SLOW?2.4:1);sl.textContent=SLOW?'Normální rychlost':'Zpomalit';sl.setAttribute('aria-pressed',SLOW)};const zm=document.getElementById('zoom');if(zm)zm.onclick=()=>{const dm=document.getElementById('demo');const on=dm.classList.toggle('full');zm.textContent=on?'Zmenšit':'Zvětšit'};const v=document.getElementById('vid');if(v)v.addEventListener('click',()=>{if(!r.paused)togglePause()});
  const hb=document.getElementById('hitb');if(hb)hb.onclick=()=>{r.hits[i]=(r.hits[i]||0)+1;document.getElementById('hitn').textContent=r.hits[i];beep(990,.1)};
- if(s.prep)say('Připrav se! První cvik: '+nx.n+'. '+nx.t);else if(s.rest)say(nx?'Pauza. Další bude: '+nx.n+'.':'Pauza.');else{beep(880,.25);say(s.n+'. '+s.t)}
+ const tipOf=x=>{try{const c=CUES[motionOf(x)];return c?' Pozor: '+c.slice(0,2).join('. ')+'.':''}catch(e){return''}};if(s.prep)say('Připrav se! První cvik: '+nx.n+'. '+nx.t+tipOf(nx));else if(s.rest)say(nx?'Pauza. Další cvik: '+nx.n+'. '+nx.t+tipOf(nx):'Pauza.');else{beep(880,.25);const pv=r.steps[i-1];say(pv&&pv.rest?'Jedeš! '+s.n+'.':'Jedeš! '+s.n+'. '+s.t)}
  cancelAnimationFrame(raf);tick()}
 let exitArm=0;function confirmExit(){const b=document.getElementById('ex');if(Date.now()-exitArm<3000)return true;exitArm=Date.now();b.textContent='Opravdu ukončit?';setTimeout(()=>{if(b.isConnected)b.textContent='Ukončit'},3000);return false}
 function togglePause(){const r=R0;if(!r)return;const b=document.getElementById('pz');if(r.paused){r.paused=false;r.end=performance.now()+r.left*1000;r.next=performance.now()+2000;b.textContent='Pauza';tick()}else{r.paused=true;r.left=Math.max(0,(r.end-performance.now())/1000);cancelAnimationFrame(raf);b.textContent='Pokračovat';try{speechSynthesis.cancel()}catch(e){}}}
@@ -774,7 +819,7 @@ function tick(){const r=R0;if(!r||r.paused)return;const now=performance.now(),s=
  if(s.calls&&now>=r.next&&rem>2){let c;do{c=s.calls[Math.floor(Math.random()*s.calls.length)]}while(s.calls.length>1&&c===r.last);r.last=c;const el=document.getElementById('call');if(el){el.textContent=c.replace('!','');el.style.background=COLMAP[c]||'#fff';el.classList.remove('on');void el.offsetWidth;el.classList.add('on');setTimeout(()=>{if(el.isConnected&&r.last===c)el.classList.remove('on')},1400)}say(c);beep(1200,.08);const[a,b]=s.iv;r.next=now+(a+Math.random()*(b-a))*1000}
  if(rem<=0){beep(990,.3);return go(r.i+1)}raf=requestAnimationFrame(tick)}
 function finish(){const r=R0;if(!r)return;const before=new Set(earned(stats())),lvB=level(stats().xp).n;let g=0,j=0;r.steps.forEach((s,i)=>{const h=r.hits[i]||0;if(s.hit==='Gól')g+=h;else if(s.hit)j+=h});const base=xpOf(r.w)*(r.chal?2:1),xp=base+g*5+j*3;S.sessions.push({d:today(),w:r.w.id,xp,g,j,c:r.chal?1:0,t:Date.now(),m:Math.round(dur(r.w)/60),l:r.w.lvl||2,f:r.w.focus});const wkNow=claimWeek();if(S.sessions.length>400)S.sessions=S.sessions.slice(-400);save();const st=stats(),nb=earned(st).filter(b=>!before.has(b)),lv=level(st.xp);stopRun();
- ovc.innerHTML=`<div class="run"><div class="fin"><h2>Hotovo!</h2><p style="font-weight:800;font-size:20px">${esc(r.w.name)} je splněný.</p><div class="xpb">+${xp} XP</div>${r.chal?'<p style="font-weight:800">Výzva dne splněna, body se zdvojnásobily!</p>':''}${wkNow?'<p class="disp" style="font-size:28px;color:#ffd23f">Týdenní výzva splněna! +'+WK_XP+' XP</p>':''}${g?`<p style="font-weight:800">Gólů: ${g}</p>`:''}${lv.n>lvB?`<p class="disp" style="font-size:32px;color:#8fd3ff">Nový level ${lv.n}: ${esc(lv.name)}</p>`:''}${nb.length?`<p style="font-weight:800">Nové odznaky:</p><ul>${nb.map(id=>`<li>${BADGES.find(b=>b[0]===id)[1]}</li>`).join('')}</ul>`:''}<p style="font-weight:800">Série: ${st.cur} ${st.cur===1?'den':st.cur<5?'dny':'dní'} v řadě</p><div class="btns" style="justify-content:center;margin-top:18px"><button class="big" id="ok" type="button">Super!</button></div></div></div>`;
+ ovc.innerHTML=`<div class="run"><div class="fin"><h2>Hotovo!</h2><p style="font-weight:800;font-size:20px">${esc(r.w.name)} je splněný.</p><div class="xpb">+${xp} XP</div>${r.chal?'<p style="font-weight:800">Výzva dne splněna, body se zdvojnásobily!</p>':''}${wkNow?'<p class="disp" style="font-size:28px;color:#fff">Týdenní výzva splněna! +'+WK_XP+' XP</p>':''}${g?`<p style="font-weight:800">Gólů: ${g}</p>`:''}${lv.n>lvB?`<p class="disp" style="font-size:32px;color:#8fd3ff">Nový level ${lv.n}: ${esc(lv.name)}</p>`:''}${nb.length?`<p style="font-weight:800">Nové odznaky:</p><ul>${nb.map(id=>`<li>${BADGES.find(b=>b[0]===id)[1]}</li>`).join('')}</ul>`:''}<p style="font-weight:800">Série: ${st.cur} ${st.cur===1?'den':st.cur<5?'dny':'dní'} v řadě</p><div class="btns" style="justify-content:center;margin-top:18px"><button class="big" id="ok" type="button">Super!</button></div></div></div>`;
  say('Hotovo! Výborná práce, Kryštofe. Získal jsi '+xp+' bodů.'+(nb.length?' A máš nový odznak!':''));beep(784,.15);setTimeout(()=>beep(1046,.3),180);document.getElementById('ok').onclick=()=>{close();render()}}
 // ---------- events ----------
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;tab=b.dataset.t;if(RT&&RT.to)clearTimeout(RT.to);RT=null;render()});
