@@ -467,7 +467,8 @@ Mo(E('Liftink',20,'Fotbalová abeceda. Malé rychlé krůčky, nohy skoro rovné
  R(15),
  X('Reakční starty',40,'Všichni v řadě v podřepu. Na povel vyrazte ke kuželu, pět kroků, a zpátky.','sprint','reaction sprint start kids football',['Teď!','Start!','Jeď!'],[4,6]),
  Mo(X('Klička a sprint',40,'Každý veď míč. Když řeknu kličku, udělej ji a hned vysprintuj s míčem ke kuželu.','dribble','soccer move then sprint drill kids',['Přešlapovačka a sprint!','Tahačka a sprint!','Cruyff a sprint!'],[5,7]),'moveSprint'),
- H('Střelba na brankáře',60,'Každý jednou vystřelí na branku. Brankář se rozchytá. Počítej góly.','shoot','shooting warm up goalkeeper kids','Gól'),
+ H('Nahrávka a střela',60,'Ve dvojicích. První přihraje spoluhráči, ten si míč zpracuje a vystřelí na branku. Pak se role vymění. Kdo dá gól, klepni na plus.','shoot','pass and shoot drill kids football','Gól'),
+ H('Střelba na brankáře',40,'Každý jednou vystřelí na branku. Brankář se rozchytá. Počítej góly.','shoot','shooting warm up goalkeeper kids','Gól'),
  Mo(E('Pokřik',20,'Všichni do kroužku, ruce dohromady a společně: Union! Jdeme na to!','stretch','team huddle kids football'),'jacks')]},
 {id:'z2',name:'Krátká rozcvička',focus:'Celý tým',eq:'kužely, míče',d:'Když je málo času: rozběhání s fotbalovou abecedou, míč a pár startů.',steps:[
  Mo(E('Liftink',15,'Fotbalová abeceda. Malé rychlé krůčky, nohy skoro rovné, odraz jen z kotníků.','sprint','ankling drill kids'),'ankling'),
@@ -481,7 +482,7 @@ Mo(E('Liftink',20,'Fotbalová abeceda. Malé rychlé krůčky, nohy skoro rovné
  Mo(E('Přihrávky ve dvojicích',45,'Přihraj, zastav, vrať. Obě nohy.','shoot','passing in pairs kids football'),'wall'),
  R(10),
  X('Starty na povel',30,'Na povel krátký sprint ke kuželu.','sprint','reaction sprint start kids',['Teď!','Start!'],[4,6]),
- H('Střela na branku',45,'Každý jedna nebo dvě střely na branku.','shoot','shooting warm up kids','Gól'),
+ H('Nahrávka a střela',45,'Ve dvojicích. První přihraje spoluhráči, ten si míč zpracuje a vystřelí na branku. Pak se role vymění. Kdo dá gól, klepni na plus.','shoot','pass and shoot drill kids football','Gól'),
  Mo(E('Pokřik',15,'Do kroužku a společně: Union!','stretch','team huddle kids football'),'jacks')]},
 {id:'z3',name:'Rozcvička hrou',focus:'Celý tým',eq:'rozlišováky, míče',d:'Rozcvička hlavně přes hry, děti U8 to baví nejvíc. Mezi hrami krátká fotbalová abeceda.',steps:[
  Mo(E('Na babu',60,'Jeden je baba a honí ostatní. Koho chytí, ten je baba. Jen v prostoru mezi kužely.','react','tag game warm up kids football'),'sprint'),
@@ -498,7 +499,8 @@ Mo(E('Liftink',20,'Fotbalová abeceda. Malé rychlé krůčky, nohy skoro rovné
  X('Semafor s míčem',45,'Zelená: rychle. Žlutá: pomalu. Červená: zastav míč.','dribble','traffic light dribbling game kids',['Zelená!','Žlutá!','Červená!'],[3,5]),
  R(15),
  X('Závody dvojic',40,'Dva vedle sebe. Na povel závod ke kuželu a zpátky.','sprint','partner race sprint kids',['Teď!','Start!'],[5,7]),
- H('Střelba na brankáře',60,'Každý vystřelí na branku. Kdo dá gól, zvedne ruce.','shoot','shooting warm up kids','Gól'),
+ H('Nahrávka a střela',60,'Ve dvojicích. První přihraje spoluhráči, ten si míč zpracuje a vystřelí na branku. Pak se role vymění. Kdo dá gól, klepni na plus.','shoot','pass and shoot drill kids football','Gól'),
+ H('Střelba na brankáře',40,'Každý vystřelí na branku. Kdo dá gól, zvedne ruce.','shoot','shooting warm up kids','Gól'),
  Mo(E('Pokřik',20,'Všichni do kroužku a společně: Union!','stretch','team huddle kids football'),'jacks')]}];
 let LAPS=2;try{LAPS=+localStorage.getItem('kt_laps')||2}catch(e){}
 const LAPV=[['Lehký klus kolem hřiště, všichni pohromadě. Nikdo nepředbíhá.','jog'],['Klus a krouž rukama, nejdřív dopředu, pak dozadu.','jog'],['Klus a na každé straně hřiště pár kroků bokem, jednou levým, jednou pravým ramenem.','shuffle'],['Klus a na rovince krátké zrychlení. V zatáčce zase zpomal.','sprint']];
