@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kryštofův trénink</title>
+<meta name="claude:search" content="Hravá fotbalová tréninková aplikace pro děti: trénink dne, který se každý den skládá z jiných cviků, vlastní trénink s nastavitelnou délkou a obtížností, animovaný hráč s rozfázováním pohybu a tipy na techniku, běžecká abeceda, a krátké 5–10minutové tréninky doma (žebřík, kužely, švihadlo, doteky s míčem) a na zahradě (sprinty, střelba na bránu, kličky, žonglování). Odpočet, hlasové pokyny v češtině, animovaný panáček, který předvádí každý cvik, a odkazy na videa. Body, levely, série dní a odznaky jako ve hře, na pozadí fotbalového hřiště se světelnou tabulí.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion for a kid: playful, loud, clear
+   IDEA a football pitch with a stadium scoreboard; workouts are match cards
+   PICTURE the scoreboard (level, XP, streak, week) and in the runner a huge countdown ring with an animated drill diagram
+   COLOUR pitch green field, chalk white, scoreboard yellow, flame orange
+   TYPE Baloo 2 display + Nunito text
+   LAYOUT laptop: title + scoreboard band, tabs, card grid; phone: stacked, full-screen runner */
+:root{color-scheme:light dark;--bg:light-dark(#eef6ea,#0a1f12);--ink:light-dark(#10261a,#eaf5ec);--pitch:#23913f;--pitch2:#1c7a34;--deep:#0d3a1f;--yel:#ffd23f;--org:#ff7a2f;--card:light-dark(#fff,#122d1c);--line:light-dark(#cfe3cc,#24462f);--mut:light-dark(#4a6152,#a9c3b1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;letter-spacing:.01em;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.top{background:var(--pitch) repeating-linear-gradient(90deg,var(--pitch) 0 70px,var(--pitch2) 70px 140px);color:#fff;padding:22px max(4vw,16px) 26px;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;right:-90px;top:50%;width:240px;height:240px;border:4px solid rgba(255,255,255,.35);border-radius:50%;transform:translateY(-50%);pointer-events:none}
+.wrap{max-width:1180px;margin:0 auto;position:relative;z-index:1}
+.hrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:22px;align-items:center}
+.hi h1{font-size:clamp(34px,5vw,52px);text-shadow:0 3px 0 rgba(0,0,0,.18)}
+.hi p{margin:8px 0 0;font-weight:700;opacity:.95;max-width:34em}
+.voice{margin-top:14px;display:inline-flex;gap:8px;align-items:center;background:rgba(0,0,0,.22);padding:8px 14px;border-radius:99px;font-weight:800;min-height:44px}
+.board{background:#0f1712;border:5px solid #2c3a31;border-radius:18px;padding:16px 18px;box-shadow:0 10px 0 rgba(0,0,0,.22);display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;color:#fff}
+.lvl{grid-row:span 2;width:96px;height:108px;display:grid;place-items:center;position:relative}
+.lvl svg{position:absolute;inset:0}
+.lvl b{position:relative;font:800 40px "Baloo 2";color:#0f1712;margin-top:-6px}
+.bn{font:800 24px "Baloo 2";color:var(--yel)}
+.bar{height:16px;background:#26332b;border-radius:99px;overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--yel),#ffe98a);border-radius:99px;transition:width .6s}
+.small{font-size:14px;color:#c9d6cd;font-weight:700}
+.stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.st{background:#18241c;border-radius:12px;padding:8px 10px;text-align:center}
+.st b{display:block;font:800 30px "Baloo 2";color:var(--yel);line-height:1.1}
+.st.f b{color:var(--org)}
+.st span{font-size:13px;color:#c9d6cd;font-weight:700}
+.week{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:4px}
+.dy{text-align:center;font-size:13px;font-weight:800;color:#c9d6cd}
+.dy i{display:block;margin:3px auto 0;width:26px;height:26px;border-radius:50%;border:2px solid #3b4b40}
+.dy.on i{background:var(--yel);border-color:var(--yel);box-shadow:0 0 10px rgba(255,210,63,.6)}
+.dy.now{color:#fff}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+.tabs .wrap{display:flex;gap:8px;padding:10px max(4vw,16px) 0}
+.tab{padding:12px 20px;border-radius:14px 14px 0 0;font:800 20px "Baloo 2";background:transparent;color:var(--mut);min-height:48px}
+.tab[aria-selected=true]{background:var(--pitch);color:#fff}
+main{padding:22px max(4vw,16px) 60px}
+.sec{max-width:1180px;margin:0 auto}
+.lead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:baseline;margin-bottom:14px}
+.lead h2{font-size:clamp(28px,3.4vw,38px)}
+.lead p{margin:0;color:var(--mut);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.wc{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:0;text-align:left;display:flex;flex-direction:column;overflow:hidden;transition:transform .15s}
+.top2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;margin-bottom:18px}
+@media(max-width:980px){.top2{grid-template-columns:minmax(0,1fr)}}
+.build{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:10px;align-content:start}
+.build h3{font-size:26px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.opts>span{width:6.2em;font-weight:800;color:var(--mut);font-size:14px}
+.opt{min-height:44px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--pitch) 12%,transparent);font-weight:800;font-size:15px}
+.opt[aria-pressed=true]{background:var(--pitch);color:#fff}
+.bgo{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:4px}
+.flt{margin:0 0 12px}
+.chip.l1{background:#2ec27e;color:#05301a}.chip.l2{background:#ffd23f;color:#3a2b00}.chip.l3{background:#e63946;color:#fff}
+.wc.wide{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr)}
+.wc.wide .pic{height:auto;min-height:150px}
+@media(max-width:640px){.wc.wide{grid-template-columns:minmax(0,1fr)}.wc.wide .pic{height:120px;min-height:0}}
+.wc:hover{transform:translateY(-3px)}
+.wc .pic{background:var(--pitch);height:120px;position:relative}
+.wc .pic svg{width:100%;height:100%;display:block}
+.wc .bd{padding:12px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.wc h3{font-size:24px}
+.wc p{margin:0;color:var(--mut);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.chip{font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--pitch) 15%,transparent);color:var(--ink);white-space:nowrap}
+.chip.y{background:var(--yel);color:#3a2b00}
+.chip.d{background:color-mix(in srgb,var(--org) 22%,transparent)}
+.ribbon{position:absolute;left:10px;top:10px;background:var(--yel);color:#3a2b00;font:800 15px "Baloo 2";padding:4px 10px;border-radius:8px}
+.done{position:absolute;right:10px;top:10px;background:#0f1712;color:var(--yel);font-weight:900;font-size:13px;padding:4px 9px;border-radius:8px}
+.note{margin:18px 0 0;font-size:14px;color:var(--mut);font-weight:700}
+.bgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.bg{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.bg .md{width:72px;height:72px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;background:#c9d1cb;color:#fff}
+.bg.got .md{background:radial-gradient(circle at 35% 30%,#ffe98a,var(--yel) 55%,#d9a400);color:#5a3d00;box-shadow:0 4px 0 #b88a00}
+.bg:not(.got){opacity:.6}
+.bg b{display:block;font:800 18px "Baloo 2"}
+.bg span{font-size:13px;color:var(--mut);font-weight:700}
+.hist{margin-top:26px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:6px 16px}
+.hr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.hr:last-child{border:0}
+.hr .dt{font-weight:900;white-space:nowrap;color:var(--mut);font-size:14px}
+.hr .xp{font-weight:900;color:var(--pitch);white-space:nowrap}
+.reset{margin-top:18px;background:transparent;border:2px solid var(--line);border-radius:12px;padding:10px 16px;color:var(--mut);font-weight:800;min-height:44px}
+/* sheet + runner */
+.ov{position:fixed;inset:0;z-index:20;display:none}
+.ov.on{display:block}
+.shade{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.sheet{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:var(--card);border-radius:22px;padding:0 0 18px}
+.sheet .pic{background:var(--pitch);height:150px}
+.sheet .pic svg{width:100%;height:100%;display:block}
+.sheet .in{padding:16px 20px 0}
+.sheet h2{font-size:34px}
+.steps{list-style:none;padding:0;margin:14px 0}
+.steps li{display:grid;grid-template-columns:44px 96px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);align-items:center}
+.mini{background:var(--pitch);border-radius:10px;height:58px;display:block;overflow:hidden}
+.mini svg{width:100%;height:100%;display:block}
+@media(max-width:480px){.steps li{grid-template-columns:40px 72px minmax(0,1fr)}.steps li a{grid-column:3}.mini{height:44px}}
+.steps li.r{color:var(--mut);font-size:14px}
+.steps .tm{font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
+.steps a{font-size:13px;font-weight:800;color:var(--pitch);white-space:nowrap}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.big{background:var(--yel);color:#3a2b00;font:800 24px "Baloo 2";padding:14px 26px;border-radius:16px;box-shadow:0 5px 0 #c99d00;min-height:56px}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #c99d00}
+.ghost{background:transparent;border:2px solid var(--line);border-radius:16px;padding:12px 20px;font-weight:900;min-height:56px}
+.run{position:absolute;inset:0;background:var(--deep) repeating-linear-gradient(90deg,#0d3a1f 0 60px,#0f4224 60px 120px);color:#fff;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));overflow:auto}
+.run.rest{background:#173a4f repeating-linear-gradient(90deg,#173a4f 0 60px,#1a4259 60px 120px)}
+.segs{display:flex;gap:4px}
+.segs i{flex:1;height:8px;border-radius:9px;background:rgba(255,255,255,.18)}
+.segs i.d{background:var(--yel)}
+.segs i.c{background:#fff}
+.rhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-weight:800}
+.rbody{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 28px;align-items:center;max-width:1100px;width:100%;margin:10px auto}
+.ring{position:relative;width:min(100%,340px);aspect-ratio:1;margin:0 auto}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(72px,16vw,120px) "Baloo 2";font-variant-numeric:tabular-nums}
+.call{position:absolute;inset:18%;border-radius:50%;display:none;place-items:center;text-align:center;font:800 clamp(30px,7vw,48px) "Baloo 2";color:#10261a;animation:pop .25s}
+.call.on{display:grid}
+@keyframes pop{from{transform:scale(.6)}to{transform:scale(1)}}
+.rname{font-size:clamp(30px,5vw,48px)}
+.rtxt{font-size:clamp(17px,2.2vw,21px);font-weight:700;margin:10px 0 12px;max-width:32em}
+.demo{background:rgba(0,0,0,.22);border-radius:16px;height:clamp(150px,26vh,240px);overflow:hidden}
+.demo svg{width:100%;height:100%;display:block}
+.demo{position:relative}
+.slow{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.45);color:#fff;border-radius:10px;padding:8px 12px;font-weight:800;font-size:14px;min-height:40px}
+.slow[aria-pressed=true]{background:var(--yel);color:#3a2b00}
+.how{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;margin-top:10px;align-items:center}
+.phs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ph{position:relative;background:rgba(0,0,0,.2);border-radius:10px;height:64px}
+.ph svg{width:100%;height:100%;display:block}
+.ph b{position:absolute;left:6px;top:3px;font-size:13px;color:var(--yel)}
+.cues{margin:0;padding-left:18px;font-weight:700;font-size:15px}
+.cues li{margin:2px 0}
+.tip{display:block;font-size:13px;font-weight:800;color:var(--pitch);margin-top:2px}
+@media(max-width:700px){.how{grid-template-columns:minmax(0,1fr)}.ph{height:52px}}
+.vid{display:inline-block;margin-top:10px;color:var(--yel);font-weight:900;min-height:44px;padding:10px 0}
+.nxt{margin-top:6px;font-weight:800;opacity:.85}
+.hit{margin-top:12px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hit button{background:var(--yel);color:#3a2b00;font:800 28px "Baloo 2";padding:12px 28px;border-radius:18px;box-shadow:0 5px 0 #c99d00;min-height:64px}
+.hit b{font:800 40px "Baloo 2";color:var(--yel)}
+.ctl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.ctl button{background:rgba(255,255,255,.14);padding:12px 22px;border-radius:14px;font-weight:900;min-height:52px;color:#fff}
+.ctl button.p{background:#fff;color:var(--deep)}
+.fin{text-align:center;margin:auto;max-width:520px}
+.fin h2{font-size:clamp(40px,8vw,64px);color:var(--yel)}
+.fin .xpb{font:800 64px "Baloo 2";margin:8px 0}
+.fin ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.fin li{background:var(--yel);color:#3a2b00;padding:6px 12px;border-radius:99px;font-weight:900}
+@media(max-width:820px){.hrow{grid-template-columns:minmax(0,1fr)}.top::after{display:none}}
+@media(max-width:700px){.rbody{grid-template-columns:minmax(0,1fr);gap:10px}.ring{width:min(72vw,300px)}.demo{height:120px}.rtxt{margin:6px 0}}
+@media(max-width:420px){.lvl{width:78px;height:88px}.lvl b{font-size:32px}.st b{font-size:24px}.tab{padding:10px 14px;font-size:18px}.dy i{width:22px;height:22px}}
+@media(prefers-reduced-motion:reduce){.wc,.bar i{transition:none}.call{animation:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap hrow">
+    <div class="hi">
+      <h1>Kryštofův trénink</h1>
+      <p>Krátké tréninky na 5 až 10 minut. Spusť, poslouchej trenéra v telefonu a sbírej body, levely a odznaky.</p>
+      <button class="voice" id="vbtn" type="button" aria-pressed="true">Hlas trenéra: zapnutý</button>
+    </div>
+    <div class="board" aria-label="Světelná tabule">
+      <div class="lvl"><svg viewBox="0 0 96 108" aria-hidden="true"><path d="M48 4 88 18v34c0 26-18 44-40 52C26 96 8 78 8 52V18Z" fill="#ffd23f" stroke="#fff" stroke-width="4"/></svg><b id="lvn">1</b></div>
+      <div><div class="bn" id="lvname">Nováček</div><div class="bar"><i id="xpbar" style="width:0"></i></div><div class="small" id="xptxt">0 XP</div></div>
+      <div class="stats">
+        <div class="st f"><b id="sStreak">0</b><span>dní v řadě</span></div>
+        <div class="st"><b id="sCount">0</b><span>tréninků</span></div>
+        <div class="st"><b id="sGoals">0</b><span>gólů</span></div>
+      </div>
+      <div class="week" id="week"></div>
+    </div>
+  </div>
+</header>
+<nav class="tabs"><div class="wrap" role="tablist">
+  <button class="tab" role="tab" id="t-doma" data-t="doma" aria-selected="true">Doma</button>
+  <button class="tab" role="tab" id="t-zahrada" data-t="zahrada" aria-selected="false">Zahrada</button>
+  <button class="tab" role="tab" id="t-trofeje" data-t="trofeje" aria-selected="false">Trofeje</button>
+</div></nav>
+<main><div class="sec" id="view"></div></main>
+<div class="ov" id="ov"><div class="shade" id="shade"></div><div id="ovc"></div></div>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const E=(n,s,t,k,q)=>({n,s,t,k,q});
+const R=s=>({n:'Pauza',s,rest:1,t:'Vydýchej se a připrav se.'});
+const X=(n,s,t,k,q,calls,iv)=>({n,s,t,k,q,calls,iv:iv||[2.6,4]});
+const H=(n,s,t,k,q,hit)=>({n,s,t,k,q,hit:hit||'Gól'});
+const WARM=(t,s)=>E('Rozcvička',s||30,t,'warm','football warm up kids');
+const STR=s=>E('Protažení',s||30,'Výborně! Protáhni si lýtka a stehna a pomalu dýchej.','stretch','stretching after football kids');
+const COL=['Žlutý!','Červený!','Modrý!','Zelený!'];
+const Mo=(s,m)=>({...s,m});
+const W={doma:[
+{id:'h1',name:'Rychlé nohy',focus:'Rychlost',eq:'žebřík',d:'Frekvence a lehkost nohou na žebříku.',steps:[
+ WARM('Lehké poskoky na místě a krouž rukama.',40),
+ E('Jedna noha do každého pole',30,'Běž po žebříku a dej jednu nohu do každého pole. Po špičkách a rychle.','ladder','agility ladder one foot in each hole drill kids'),R(20),
+ E('Dvě nohy do pole',30,'Teď obě nohy do každého pole. Malé rychlé krůčky.','ladder2','agility ladder two feet in each hole drill'),R(20),
+ E('Bokem dovnitř a ven',30,'Postav se bokem. Dovnitř, dovnitř, ven, ven. Hlídej si rytmus.','lside','agility ladder lateral in in out out drill'),R(20),
+ E('Skoky snožmo',30,'Skákej snožmo z pole do pole. Měkce dopadej na špičky.','ladder','agility ladder two foot jumps drill kids'),R(20),
+ X('Rychlé nohy na povel',30,'Cupitej na místě. Když řeknu směr, skoč tam a cupitej dál.','react','quick feet reaction drill kids soccer',['Vlevo!','Vpravo!','Dopředu!','Dozadu!']),
+ STR(40)]},
+{id:'h2',name:'Švihadlo turbo',focus:'Dynamika',eq:'švihadlo',d:'Odraz, rytmus a výbušnost.',steps:[
+ WARM('Klus na místě a krouž rameny.'),
+ E('Přeskoky snožmo',30,'Přeskakuj snožmo. Malé skoky, ruce u těla.','rope','jump rope basics kids'),R(20),
+ E('Běžecký krok',30,'Přeskakuj střídavě, jako když běžíš.','rope','jump rope running step tutorial'),R(20),
+ E('Jen levá noha',20,'Skákej jen po levé noze.','rope','jump rope one foot hops tutorial'),R(15),
+ E('Jen pravá noha',20,'A teď jen po pravé noze.','rope','jump rope one foot hops tutorial'),R(15),
+ E('Rychlá série',20,'Co nejrychleji! Počítej přeskoky.','rope','jump rope speed step kids'),R(20),
+ E('Ze strany na stranu',30,'Přeskakuj snožmo kousek doleva a kousek doprava.','rope','jump rope side to side jumps tutorial'),R(20),
+ E('Finále',30,'Poslední kolo! Jakýkoli styl, hlavně nepřestat.','rope','jump rope tricks kids'),
+ STR()]},
+{id:'h3',name:'Kuželová kličkovačka',focus:'Technika',eq:'kužely, míč',d:'Vedení míče v malém prostoru.',steps:[
+ WARM('Postav pět kuželů do řady asi metr od sebe a lehce poklusej kolem nich.'),
+ E('Slalom vnitřní stranou',40,'Veď míč slalomem mezi kužely jen vnitřní stranou nohy. Malé doteky.','slalom','football cone dribbling inside foot drill kids'),R(20),
+ E('Slalom vnější stranou',40,'Teď vnější stranou nohy. Míč drž blízko.','slalom','cone dribbling outside foot drill soccer'),R(20),
+ E('Podrážkou bokem',40,'Tahej míč podrážkou do strany mezi kužely. Levou i pravou.','slalom','soccer sole roll drill kids'),R(20),
+ E('Otočka u kuželu',40,'Veď míč ke kuželu, otoč se s míčem a vrať se zpátky.','turn','soccer drag back turn kids'),R(20),
+ E('Rychlý slalom',30,'Teď co nejrychleji, ale míč musí zůstat u nohy.','slalom','fast cone dribbling drill kids'),R(20),
+ E('Tvůj trik',30,'Udělej se míčem svůj nejlepší trik.','dribble','easy soccer skills for kids'),
+ STR()]},
+{id:'h4',name:'Tisíc doteků',focus:'Technika',eq:'míč',d:'Citlivé nohy a cit pro míč.',steps:[
+ WARM('Lehké poskoky a pár ťuknutí do míče.'),
+ E('Ťukání podrážkou',30,'Střídavě ťukej podrážkou na vršek míče. Levá, pravá, rychle!','touch','soccer toe taps drill kids'),R(15),
+ E('Z nohy na nohu',30,'Posílej si míč vnitřní stranou z nohy na nohu.','touch','soccer inside touches bell drill'),R(15),
+ E('Tah podrážkou',30,'Stáhni míč podrážkou k sobě a pošli ho dopředu. Střídej nohy.','turn','soccer pull push drill kids'),R(15),
+ E('Kolem míče',30,'Ťukej podrážkou na míč a přitom ho obejdi dokola.','touch','soccer toe taps around the ball'),R(15),
+ E('Rychlá kombinace',30,'Střídej ťukání a přihrávky z nohy na nohu, jak chceš.','touch','soccer ball mastery kids'),R(15),
+ H('Žonglování',40,'Zkus žonglovat. Za každé tři doteky bez spadnutí klepni na plus.','juggle','how to juggle a soccer ball for kids','Série'),
+ STR()]},
+{id:'h5',name:'Bleskové reakce',focus:'Reakce',eq:'4 barevné kužely',d:'Start na povel a změny směru.',steps:[
+ WARM('Dej čtyři kužely do čtverce, asi dva kroky od středu. Žlutý, červený, modrý a zelený.'),
+ X('Dotkni se kuželu',30,'Stůj uprostřed a cupitej. Když řeknu barvu, dotkni se kuželu a vrať se.','react','reaction cone drill soccer colors kids',COL,[3,4]),R(20),
+ X('Rychleji',30,'Stejně, ale rychleji!','react','reaction cone drill soccer colors kids',COL,[2.5,3.5]),R(20),
+ X('Jen bokem',30,'Ke kuželům se pohybuj jen bokem.','react','lateral shuffle reaction drill kids',COL,[3,4]),R(20),
+ X('S míčem',30,'Teď s míčem! Doveď míč ke kuželu té barvy.','react','dribbling reaction drill colors kids',COL,[3.5,4.5]),R(20),
+ X('Finále',30,'Poslední kolo, ukaž co umíš!','react','reaction cone drill soccer colors kids',COL,[2.5,3.5]),
+ STR()]},
+{id:'h6',name:'Výbušné nohy',focus:'Dynamika',eq:'kužel',d:'Výskoky, odrazy a bruslař pro rychlý start.',steps:[
+ WARM('Lehký klus na místě, krouž rukama a rameny.',40),
+ E('Skipink na místě',30,'Kolena vysoko, rychlé malé krůčky, ruce pracují.','sprint','high knees drill kids'),R(15),
+ E('Výskoky z podřepu',30,'Podřep a vyskoč co nejvýš. Měkce dopadni a hned znovu.','jump','squat jumps for kids'),R(20),
+ E('Bruslař',30,'Skákej z nohy na nohu do stran jako bruslař. Chvilku podrž rovnováhu.','skater','skater jumps for kids'),R(20),
+ E('Přeskoky kuželu bokem',30,'Skákej snožmo přes kužel zleva doprava a zpátky. Rychle a lehce.','skater','lateral cone hops drill kids'),R(20),
+ E('Panák',30,'Roznožit, snožit a ruce nad hlavu. Co nejrychleji!','jump','jumping jacks kids'),R(20),
+ X('Rychlé nohy na povel',40,'Cupitej na místě. Když řeknu směr, skoč tam a cupitej dál.','react','quick feet reaction drill kids soccer',['Vlevo!','Vpravo!','Dopředu!','Dozadu!'],[2.5,3.5]),R(20),
+ X('Bruslař na povel',30,'Skákej bruslaře a na Stop zůstaň stát na jedné noze.','skater','skater jumps balance kids',['Stop!','Jeď!'],[3,4]),R(20),
+ E('Výskok a sprint',30,'Výskok z podřepu a hned dva rychlé kroky dopředu. Otoč se a znovu.','jump','jump and sprint drill kids'),R(20),
+ E('Finále výskoků',30,'Kolik výskoků dáš? Jdi na maximum!','jump','squat jumps for kids'),
+ STR(40)]},
+{id:'h7',name:'Žebřík profík',focus:'Rychlost',eq:'žebřík',d:'Těžší kroky na žebříku pro rychlé nohy.',steps:[
+ WARM('Poskoky na místě a kroužení rukama.',40),
+ E('Jedna noha do pole',30,'Rychle, jedna noha do každého pole.','ladder','agility ladder one foot in each hole drill kids'),R(15),
+ E('Ickey shuffle',30,'Dovnitř, dovnitř, ven. Pořád dokola a pořád dopředu.','lside','ickey shuffle agility ladder'),R(20),
+ E('Panák v žebříku',30,'Snožmo do pole, pak roznožmo vedle žebříku. Tam a zpátky do dalšího pole.','ladder2','hopscotch agility ladder drill'),R(20),
+ E('Bokem vysoká kolena',30,'Bokem po žebříku, kolena nahoru, obě nohy do každého pole.','ladder','lateral high knees agility ladder'),R(20),
+ E('Čelem dovnitř a ven',30,'Dvě nohy do pole, pak obě ven do stran. Dopředu dalším polem.','lside','in and out agility ladder drill'),R(20),
+ E('Levá noha',20,'Skákej po levé noze z pole do pole.','ladder','single leg hops agility ladder'),R(15),
+ E('Pravá noha',20,'A teď po pravé.','ladder','single leg hops agility ladder'),R(15),
+ E('Snožmo bokem',30,'Bokem a snožmo z pole do pole.','ladder','lateral two foot jumps agility ladder'),R(20),
+ E('Žebřík a sprint',40,'Proběhni žebřík a za ním tři rychlé kroky sprintu. Zpátky chůzí.','sprint','agility ladder into sprint drill'),
+ STR(40)]},
+{id:'h8',name:'Švihadlo a žebřík',focus:'Dynamika',eq:'švihadlo, žebřík',d:'Střídání švihadla a žebříku, 9 minut v tempu.',steps:[
+ WARM('Klus na místě a krouž rameny.'),
+ E('Švihadlo snožmo',40,'Přeskakuj snožmo, ruce u těla.','rope','jump rope basics kids'),R(20),
+ E('Žebřík jedna noha',40,'Jedna noha do každého pole, co nejrychleji.','ladder','agility ladder one foot in each hole drill kids'),R(20),
+ E('Švihadlo běžecký krok',40,'Přeskakuj střídavě, jako když běžíš.','rope','jump rope running step tutorial'),R(20),
+ E('Žebřík bokem',40,'Bokem dovnitř, dovnitř, ven, ven.','lside','agility ladder lateral in in out out drill'),R(20),
+ E('Švihadlo rychlá série',30,'Co nejrychleji!','rope','jump rope speed step kids'),R(20),
+ E('Žebřík snožmo',40,'Skoky snožmo z pole do pole.','ladder','agility ladder two foot jumps drill kids'),R(20),
+ E('Švihadlo ze strany na stranu',40,'Snožmo kousek doleva a kousek doprava.','rope','jump rope side to side jumps tutorial'),R(20),
+ X('Rychlé nohy na povel',40,'Cupitej a skoč tam, kam řeknu.','react','quick feet reaction drill kids soccer',['Vlevo!','Vpravo!','Dopředu!','Dozadu!'],[2.5,3.5]),
+ STR(40)]},
+{id:'h9',name:'Kuželový souboj',focus:'Rychlost',eq:'2 kužely, míč',d:'Pohyb bokem, změny směru a osmičky.',steps:[
+ WARM('Dej dva kužely asi tři kroky od sebe. Lehce poklusej kolem nich.'),
+ E('Bokem mezi kužely',30,'Bokem tam a zpět, u kuželu se dotkni rukou.','shuffle','lateral shuffle cone drill kids'),R(20),
+ X('Změna směru na povel',40,'Pohybuj se bokem. Když řeknu Změna, hned to otoč na druhou stranu.','shuffle','change of direction drill kids',['Změna!'],[2,3.5]),R(20),
+ E('Sprint a zpátky pozpátku',30,'Sprint ke kuželu, zpátky pozpátku.','sprint','sprint backpedal drill kids'),R(20),
+ E('Osmičky',40,'Běhej osmičky kolem kuželů, nízko a rychle.','dribble','figure 8 cone drill kids'),R(20),
+ E('Osmičky s míčem',40,'Teď osmičky s míčem u nohy.','dribble','figure 8 dribbling drill kids'),R(20),
+ X('Ke kuželu na povel',40,'Stůj mezi kužely. Na Vlevo nebo Vpravo se dotkni toho kuželu.','shuffle','reaction shuffle drill kids',['Vlevo!','Vpravo!'],[2.5,3.5]),R(20),
+ E('Finále bokem',30,'Co nejvíc dotyků kuželů za 30 sekund!','shuffle','lateral shuffle cone drill kids'),
+ STR(40)]},
+{id:'h10',name:'Běh na místě',focus:'Běh',eq:'zeď, kus místa',d:'Technika běhu: paže, kolena, rychlé nohy.',steps:[
+ WARM('Lehké poskoky na místě.'),
+ Mo(E('Práce paží',30,'Mírný výkrok a ruce jako při sprintu. Lokty u těla, ruce od kapsy k bradě.','sprint','sprint arm action drill kids'),'arms'),R(15),
+ Mo(E('Liftink',30,'Rychlé malé krůčky na špičkách.','sprint','running drills ankling kids'),'ankling'),R(15),
+ Mo(E('Skipink s rukama',30,'Kolena do výšky pasu a k tomu ruce.','sprint','A skip drill kids'),'highknees'),R(20),
+ Mo(E('Zakopávání',30,'Paty ke kraťasům.','sprint','butt kicks drill kids'),'buttkicks'),R(20),
+ Mo(E('Kolena u zdi',30,'Opři se o zeď v náklonu a střídej kolena nahoru. Tělo rovné.','sprint','wall drill sprint kids'),'wallDrill'),R(20),
+ Mo(X('Výbuch na povel',40,'Lehký liftink. Na Teď pět vteřin skipink naplno.','sprint','fast feet burst drill kids',['Teď!'],[5,7]),'highknees'),R(20),
+ Mo(E('Kolena u zdi rychle',30,'Co nejrychlejší střídání kolen!','sprint','wall drill sprint fast'),'wallDrill'),
+ STR()]},
+{id:'h11',name:'Kouzla s míčem',focus:'Technika',eq:'míč',d:'Oblíbené triky: V-tah, L-otočka, přešlap, croqueta.',steps:[
+ WARM('Lehké ťukání do míče.'),
+ E('Ťukání podrážkou',30,'Rychle střídej nohy na míči.','touch','soccer toe taps drill kids'),R(15),
+ Mo(E('V-tah',40,'Stáhni míč podrážkou k sobě a vnitřní stranou ho pošli šikmo dopředu.','turn','v pull soccer drill kids'),'pullPush'),R(20),
+ E('L-otočka',40,'Stáhni míč za stojnou nohu a pošli ho do strany.','turn','L turn soccer drill kids'),R(20),
+ Mo(E('Podrážka a vnitřek',40,'Podrážkou přetáhni míč do strany a zastav ho vnitřní stranou druhé nohy.','touch','sole roll inside touch drill'),'inside'),R(20),
+ Mo(E('Přešlap',40,'Obkroč míč nohou zvenku dovnitř, pak druhou nohou.','touch','soccer step over tutorial kids'),'stepover'),R(20),
+ Mo(E('Croqueta',40,'Rychle přehoď míč z nohy na nohu do strany.','touch','la croqueta tutorial kids'),'inside'),R(20),
+ E('Cruyffova otočka',40,'Naznač přihrávku a stáhni míč za stojnou nohu.','turn','cruyff turn tutorial kids'),
+ STR()]}],
+zahrada:[
+{id:'g1',name:'Sprinty a starty',focus:'Rychlost',eq:'2 kužely',d:'Výbušný start a rychlé první kroky.',steps:[
+ WARM('Lehký klus po zahradě a krouž rukama.',40),
+ E('Skipink',20,'Zvedej kolena vysoko, malé rychlé kroky.','sprint','A skip drill kids'),
+ E('Zakopávání',20,'Paty ke kraťasům!','sprint','butt kicks drill kids'),R(20),
+ X('Start na povel',30,'Stoupni si ke kuželu. Když zavolám Teď, sprintuj k druhému kuželu a zpátky jdi chůzí.','sprint','sprint start reaction drill kids soccer',['Teď!'],[6,8]),R(20),
+ X('Start z kleku',30,'Klekni si na jedno koleno. Na povel vyraz!','sprint','sprint start reaction drill kids soccer',['Teď!'],[6,8]),R(20),
+ X('Start zády',30,'Stoupni si zády ke kuželu. Na povel se otoč a sprintuj.','sprint','turn and sprint drill kids',['Teď!'],[6,8]),R(20),
+ E('Pozpátku a sprint',30,'Pět kroků pozpátku, otočka a sprint. Opakuj.','sprint','backpedal turn sprint drill kids'),R(20),
+ STR(40)]},
+{id:'g2',name:'Střelec',focus:'Střelba',eq:'branka, míč',d:'Přesnost a technika střely.',steps:[
+ WARM('Klus kolem branky a pár lehkých přihrávek.'),
+ H('Přihrávka do brány',40,'Z pěti kroků přihraj vnitřní stranou do brány. Přesnost je víc než síla. Za každý gól klepni na Gól.','shoot','how to pass a soccer ball inside foot kids'),R(20),
+ H('Pravá noha nártem',45,'Rozběh a střela nártem. Kotník pevně, špička dolů.','shoot','how to shoot a soccer ball instep kids'),R(20),
+ H('Levá noha nártem',45,'Teď slabší noha! I ta potřebuje trénink.','shoot','how to shoot with weak foot kids'),R(20),
+ H('Do rohů',45,'Miř do rohů branky. Trefa do rohu je nejlepší.','shoot','soccer shooting accuracy drill kids'),R(20),
+ H('Vedení a střela',50,'Veď míč od kuželu a z pohybu vystřel.','shoot','dribble and shoot drill kids'),R(20),
+ H('Penalty',40,'Penalty! Rozmysli si roh a nekoukej tam.','shoot','how to take a penalty kids'),
+ STR()]},
+{id:'g3',name:'Kličkař',focus:'Technika',eq:'kužely, míč',d:'Vedení míče, otočky a změny směru.',steps:[
+ WARM('Lehký klus s míčem u nohy.'),
+ E('Vedení po zahradě',40,'Veď míč po celé zahradě. Míč blízko u nohy, hlavu nahoru.','dribble','soccer dribbling for kids basics'),
+ X('Stop a jeď',40,'Veď míč. Na Stop ho zastav podrážkou, na Jeď vyraz.','dribble','soccer dribbling stop and go drill',['Stop!','Jeď!'],[3,4.5]),R(20),
+ E('Slalom kuželů',40,'Slalom mezi kužely oběma nohama.','slalom','football cone dribbling drill kids'),R(20),
+ E('Otočka vnitřní stranou',40,'Veď míč, přitáhni ho vnitřní stranou a otoč se na druhou stranu.','turn','soccer inside cut turn tutorial kids'),R(20),
+ X('Změna směru na povel',40,'Veď míč a poslouchej, kam máš zatočit.','dribble','change of direction dribbling drill kids',['Vlevo!','Vpravo!','Otoč!'],[3,4.5]),R(20),
+ E('Klička a střela',40,'Slalom kolem kuželů a na konci střela do brány.','shoot','dribble and shoot drill kids'),
+ STR()]},
+{id:'g4',name:'Žonglér',focus:'Technika',eq:'míč',d:'Cit v noze a koordinace.',steps:[
+ WARM('Pinkej si míč v rukou a lehce poskakuj.'),
+ E('Nahoď a chyť',30,'Pusť míč na nohu, kopni ho nahoru a chyť do rukou.','juggle','soccer juggling drop kick catch drill kids'),R(15),
+ H('Pravá noha',40,'Žongluj pravou nohou. Za každé tři doteky klepni na plus.','juggle','how to juggle a soccer ball for kids','Série'),R(15),
+ H('Levá noha',40,'Teď levou nohou.','juggle','juggling weak foot kids','Série'),R(15),
+ H('Střídavě',40,'Pravá, levá, pravá, levá.','juggle','soccer juggling alternating feet kids','Série'),R(15),
+ H('Stehno a noha',40,'Zkus stehno a pak nohu.','juggle','soccer juggling thigh foot tutorial kids','Série'),R(15),
+ H('Rekordní pokus',40,'Kolik vydržíš? Jdi na rekord!','juggle','juggling tips kids soccer','Série'),
+ STR()]},
+{id:'g5',name:'Zápasový mix',focus:'Mix',eq:'branka, kužely, míč',d:'Všechno dohromady jako v zápase.',steps:[
+ WARM('Lehký klus a krouž rukama.',40),
+ E('Skipink',20,'Kolena nahoru, rychlé kroky.','sprint','A skip drill kids'),
+ X('Start na povel',30,'Na povel sprint ke kuželu a zpátky chůzí.','sprint','sprint start reaction drill kids soccer',['Teď!'],[6,8]),R(20),
+ H('Vedení a střela',45,'Veď míč a z pohybu vystřel na bránu.','shoot','dribble and shoot drill kids'),R(20),
+ X('Reakce s míčem',40,'Veď míč a poslouchej povely.','dribble','reaction dribbling drill kids',['Vlevo!','Vpravo!','Střela!'],[3.5,5]),R(20),
+ E('Pět sprintů',40,'Sprint ke kuželu a zpátky, pětkrát po sobě.','sprint','shuttle sprint drill kids'),R(30),
+ H('Penalty',45,'Penalty! Rozmysli si roh.','shoot','how to take a penalty kids'),R(20),
+ E('Kličky v kruhu',40,'Veď míč v kruhu kolem kuželů, střídej nohy.','dribble','circle dribbling drill kids'),R(20),
+ H('Finální střely',40,'Poslední střely. Dej to tam!','shoot','soccer shooting drill kids'),
+ STR(40)]},
+{id:'g6',name:'Rychlá střela',focus:'Střelba',eq:'branka, míče',d:'Střela na povel, po sprintu a z otočky.',steps:[
+ WARM('Klus kolem branky a pár lehkých přihrávek.',40),
+ E('Skipink',20,'Kolena nahoru, rychlé kroky.','sprint','A skip drill kids'),
+ {...X('Střela na povel',45,'Měj míč u nohy pět kroků před brankou. Když řeknu Střílej, vystřel co nejrychleji.','shoot','quick shooting reaction drill kids',['Střílej!'],[5,7]),hit:'Gól'},R(20),
+ H('Rozehraj a střílej',45,'Pošli si míč kousek dopředu a hned bez zastavení vystřel.','shoot','one touch shooting drill kids'),R(20),
+ H('Sprint a střela',45,'Sprint od kuželu k míči a hned střela.','shoot','sprint and shoot drill kids soccer'),R(20),
+ {...X('Otočka a střela',45,'Stůj zády k brance s míčem. Na povel se otoč a střílej.','shoot','turn and shoot drill kids',['Teď!'],[6,8]),hit:'Gól'},R(20),
+ {...X('Levačkou na povel',45,'Stejně jako předtím, ale levou nohou.','shoot','weak foot shooting drill kids',['Střílej!'],[5,7]),hit:'Gól'},R(20),
+ H('Tři míče za sebou',45,'Polož míče vedle sebe a vystřel je co nejrychleji po sobě. Pak je posbírej. Když máš jen jeden míč, běhej pro něj sprintem.','shoot','rapid fire shooting drill kids'),
+ STR(40)]},
+{id:'g7',name:'Sprint a gól',focus:'Dynamika',eq:'branka, kužely, míč',d:'Výbušné sprinty a rychlé zakončení.',steps:[
+ WARM('Lehký klus po zahradě.',40),
+ E('Zakopávání',20,'Paty ke kraťasům!','sprint','butt kicks drill kids'),
+ E('Skipink',20,'Kolena vysoko!','sprint','A skip drill kids'),R(15),
+ X('Start zády',30,'Zády ke kuželu, na povel otočka a sprint.','sprint','turn and sprint drill kids',['Teď!'],[6,8]),R(20),
+ E('Cik-cak sprint',30,'Sprintuj cik-cak mezi kužely, v zatáčkách nízko.','slalom','zig zag sprint cone drill kids'),R(20),
+ H('Sprint a střela',45,'Sprint k míči a hned střela.','shoot','sprint and shoot drill kids soccer'),R(20),
+ {...X('Vedení a povely',45,'Veď míč a poslouchej. Na Střela hned vystřel.','dribble','reaction dribbling drill kids',['Vlevo!','Vpravo!','Střela!'],[3.5,5]),hit:'Gól'},R(20),
+ E('Pět sprintů',40,'Sprint ke kuželu a zpátky, pětkrát po sobě.','sprint','shuttle sprint drill kids'),R(20),
+ {...X('Rychlá střela na povel',45,'Míč před brankou. Na Střílej to tam napal!','shoot','quick shooting reaction drill kids',['Střílej!'],[5,7]),hit:'Gól'},
+ STR(40)]},
+{id:'g8',name:'Běžecká abeceda',focus:'Běh',eq:'2 kužely',d:'Základy techniky běhu, úseky asi 10 metrů.',steps:[
+ WARM('Lehký klus po zahradě a krouž rukama.',40),
+ Mo(E('A-chůze',30,'Chůze s kolenem vysoko a špičkou nahoru. Ruce jako při běhu.','sprint','A march drill kids'),'aMarch'),R(15),
+ Mo(E('Skipink',30,'Kolena nahoru, malé rychlé kroky, pomalu dopředu.','sprint','A skip drill kids'),'highknees'),R(20),
+ Mo(E('Zakopávání',30,'Paty ke kraťasům, pomalu dopředu.','sprint','butt kicks drill kids'),'buttkicks'),R(20),
+ Mo(E('Liftink',30,'Rychlé krůčky na špičkách.','sprint','running drills ankling kids'),'ankling'),R(20),
+ Mo(E('Překračování bokem',30,'Bokem dopředu, noha střídavě překračuje před a za.','shuffle','carioca drill kids'),'carioca'),R(20),
+ E('Rovinka',30,'Deset metrů sprint se vším, co ses naučil: kolena, ruce, špičky.','sprint','sprint technique for kids'),
+ STR(40)]},
+{id:'g9',name:'Abeceda pro profíky',focus:'Běh',eq:'2 kužely',d:'Těžší cvičení běžecké abecedy a výbušné starty.',steps:[
+ WARM('Klus, skipink a zakopávání na rozehřátí.',40),
+ Mo(E('Předkopávání',35,'Koleno nahoru, bérec vykopni dopředu a nohu stáhni pod sebe.','sprint','B skip drill kids'),'bskip'),R(15),
+ Mo(E('Kotníkový běh',35,'Malé rychlé odrazy z kotníků.','sprint','ankling drill sprint'),'ankling'),R(15),
+ Mo(E('Odpichy',35,'Dlouhé skoky z nohy na nohu, koleno vysoko dopředu.','sprint','bounding drill kids'),'bounding'),R(20),
+ Mo(E('Skipink do sprintu',35,'Pět metrů skipink a hned sprint.','sprint','A skip into sprint drill kids'),'highknees'),R(20),
+ Mo(E('Padavý start',35,'Stůj rovně, padej dopředu a vyraz.','sprint','falling start sprint drill'),'fallStart'),R(20),
+ X('Sprint se změnou',35,'Sprint dopředu. Na Vlevo nebo Vpravo hned zatoč.','sprint','change of direction sprint drill kids',['Vlevo!','Vpravo!'],[2.5,3.5]),R(20),
+ X('Start zády',35,'Zády ke kuželu, na povel otočka a sprint.','sprint','turn and sprint drill kids',['Teď!'],[6,8]),
+ STR(40)]},
+{id:'g10',name:'Zeď a gól',focus:'Technika',eq:'zeď nebo garáž, branka, míč',d:'Přihrávky o zeď, zpracování a střela.',steps:[
+ WARM('Klus a lehké pinkání míče.'),
+ Mo(H('Přihrávky o zeď',40,'Přihrávej vnitřní stranou o zeď a míč zastav. Klepni za každou přihrávku.','shoot','wall passing drill kids soccer','Přihrávka'),'wall'),R(20),
+ Mo(H('Levou o zeď',40,'Teď levou nohou.','shoot','weak foot wall passing kids','Přihrávka'),'wall'),R(20),
+ Mo(H('Z první o zeď',40,'Vrať míč zpátky o zeď bez zastavení.','shoot','one touch wall passing kids','Přihrávka'),'wall'),R(20),
+ Mo(H('Zeď a střela',45,'Přihraj o zeď, zpracuj a vystřel na bránu.','shoot','wall pass and shoot drill kids'),'wall'),R(20),
+ H('Do rohů',40,'Miř do rohů branky.','shoot','soccer shooting accuracy drill kids'),
+ STR()]}]};
+const ALL=[...W.doma,...W.zahrada];
+const LVL0={h1:1,h2:2,h3:1,h4:1,h5:2,h6:3,h7:3,h8:2,h9:2,h10:2,h11:3,g1:1,g2:1,g3:2,g4:2,g5:2,g6:3,g7:3,g8:1,g9:3,g10:1};ALL.forEach(w=>w.lvl=LVL0[w.id]||2);
+const byId=id=>{if(/^D-(doma|zahrada)-\d{4}-\d\d-\d\d$/.test(id)){const [,p,...d]=id.split('-');return daily(p,d.join('-'))}if(/^C-/.test(id)){const q=id.split('-');return custom(q[1],+q[3]||7,+q[2]||2,q[4]||'Mix','x')}return ALL.find(w=>w.id===id)};
+const dur=w=>w.steps.reduce((a,s)=>a+s.s,0);
+const SPEEDF=['Rychlost','Reakce','Dynamika','Běh'];
+// ---------- drill diagrams ----------
+const cone=(x,y,c)=>`<path d="M${x-7},${y+7} L${x},${y-9} L${x+7},${y+7}Z" fill="${c||'#ff7a2f'}" stroke="#fff" stroke-width="1.5"/>`;
+const ball=(dur,path,extra)=>`<circle r="6" fill="#fff" stroke="#10261a" stroke-width="1.5"><animateMotion dur="${dur}s" repeatCount="indefinite" path="${path}" ${extra||''}/></circle>`;
+const ladderG=()=>`<g stroke="#ffd23f" stroke-width="2.5" fill="none"><rect x="20" y="42" width="160" height="36" rx="2"/>${[40,60,80,100,120,140,160].map(x=>`<line x1="${x}" y1="42" x2="${x}" y2="78"/>`).join('')}</g>`;
+const foot=(dur,path,beg)=>`<ellipse rx="5" ry="3.5" fill="#fff"><animateMotion dur="${dur}s" begin="${beg||0}s" repeatCount="indefinite" path="${path}" calcMode="discrete" keyPoints="${Array.from({length:9},(_,i)=>(i/8).toFixed(3)).join(';')}" keyTimes="${Array.from({length:9},(_,i)=>(i/8).toFixed(3)).join(';')}"/></ellipse>`;
+const zig=()=>{let d='M30,96',x=30;for(let i=0;i<4;i++){d+=` L${x},60 L${x+20},60 L${x+20},96 L${x+40},96`;x+=40}return d};
+const slal=()=>{let d='M15,60';[40,70,100,130,160].forEach((x,i)=>{d+=` Q${x},${i%2?92:28} ${x+15},60`});return d};
+const DEMO={
+ ladder:()=>ladderG()+foot(2.4,'M10,56 L190,56')+foot(2.4,'M10,64 L190,64',.15),
+ ladder2:()=>ladderG()+foot(3.2,'M10,55 L190,55')+foot(3.2,'M10,65 L190,65',.08),
+ lside:()=>ladderG()+`<circle r="7" fill="#fff"><animateMotion dur="4s" repeatCount="indefinite" path="${zig()}"/></circle>`,
+ rope:()=>`<g transform="translate(100,0)"><g><animateTransform attributeName="transform" type="translate" values="0,0;0,-12;0,0" dur=".6s" repeatCount="indefinite"/><circle cy="36" r="9" fill="#fff"/><path d="M0,45 L0,76 M0,76 L-8,96 M0,76 L8,96 M0,52 L-16,64 M0,52 L16,64" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g><ellipse cy="62" rx="26" ry="48" fill="none" stroke="#ffd23f" stroke-width="3"><animate attributeName="ry" values="48;6;48" dur=".6s" repeatCount="indefinite"/></ellipse></g><line x1="40" y1="108" x2="160" y2="108" stroke="rgba(255,255,255,.4)" stroke-width="2"/>`,
+ slalom:()=>[40,70,100,130,160].map((x,i)=>cone(x+15-15+0,60)).join('')+`<path d="${slal()}" stroke="rgba(255,255,255,.35)" stroke-dasharray="4 5" fill="none" stroke-width="2"/>`+ball(4,slal()),
+ turn:()=>cone(160,60)+`<path d="M30,60 L148,60" stroke="rgba(255,255,255,.35)" stroke-dasharray="4 5" stroke-width="2"/>`+ball(3,'M30,58 L146,58 A7,7 0 1 1 146,66 L30,66'),
+ touch:()=>`<circle cx="100" cy="62" r="13" fill="#fff" stroke="#10261a" stroke-width="2"/><ellipse cx="76" cy="84" rx="9" ry="6" fill="#ffd23f"><animate attributeName="cy" values="84;66;84;84" dur="1s" repeatCount="indefinite"/></ellipse><ellipse cx="124" cy="84" rx="9" ry="6" fill="#ffd23f"><animate attributeName="cy" values="84;84;66;84" dur="1s" repeatCount="indefinite"/></ellipse>`,
+ react:()=>cone(40,24,'#ffd23f')+cone(160,24,'#e63946')+cone(40,98,'#3a86ff')+cone(160,98,'#2ec27e')+`<circle r="8" fill="#fff"><animateMotion dur="6s" repeatCount="indefinite" path="M100,60 L48,30 L100,60 L152,92 L100,60 L152,30 L100,60 L48,92 L100,60"/></circle>`,
+ sprint:()=>cone(25,60)+cone(178,60)+`<circle r="8" fill="#fff"><animateMotion dur="4s" repeatCount="indefinite" path="M30,72 L172,72 L30,72" keyPoints="0;.5;1" keyTimes="0;.28;1" calcMode="linear"/></circle>`,
+ shoot:()=>`<g stroke="#fff" stroke-width="3" fill="none"><path d="M168,22 L192,22 L192,98 L168,98 Z"/></g><g stroke="rgba(255,255,255,.35)">${[30,40,50,60,70,80,90].map(y=>`<line x1="168" y1="${y}" x2="192" y2="${y}"/>`).join('')}</g>`+cone(40,84)+ball(1.8,'M40,72 Q110,20 182,34'),
+ juggle:()=>`<path d="M80,104 L110,104 L118,98" stroke="#ffd23f" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="104" r="11" fill="#fff" stroke="#10261a" stroke-width="2"><animate attributeName="cy" values="90;32;90" dur="1s" keySplines=".2 .7 .4 1;.6 0 .8 .3" calcMode="spline" repeatCount="indefinite"/></circle>`,
+ dribble:()=>`<path d="M30,60 C30,18 95,18 100,60 S170,102 170,60 S105,18 100,60 S30,102 30,60" stroke="rgba(255,255,255,.35)" stroke-dasharray="4 5" fill="none" stroke-width="2"/>`+ball(5,'M30,60 C30,18 95,18 100,60 S170,102 170,60 S105,18 100,60 S30,102 30,60'),
+ warm:()=>`<ellipse cx="100" cy="60" rx="70" ry="34" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="2" stroke-dasharray="4 5"/><circle r="8" fill="#fff"><animateMotion dur="5s" repeatCount="indefinite" path="M30,60 A70,34 0 1 1 170,60 A70,34 0 1 1 30,60"/></circle>`,
+ jump:()=>`<g transform="translate(100,0)"><g><animateTransform attributeName="transform" type="translate" values="0,10;0,-16;0,10" dur=".9s" repeatCount="indefinite"/><circle cy="36" r="9" fill="#fff"/><path d="M0,45 L0,76 M0,76 L-10,96 M0,76 L10,96 M0,52 L-14,36 M0,52 L14,36" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g></g><line x1="50" y1="108" x2="150" y2="108" stroke="rgba(255,255,255,.4)" stroke-width="2"/>`,
+ skater:()=>`<ellipse cx="50" cy="88" rx="10" ry="4" fill="rgba(255,255,255,.25)"/><ellipse cx="150" cy="88" rx="10" ry="4" fill="rgba(255,255,255,.25)"/>`+cone(100,84)+`<circle r="8" fill="#fff"><animateMotion dur="1.6s" repeatCount="indefinite" path="M50,80 Q100,20 150,80 Q100,20 50,80"/></circle>`,
+ shuffle:()=>cone(40,60)+cone(160,60)+`<path d="M52,78 L148,78" stroke="rgba(255,255,255,.35)" stroke-dasharray="4 5" stroke-width="2"/><circle r="8" fill="#fff"><animateMotion dur="2.2s" repeatCount="indefinite" path="M52,78 L148,78 L52,78"/></circle>`,
+ stretch:()=>`<g transform="translate(100,10)"><circle cy="20" r="9" fill="#fff"/><g stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"><path d="M0,29 L0,62 L-14,96 M0,62 L22,94"><animate attributeName="d" values="M0,29 L0,62 L-14,96 M0,62 L22,94;M0,29 L0,62 L-22,96 M0,62 L30,96;M0,29 L0,62 L-14,96 M0,62 L22,94" dur="4s" repeatCount="indefinite"/></path><path d="M0,38 L-22,24 M0,38 L22,24"/></g></g>`
+};
+// ---------- animated figure ----------
+const GR=108,rad=d=>d*Math.PI/180;
+const sg=(p,a,l)=>[p[0]+Math.sin(rad(a))*l,p[1]+Math.cos(rad(a))*l];
+function pose(f){const s=f.f?-1:1,A=v=>v*s,lL=[A(f.l[0]),A(f.l[1])],lR=[A(f.l[2]),A(f.l[3])];const fy=(a,b)=>17*Math.cos(rad(a))+17*Math.cos(rad(b));const y=GR-3-Math.max(fy(...lL),fy(...lR))-(f.air||0);const hip=[f.x,y],t=180-A(f.t||0),neck=sg(hip,t,26),head=sg(neck,t,10);const lb=(o,a,b,l1,l2)=>{const m=sg(o,a,l1);return[o,m,sg(m,b,l2)]};return{hip,neck,head,aL:lb(neck,A(f.a[0]),A(f.a[1]),14,13),aR:lb(neck,A(f.a[2]),A(f.a[3]),14,13),lL:lb(hip,...lL,17,17),lR:lb(hip,...lR,17,17)}}
+const pd=ps=>'M'+ps.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L');
+const FR=(x,t,a,l,o)=>Object.assign({x,t,a,l},o||{});
+const ST={t:0,a:[-12,-6,12,6],l:[-5,-3,5,3]};
+const RUN=[{t:12,a:[45,110,-40,5],l:[-35,-70,35,5]},{t:12,a:[5,60,-5,40],l:[35,-40,0,-5],air:2},{t:12,a:[-40,5,45,110],l:[35,5,-35,-70]},{t:12,a:[-5,40,5,60],l:[0,-5,35,-40],air:2}];
+const SPR=RUN.map(f=>({...f,t:20,air:(f.air||0)+2,a:f.a.map(v=>v*1.2),l:f.l.map(v=>v*1.2)}));
+const JOG=RUN.map(f=>({...f,t:6,a:f.a.map(v=>v*.6),l:f.l.map(v=>v*.6)}));
+const gait=(g,n,x0,x1,o)=>Array.from({length:n*4},(_,i)=>({...g[i%4],x:x0+(x1-x0)*i/(n*4-1),...(o?o(i,x0+(x1-x0)*i/(n*4-1)):{})}));
+const swap=a=>[a[2],a[3],a[0],a[1]];
+const ladderP=`<g stroke="#ffd23f" stroke-width="2"><path d="M18,104 L182,104 M14,113 L186,113" />${Array.from({length:9},(_,i)=>`<path d="M${22+i*19},104 L${18+i*20},113"/>`).join('')}</g>`;
+const goalP=`<path d="M170,108 V28 H196 V108" stroke="#fff" stroke-width="3" fill="none"/><g stroke="rgba(255,255,255,.35)">${[40,52,64,76,88,100].map(y=>`<line x1="170" y1="${y}" x2="196" y2="${y}"/>`).join('')}</g>`;
+const cones=xs=>xs.map(x=>cone(x,100)).join('');
+const BALLY=101;
+const MOT={
+ jog:{dur:.8,frames:JOG.map(f=>({...f,x:100}))},
+ highknees:{dur:.55,frames:[FR(100,0,[50,150,-30,20],[0,0,90,0]),FR(100,0,[10,60,10,60],[5,0,5,0],{air:3}),FR(100,0,[-30,20,50,150],[90,0,0,0]),FR(100,0,[10,60,10,60],[5,0,5,0],{air:3})]},
+ buttkicks:{dur:.55,frames:[FR(100,5,[40,120,-30,10],[0,0,5,-150]),FR(100,5,[5,60,5,60],[0,0,0,0],{air:2}),FR(100,5,[-30,10,40,120],[5,-150,0,0]),FR(100,5,[5,60,5,60],[0,0,0,0],{air:2})]},
+ sprint:{dur:2.2,loop:false,props:cones([25,180]),frames:gait(SPR,3,30,170)},
+ start:{dur:3.2,loop:false,props:cones([25,180]),frames:[...Array(4).fill(FR(38,40,[-40,10,40,100],[-35,-45,55,0])),...gait(SPR,3,40,170)]},
+ kneel:{dur:3.2,loop:false,props:cones([25,180]),frames:[...Array(4).fill(FR(38,25,[-20,10,30,60],[0,-90,80,0])),...gait(SPR,3,40,170)]},
+ ladderRun:{dur:2.4,loop:false,props:ladderP,frames:gait(RUN,4,25,175)},
+ ladderTwo:{dur:3,loop:false,props:ladderP,frames:Array.from({length:14},(_,i)=>i%2?FR(32+(i-1)/2*21+10,8,[60,95,55,90],[14,-28,10,-24],{air:13}):FR(32+i/2*21,25,[-50,-20,-45,-15],[55,-15,50,-12]))},
+ ladderSide:{dur:3,loop:false,props:ladderP,frames:Array.from({length:12},(_,i)=>FR(30+i*12,0,[-30,10,30,-10],i%2?[-8,-4,8,4]:[-24,-12,24,12],{air:i%2?4:0}))},
+ shuffle:{dur:2.6,props:cones([30,170]),frames:[...[60,74,88,102,116,132].map((x,i)=>FR(x,0,[-30,10,30,-10],i%2?[-8,-4,8,4]:[-24,-12,24,12],{air:i%2?3:0})),FR(140,15,[-20,0,60,30],[-24,-12,24,12]),...[126,112,98,84,70].map((x,i)=>FR(x,0,[-30,10,30,-10],i%2?[-24,-12,24,12]:[-8,-4,8,4],{air:i%2?0:3})),FR(60,-15,[-60,-30,20,0],[-24,-12,24,12])]},
+ jacks:{dur:.9,frames:[FR(100,0,[-10,-5,10,5],[-4,-2,4,2]),FR(100,0,[-75,-95,75,95],[-12,-12,12,12],{air:6}),FR(100,0,[-125,-150,125,150],[-22,-22,22,22]),FR(100,0,[-75,-95,75,95],[-12,-12,12,12],{air:6})]},
+ squat:{dur:1.3,frames:[FR(100,0,ST.a,ST.l),FR(100,10,[-60,-80,60,80],[-70,15,70,-15]),FR(100,10,[-60,-80,60,80],[-70,15,70,-15]),FR(100,0,[-160,-170,160,170],[-6,-4,6,4],{air:18}),FR(100,0,[-60,-60,60,60],[-30,5,30,-5])]},
+ rope:{dur:.65,rope:1,frames:[FR(100,0,[-25,-70,25,70],[-6,2,6,-2],{rp:-45}),FR(100,0,[-25,-70,25,70],[-5,-5,5,5],{air:6,rp:80}),FR(100,0,[-25,-70,25,70],[-4,-10,4,10],{air:12,rp:150}),FR(100,0,[-25,-70,25,70],[-5,-5,5,5],{air:6,rp:80})]},
+ skater:{dur:1.6,props:cone(100,100),frames:[FR(55,-10,[-60,-80,40,60],[15,-5,-35,-60]),FR(55,-10,[-60,-80,40,60],[15,-5,-35,-60]),FR(100,0,[-20,-10,20,10],[-6,-3,6,3],{air:18}),FR(145,10,[-40,-60,60,80],[35,60,-15,5]),FR(145,10,[-40,-60,60,80],[35,60,-15,5]),FR(100,0,[-20,-10,20,10],[-6,-3,6,3],{air:18})]},
+ toeTaps:{dur:.55,frames:[FR(100,5,[30,90,-20,20],[0,0,60,0],{b:[118,BALLY]}),FR(100,5,[10,50,10,50],[5,-5,15,-10],{air:3,b:[118,BALLY]}),FR(100,5,[-20,20,30,90],[60,0,0,0],{b:[118,BALLY]}),FR(100,5,[10,50,10,50],[15,-10,5,-5],{air:3,b:[118,BALLY]})]},
+ inside:{dur:.8,frames:[FR(100,0,[-30,-15,30,15],[-22,8,8,4],{b:[112,BALLY]}),FR(100,0,[-30,-15,30,15],[-8,-4,22,-8],{b:[88,BALLY]})]},
+ pullPush:{dur:1.2,frames:[FR(100,0,[25,60,-20,10],[-5,0,60,0],{b:[118,BALLY]}),FR(100,0,[20,50,-15,10],[-5,0,32,-12],{b:[106,BALLY]})]},
+ dribble:{dur:4,loop:false,frames:gait(JOG,4,25,155,(i,x)=>({b:[x+17+(i%4===0?3:0),BALLY]}))},
+ slalom:{dur:4,loop:false,props:cones([70,110,150]),frames:gait(JOG,4,25,155,(i,x)=>({b:[x+17+(i%4===0?3:0),BALLY]}))},
+ turn:{dur:4.4,loop:false,props:cone(172,100),frames:[...gait(JOG,2,30,140,(i,x)=>({b:[x+17,BALLY]})),FR(146,-10,[30,60,-30,0],[0,0,50,10],{b:[158,BALLY]}),FR(146,0,ST.a,[-5,-3,5,3],{f:1,b:[134,BALLY]}),...gait(JOG,2,140,40,(i,x)=>({f:1,b:[x-17,BALLY]}))]},
+ kick:{dur:2.4,loop:false,props:goalP,frames:[...gait(JOG,1,25,62,()=>({b:[94,BALLY]})),FR(76,-5,[60,40,-60,-40],[5,0,-50,-100],{b:[94,BALLY]}),FR(80,-10,[55,30,-50,-30],[0,0,45,25],{b:[94,BALLY]}),FR(82,-12,[50,30,-45,-30],[0,0,80,70],{b:[140,62]}),FR(82,-5,[30,40,-30,-20],[0,0,40,20],{b:[184,46]}),FR(82,0,ST.a,[0,0,10,0],{b:[184,100]}),FR(82,0,[160,170,-160,-170],[0,0,10,0],{b:[184,100]})]},
+ juggle:{dur:1.1,frames:[FR(100,0,[60,80,-50,-20],[0,0,40,70],{b:[127,80]}),FR(100,0,[50,70,-40,-20],[0,0,15,5],{b:[126,56]}),FR(100,0,[50,70,-40,-20],[0,0,5,0],{b:[125,38]}),FR(100,0,[50,70,-40,-20],[0,0,15,5],{b:[126,58]})]},
+ ankling:{dur:.36,frames:[FR(100,5,[35,100,-25,10],[0,0,12,-12]),FR(100,5,[-25,10,35,100],[12,-12,0,0])]},
+ arms:{dur:.5,frames:[FR(100,8,[50,130,-45,10],[-12,-6,14,4]),FR(100,8,[-45,10,50,130],[-12,-6,14,4])]},
+ wallDrill:{dur:.7,props:'<rect x="150" y="20" width="10" height="88" fill="rgba(255,255,255,.55)"/>',frames:[FR(108,35,[100,100,100,100],[-25,-25,80,0]),FR(108,35,[100,100,100,100],[-25,-25,-25,-25]),FR(108,35,[100,100,100,100],[80,0,-25,-25]),FR(108,35,[100,100,100,100],[-25,-25,-25,-25])]},
+ fallStart:{dur:3.4,loop:false,props:cones([180]),frames:[FR(35,0,[0,0,0,0],[0,0,0,0]),FR(35,0,[0,0,0,0],[0,0,0,0]),FR(36,12,[5,5,5,5],[-10,-10,-10,-10]),FR(38,25,[10,10,10,10],[-20,-20,-20,-20]),...gait(SPR,3,42,170)]},
+ aMarch:{dur:3.2,loop:false,frames:Array.from({length:8},(_,i)=>FR(40+i*16,3,i%2?[-30,20,50,140]:[50,140,-30,20],i%2?[90,10,0,0]:[0,0,90,10]))},
+ bskip:{dur:3.2,loop:false,frames:(()=>{const o=[];for(let c=0;c<3;c++){const x=40+c*40;o.push(FR(x,5,[50,130,-30,20],[0,0,85,0]),FR(x+8,5,[45,120,-25,20],[0,0,75,75]),FR(x+16,5,[10,60,10,60],[0,0,10,0],{air:2}),FR(x+22,5,[-30,20,50,130],[85,0,0,0]),FR(x+30,5,[-25,20,45,120],[75,75,0,0]),FR(x+38,5,[10,60,10,60],[10,0,0,0],{air:2}))}return o})()},
+ bounding:{dur:2.4,loop:false,frames:(()=>{const o=[];for(let c=0;c<3;c++){const x=25+c*50;o.push(FR(x,10,[50,120,-50,0],[-40,-50,60,0],{air:12}),FR(x+12,10,[10,50,10,50],[-10,-20,20,-5]),FR(x+25,10,[-50,0,50,120],[60,0,-40,-50],{air:12}),FR(x+37,10,[10,50,10,50],[20,-5,-10,-20]))}return o})()},
+ carioca:{dur:2.4,loop:false,frames:Array.from({length:10},(_,i)=>FR(40+i*12,0,[-70,-80,70,80],[[-12,-5,12,5],[14,6,8,4],[-12,-5,12,5],[16,10,-4,0]][i%4]))},
+ stepover:{dur:1.6,frames:[FR(100,0,[-30,-20,30,20],[-10,-4,10,4],{b:[100,BALLY]}),FR(100,-8,[-35,-25,30,20],[-10,-4,-25,-5],{b:[100,BALLY]}),FR(100,8,[-30,-20,40,30],[-10,-4,30,22],{b:[100,BALLY]}),FR(100,0,[-30,-20,30,20],[-10,-4,10,4],{b:[100,BALLY]}),FR(100,8,[-30,-20,35,25],[25,5,10,4],{b:[100,BALLY]}),FR(100,-8,[-40,-30,30,20],[-30,-22,10,4],{b:[100,BALLY]})]},
+ wall:{dur:1.6,props:'<rect x="182" y="30" width="12" height="78" fill="rgba(255,255,255,.55)"/>',frames:[FR(80,0,[30,40,-30,-10],[0,0,-30,-20],{b:[98,BALLY]}),FR(82,-5,[40,40,-40,-20],[0,0,40,15],{b:[98,BALLY]}),FR(82,0,[20,30,-20,-10],[0,0,10,0],{b:[176,BALLY]}),FR(80,0,[30,40,-30,-10],[0,0,25,0],{b:[120,BALLY]}),FR(80,0,[30,40,-30,-10],[0,0,25,0],{b:[100,BALLY]})]},
+ stretch:{dur:3,frames:[FR(100,0,[175,180,-175,-180],[-45,-45,55,0]),FR(100,0,[170,180,-170,-180],[-50,-50,62,0])]}
+};
+const K2M={ladder:'ladderRun',ladder2:'ladderTwo',lside:'ladderSide',rope:'rope',slalom:'slalom',turn:'turn',touch:'toeTaps',react:'shuffle',sprint:'sprint',shoot:'kick',juggle:'juggle',dribble:'dribble',warm:'jog',stretch:'stretch',jump:'squat',skater:'skater',shuffle:'shuffle'};
+function motionOf(x){if(typeof x==='string')return K2M[x]||'jog';if(x.m)return x.m;if(x.k==='ladder'&&/snožmo/i.test(x.n||''))return/bokem/i.test(x.n)?'ladderSide':'ladderTwo';const n=x.n||'';if(x.k==='jump'&&/^Panák/.test(n))return'jacks';if(/Skipink/.test(n))return'highknees';if(/Zakopáv/.test(n))return'buttkicks';if(/nohy na nohu/.test(n))return'inside';if(/Tah podrážkou|Podrážkou bokem/.test(n))return'pullPush';if(/kleku/.test(n))return'kneel';if(x.k==='sprint'&&x.calls)return'start';return K2M[x.k]||'jog'}
+const SK='#f1c27d',SKB='#d2a463',SHO='#1d3557',SHOB='#14243d',SHOE='#ff7a2f',SHOEB='#c85a1c',HAIR='#5a3b1e';
+const lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+function figure(name,still,sp){const m=MOT[name]||MOT.jog;const fa=m.loop===false?m.frames:[...m.frames,m.frames[0]];const fr=still==null?fa:[fa[Math.min(still,fa.length-1)]];const P=fr.map(pose),d=(m.dur*(sp||1)).toFixed(2),n=fr.length;
+ const ez=m.loop!==false&&n>1?` calcMode="spline" keyTimes="${fr.map((_,i)=>(i/(n-1)).toFixed(3)).join(';')}" keySplines="${Array(n-1).fill('.4 0 .6 1').join(';')}"`:'';
+ const an=(at,v)=>n<2?'':`<animate attributeName="${at}" dur="${d}s" repeatCount="indefinite" values="${v.join(';')}"${ez}/>`;
+ const path=(g,c,w)=>`<path d="${g(P[0])}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none">${an('d',P.map(g))}</path>`;
+ const dot=(g,r,c)=>{const v=P.map(g);return`<circle r="${r}" cx="${v[0][0].toFixed(1)}" cy="${v[0][1].toFixed(1)}" fill="${c}">${an('cx',v.map(p=>p[0].toFixed(1)))}${an('cy',v.map(p=>p[1].toFixed(1)))}</circle>`};
+ const leg=(k,sk,sh,shoe)=>path(p=>pd(p[k]),sk,6)+path(p=>pd([p[k][0],lerp(p[k][0],p[k][1],.55)]),sh,9)+dot(p=>p[k][2],3.8,shoe);
+ const arm=(k,sk)=>path(p=>pd(p[k]),sk,5)+path(p=>pd([p[k][0],lerp(p[k][0],p[k][1],.45)]),k==='aL'?'#e0b52f':'#ffd23f',7)+dot(p=>p[k][2],2.8,sk);
+ let o=`<line x1="0" y1="${GR}" x2="200" y2="${GR}" stroke="rgba(255,255,255,.3)" stroke-width="2"/>`+(m.props||'');
+ const sh=P.map(p=>p.hip[0].toFixed(1));o+=`<ellipse cx="${sh[0]}" cy="${GR}" rx="16" ry="3" fill="rgba(0,0,0,.25)">${an('cx',sh)}</ellipse>`;
+ o+=leg('lL',SKB,SHOB,SHOEB)+arm('aL',SKB);
+ o+=path(p=>pd([lerp(p.hip,p.neck,.02),lerp(p.hip,p.neck,.9)]),'#ffd23f',12)+path(p=>pd([p.hip,lerp(p.hip,p.neck,.12)]),SHO,12);
+ o+=leg('lR',SK,SHO,SHOE)+arm('aR',SK);
+ o+=dot(p=>p.head,8.5,SK);
+ o+=path(p=>{const[x,y]=p.head;return`M${(x-8.6).toFixed(1)},${(y-1).toFixed(1)} A8.6,8.6 0 0 1 ${(x+8.6).toFixed(1)},${(y-1).toFixed(1)}`},HAIR,4);
+ if(m.rope){const rv=P.map((p,i)=>{const a=p.aL[2],b=p.aR[2];return`M${a[0].toFixed(1)},${a[1].toFixed(1)} Q${((a[0]+b[0])/2).toFixed(1)},${fr[i].rp} ${b[0].toFixed(1)},${b[1].toFixed(1)}`});o+=`<path d="${rv[0]}" stroke="#ff7a2f" stroke-width="2.5" fill="none">${an('d',rv)}</path>`}
+ if(fa.some(f=>f.b)){let last=fa.find(f=>f.b).b;const all=fa.map(f=>last=f.b||last);const bs=still==null?all:[all[Math.min(still,all.length-1)]];o+=`<circle r="7" cx="${bs[0][0]}" cy="${bs[0][1]}" fill="#fff" stroke="#10261a" stroke-width="2">${an('cx',bs.map(b=>b[0]))}${an('cy',bs.map(b=>b[1]))}</circle>`}
+ return o}
+const CUES={jog:['Lehce po špičkách','Ruce volně, lokty ohnuté','Klidně dýchej'],highknees:['Koleno do výšky pasu','Došlap na špičku pod tělo','Loket ohnutý, ruka k bradě'],buttkicks:['Pata letí k zadku','Kolena míří dolů','Rychlé krátké kroky'],sprint:['Předklon celým tělem','Silné ruce dozadu a dopředu','Došlap na přední část chodidla'],start:['Nízko, váha na přední noze','Na povel výbuch, první kroky krátké','Ruce pracují naplno'],kneel:['Přední noha pod tělem','Na povel se odraz oběma nohama','Hlava v prodloužení těla'],ladderRun:['Jedna noha do každého pole','Na špičkách, malé kroky','Ruce pracují jako při běhu'],ladderTwo:['Snožmo, nohy u sebe','Odraz z kotníků, měkký dopad','Hned další skok'],ladderSide:['Bokem, nohy na šířku boků','Dovnitř, dovnitř, ven, ven','Nedívej se pořád dolů'],shuffle:['Nízko v kolenou','Nohy se nekříží','U kuželu rychle změň směr'],jacks:['Ruce i nohy najednou','Dopad na špičky','Rychle a rytmicky'],squat:['Zadek dozadu jako na židli','Ruce švihni nahoru','Dopadni měkce do podřepu'],rope:['Malé skoky, jen pár centimetrů','Točí zápěstí, ne celé ruce','Lokty u těla'],skater:['Odraz daleko do strany','Dopad na jednu nohu a vydrž','Druhá noha jde za tělo'],toeTaps:['Jen se dotkni míče podrážkou','Na špičkách, rychle střídej','Míč stojí na místě'],inside:['Vnitřní strana nohy','Míč jen kousek mezi nohama','Malé rychlé doteky'],pullPush:['Podrážka na vršek míče','Stáhni k sobě, pošli dopředu','Stojná noha mírně pokrčená'],dribble:['Míč blízko u nohy','Dotek skoro každý krok','Hlava nahoru, koukej kolem'],slalom:['Malé doteky kolem kuželů','Používej obě strany nohy','Míč nesmí kužel shodit'],turn:['Stáhni míč podrážkou nebo vnitřkem','Otoč se celým tělem','Hned vyraz na druhou stranu'],kick:['Stojná noha vedle míče','Kotník pevně, špička dolů','Kopni nártem do středu míče'],juggle:['Kopni lehce, míč do výšky pasu','Kotník zpevněný','Dívej se na míč'],stretch:['Pomalu, bez houpání','Vydrž a dýchej','Nesmí to bolet'],ankling:['Nohy skoro rovné','Odraz jen z kotníků','Rychle a lehce'],arms:['Loket ohnutý v pravém úhlu','Ruka od kapsy k bradě','Ramena dole a uvolněná'],wallDrill:['Tělo rovné jako prkno','Koleno nahoru, špička k sobě','Rychle vyměň nohy'],fallStart:['Celé tělo padá jako strom','Nohy vyrazí až na poslední chvíli','První kroky krátké a rychlé'],aMarch:['Koleno vysoko, špička nahoru','Stojná noha natažená','Ruce jako při běhu'],bskip:['Koleno nahoru','Bérec vykopni dopředu','Stáhni nohu pod tělo jako hrábě'],bounding:['Dlouhý odraz z nohy na nohu','Koleno vysoko dopředu','Ruce pomáhají'],carioca:['Boky se točí, ramena zůstávají','Noha střídavě před a za','Na špičkách'],stepover:['Noha jde přes míč zvenku dovnitř','Rameno naznačí směr','Pak vyraz na druhou stranu'],wall:['Přihrávej vnitřní stranou','Stojná noha vedle míče','Míč zastav a hned znovu']};
+const phases=x=>{const nm=motionOf(x),m=MOT[nm]||MOT.jog,L=m.frames.length,ix=[0,1,2].map(i=>Math.round(i*(L-1)/(m.loop===false?2:3)));return`<div class="phs">${ix.map((f,i)=>`<div class="ph"><b>${i+1}</b><svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${figure(nm,f)}</svg></div>`).join('')}</div>`};
+const cues=x=>`<ul class="cues">${(CUES[motionOf(x)]||[]).map(c=>`<li>${c}</li>`).join('')}</ul>`;
+const demo=(x,sp)=>`<svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${figure(motionOf(x),null,sp)}</svg>`;
+const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q)+'&sp=EgIYAQ%3D%3D';
+const mainKind=w=>{const c={};w.steps.forEach(s=>{if(s.k&&s.k!=='warm'&&s.k!=='stretch')c[s.k]=(c[s.k]||0)+s.s});return Object.keys(c).sort((a,b)=>c[b]-c[a])[0]||'warm'};
+
+// ---------- exercise pools, generator ----------
+const Lv=(d,s,m)=>({...s,d,...(m?{m}:{})});
+const POOL={doma:{
+ speed:[Lv(1,E('Žebřík jedna noha',40,'Jedna noha do každého pole, co nejrychleji.','ladder','agility ladder one foot in each hole drill kids')),
+  Lv(1,X('Rychlé nohy na povel',40,'Cupitej a skoč tam, kam řeknu.','react','quick feet reaction drill kids soccer',['Vlevo!','Vpravo!','Dopředu!','Dozadu!'],[3,4])),
+  Lv(1,E('Bokem mezi kužely',40,'Dva kužely tři kroky od sebe. Bokem tam a zpět, dotkni se rukou.','shuffle','lateral shuffle cone drill kids')),
+  Lv(2,E('Žebřík dvě nohy',40,'Obě nohy do každého pole, malé krůčky.','ladder2','agility ladder two feet in each hole drill')),
+  Lv(2,E('Žebřík bokem',40,'Bokem dovnitř, dovnitř, ven, ven.','lside','agility ladder lateral in in out out drill')),
+  Lv(2,E('Box drill',40,'Čtyři kužely do čtverce. Dopředu sprint, bokem, pozpátku, bokem. Pořád dokola.','shuffle','box drill agility kids')),
+  Lv(2,X('Barvy na povel',40,'Čtyři kužely do čtverce. Dotkni se kuželu, jehož barvu řeknu.','react','reaction cone drill soccer colors kids',COL,[2.8,3.8])),
+  Lv(2,X('Změna směru',40,'Bokem mezi kužely. Na Změna to hned otoč.','shuffle','change of direction drill kids',['Změna!'],[2,3.5])),
+  Lv(3,E('Ickey shuffle',40,'Dovnitř, dovnitř, ven. Pořád dopředu a rychle.','lside','ickey shuffle agility ladder')),
+  Lv(3,X('Hvězda na povel',40,'Z prostředku ke kuželu té barvy a hned zpátky. Naplno!','react','star drill agility kids',COL,[2,3])),
+  Lv(3,E('Žebřík na jedné noze',40,'Skákej po jedné noze z pole do pole, v půlce vyměň nohu.','ladder','single leg hops agility ladder'))],
+ jump:[Lv(1,E('Švihadlo snožmo',40,'Přeskakuj snožmo, ruce u těla.','rope','jump rope basics kids')),
+  Lv(1,E('Panák',40,'Roznožit, snožit, ruce nad hlavu. Rychle!','jump','jumping jacks kids')),
+  Lv(1,E('Skoky přes čáru',40,'Snožmo přes čáru doleva a doprava. Rychle a lehce.','skater','line hops drill kids')),
+  Lv(2,E('Švihadlo běžecký krok',40,'Přeskakuj střídavě jako při běhu.','rope','jump rope running step tutorial')),
+  Lv(2,E('Výskoky z podřepu',40,'Podřep a vyskoč co nejvýš. Měkce dopadni.','jump','squat jumps for kids')),
+  Lv(2,E('Bruslař',40,'Skákej z nohy na nohu do stran jako bruslař.','skater','skater jumps for kids')),
+  Lv(2,E('Přeskoky kuželu bokem',40,'Snožmo přes kužel zleva doprava.','skater','lateral cone hops drill kids')),
+  Lv(3,E('Švihadlo rychlá série',40,'Co nejrychleji, počítej přeskoky!','rope','jump rope speed step kids')),
+  Lv(3,E('Kolena k hrudi',40,'Výskok a přitáhni kolena k hrudi. Měkký dopad a znovu.','jump','tuck jumps kids')),
+  Lv(3,E('Výskok a sprint',40,'Výskok a hned dva rychlé kroky dopředu.','jump','jump and sprint drill kids')),
+  Lv(3,E('Švihadlo po jedné noze',40,'Pět přeskoků levou, pět pravou, pořád dokola.','rope','jump rope one foot hops tutorial'))],
+ ball:[Lv(1,E('Ťukání podrážkou',40,'Střídavě ťukej podrážkou na vršek míče. Rychle!','touch','soccer toe taps drill kids')),
+  Lv(1,E('Z nohy na nohu',40,'Posílej si míč vnitřní stranou z nohy na nohu.','touch','soccer inside touches bell drill')),
+  Lv(1,E('Kolem míče',40,'Ťukej podrážkou a obejdi míč dokola.','touch','soccer toe taps around the ball')),
+  Lv(1,X('Zastav na povel',40,'Ťukej do míče z nohy na nohu. Na Stop dej podrážku na míč a nehýbej se.','touch','soccer ball mastery stop drill kids',['Stop!'],[4,6])),
+  Lv(2,E('Tah podrážkou',40,'Stáhni míč k sobě a pošli ho dopředu. Střídej nohy.','turn','soccer pull push drill kids'),'pullPush'),
+  Lv(2,E('V-tah',40,'Stáhni míč podrážkou k sobě a vnitřní stranou ho pošli šikmo dopředu. Míč kreslí písmeno V.','turn','v pull soccer drill kids'),'pullPush'),
+  Lv(2,E('L-otočka',40,'Stáhni míč podrážkou za stojnou nohu a vnitřní stranou ho pošli do strany. Míč kreslí písmeno L.','turn','L turn soccer drill kids')),
+  Lv(2,E('Slalom s míčem',40,'Veď míč mezi kužely, malé doteky.','slalom','football cone dribbling inside foot drill kids')),
+  Lv(2,E('Podrážka a vnitřek',40,'Podrážkou přetáhni míč do strany a vnitřní stranou druhé nohy ho zastav. Tam a zpět.','touch','sole roll inside touch drill'),'inside'),
+  Lv(3,E('Přešlap',40,'Obkroč míč nohou zvenku dovnitř, pak druhou nohou. Pomalu, pak rychleji.','touch','soccer step over tutorial kids'),'stepover'),
+  Lv(3,E('Croqueta',40,'Jedním rychlým pohybem přehoď míč z nohy na nohu do strany a vyraz.','touch','la croqueta tutorial kids'),'inside'),
+  Lv(3,E('Cruyffova otočka',40,'Naznač přihrávku, ale vnitřní stranou stáhni míč za stojnou nohu a otoč se.','turn','cruyff turn tutorial kids')),
+  Lv(3,X('Otočky na povel',40,'Ťukej do míče a na Otoč se s ním otoč.','turn','soccer turns drill kids',['Otoč!'],[3,4.5]))],
+ run:[Lv(1,E('Liftink',40,'Rychlé malé krůčky na špičkách, kolena jen trochu nahoru.','sprint','running drills ankling kids'),'ankling'),
+  Lv(1,E('Práce paží',40,'Stůj v mírném výkroku a pracuj rukama jako při sprintu. Lokty u těla, ruce od kapsy k bradě.','sprint','sprint arm action drill kids'),'arms'),
+  Lv(1,E('Zakopávání na místě',40,'Paty ke kraťasům, rychle a na špičkách.','sprint','butt kicks drill kids'),'buttkicks'),
+  Lv(2,E('Skipink s rukama',40,'Kolena do výšky pasu a k tomu pořádně ruce.','sprint','A skip drill kids'),'highknees'),
+  Lv(2,E('Kolena u zdi',40,'Opři se rukama o zeď v náklonu. Střídej kolena nahoru, tělo rovné jako prkno.','sprint','wall drill sprint kids'),'wallDrill'),
+  Lv(2,E('Kotníkový běh',40,'Malé rychlé odrazy jen z kotníků, nohy skoro rovné.','sprint','ankling drill sprint'),'ankling'),
+  Lv(3,X('Výbuch na povel',40,'Lehký liftink. Na Teď pět vteřin skipink naplno.','sprint','fast feet burst drill kids',['Teď!'],[5,7]),'highknees'),
+  Lv(3,E('Kolena u zdi rychle',40,'U zdi co nejrychlejší střídání kolen. Tři rychlá, krátká pauza, znovu.','sprint','wall drill sprint fast'),'wallDrill')]},
+zahrada:{
+ speed:[Lv(1,X('Start na povel',40,'U kuželu. Na Teď sprint k druhému kuželu, zpátky chůzí.','sprint','sprint start reaction drill kids soccer',['Teď!'],[6,8])),
+  Lv(1,E('Člunkový běh',40,'Sprint ke kuželu a zpátky, pořád dokola.','sprint','shuttle sprint drill kids')),
+  Lv(1,E('Pozpátku a sprint',40,'Pět kroků pozpátku, otočka a sprint.','sprint','backpedal turn sprint drill kids')),
+  Lv(2,X('Start zády',40,'Zády ke kuželu. Na povel otočka a sprint.','sprint','turn and sprint drill kids',['Teď!'],[6,8])),
+  Lv(2,X('Start z kleku',40,'Na jednom koleni. Na povel vyraz!','sprint','sprint start reaction drill kids soccer',['Teď!'],[6,8])),
+  Lv(2,E('Cik-cak sprint',40,'Sprintuj cik-cak mezi kužely, v zatáčkách nízko.','slalom','zig zag sprint cone drill kids'),'sprint'),
+  Lv(2,E('T-drill',40,'Kužely do tvaru T. Sprint dopředu, bokem vlevo, bokem vpravo, pozpátku zpět.','shuffle','t drill agility kids')),
+  Lv(2,E('Zrcadlo',40,'Táta nebo kamarád se hýbe do stran. Ty ho zrcadlíš, jako by byl v zrcadle.','shuffle','mirror drill agility kids')),
+  Lv(3,E('Padavý start',40,'Stůj rovně, padej dopředu a když už to nejde, vyraz sprintem.','sprint','falling start sprint drill'),'fallStart'),
+  Lv(3,E('Bruslař',40,'Dlouhé skoky z nohy na nohu do stran.','skater','skater jumps for kids')),
+  Lv(3,X('Sprint se změnou',40,'Sprint dopředu. Na Vlevo nebo Vpravo hned zatoč tam.','sprint','change of direction sprint drill kids',['Vlevo!','Vpravo!'],[2.5,3.5]))],
+ run:[Lv(1,E('Skipink',40,'Kolena nahoru, malé rychlé kroky, pomalu dopředu.','sprint','A skip drill kids'),'highknees'),
+  Lv(1,E('Zakopávání',40,'Paty ke kraťasům, pomalu dopředu.','sprint','butt kicks drill kids'),'buttkicks'),
+  Lv(1,E('Liftink',40,'Rychlé krůčky na špičkách, kolena jen trochu nahoru.','sprint','running drills ankling kids'),'ankling'),
+  Lv(1,E('A-chůze',40,'Chůze s kolenem vysoko a špičkou nahoru. Ruce jako při běhu.','sprint','A march drill kids'),'aMarch'),
+  Lv(2,E('Předkopávání',40,'Koleno nahoru, bérec vykopni dopředu a nohu stáhni pod sebe.','sprint','B skip drill kids'),'bskip'),
+  Lv(2,E('Překračování bokem',40,'Bokem dopředu, zadní noha střídavě překračuje před a za.','shuffle','carioca drill kids'),'carioca'),
+  Lv(2,E('Kotníkový běh',40,'Malé rychlé odrazy z kotníků, pomalu dopředu.','sprint','ankling drill sprint'),'ankling'),
+  Lv(2,E('Práce paží',40,'V mírném výkroku pracuj rukama jako při sprintu.','sprint','sprint arm action drill kids'),'arms'),
+  Lv(3,E('Odpichy',40,'Dlouhé skoky z nohy na nohu, koleno vysoko dopředu.','sprint','bounding drill kids'),'bounding'),
+  Lv(3,E('Skipink do sprintu',40,'Pět metrů skipink a hned sprint. Zpátky chůzí.','sprint','A skip into sprint drill kids'),'highknees'),
+  Lv(3,E('Padavý start',40,'Stůj rovně, padej dopředu a vyraz sprintem.','sprint','falling start sprint drill'),'fallStart')],
+ shoot:[Lv(1,H('Přihrávky o zeď',40,'Přihrávej vnitřní stranou o zeď nebo garáž a míč zastav. Klepni za každou přihrávku.','shoot','wall passing drill kids soccer','Přihrávka'),'wall'),
+  Lv(1,H('Do rohů',40,'Miř do rohů branky.','shoot','soccer shooting accuracy drill kids')),
+  Lv(1,H('Penalty',40,'Penalty! Rozmysli si roh.','shoot','how to take a penalty kids')),
+  Lv(2,H('Sprint a střela',40,'Sprint k míči a hned střela.','shoot','sprint and shoot drill kids soccer')),
+  Lv(2,H('Vedení a střela',40,'Veď míč a z pohybu vystřel.','shoot','dribble and shoot drill kids')),
+  Lv(2,H('Zeď a střela',40,'Přihraj o zeď, míč si zpracuj a hned vystřel na bránu.','shoot','wall pass and shoot drill kids'),'wall'),
+  Lv(2,H('Rozehraj a střílej',40,'Míč kousek dopředu a hned bez zastavení střela.','shoot','one touch shooting drill kids')),
+  Lv(2,H('Levačkou',40,'Střely slabší nohou.','shoot','weak foot shooting drill kids')),
+  Lv(3,{...X('Střela na povel',40,'Míč pět kroků před brankou. Na Střílej hned vystřel!','shoot','quick shooting reaction drill kids',['Střílej!'],[5,7]),hit:'Gól'}),
+  Lv(3,{...X('Otočka a střela',40,'Zády k brance. Na povel otočka a střela.','shoot','turn and shoot drill kids',['Teď!'],[6,8]),hit:'Gól'}),
+  Lv(3,H('Přešlap a střela',40,'Veď míč, udělej přešlap a vystřel.','shoot','step over and shoot drill kids')),
+  Lv(3,H('Volej z ruky',40,'Pusť si míč z rukou a kopni ho, než dopadne. Miř do brány.','shoot','drop volley tutorial kids')),
+  Lv(3,H('Tři míče za sebou',40,'Co nejrychleji vystřel míče po sobě, pak je posbírej.','shoot','rapid fire shooting drill kids'))],
+ ball:[Lv(1,E('Vedení po zahradě',40,'Míč blízko u nohy, hlavu nahoru.','dribble','soccer dribbling for kids basics')),
+  Lv(1,E('Slalom kuželů',40,'Slalom mezi kužely oběma nohama.','slalom','football cone dribbling drill kids')),
+  Lv(2,X('Stop a jeď',40,'Veď míč. Na Stop zastav podrážkou, na Jeď vyraz.','dribble','soccer dribbling stop and go drill',['Stop!','Jeď!'],[3,4.5])),
+  Lv(2,E('Kličky v kruhu',40,'Veď míč v kruhu kolem kuželů, střídej nohy.','dribble','circle dribbling drill kids')),
+  Lv(2,H('Žonglování',40,'Za každé tři doteky klepni na plus.','juggle','how to juggle a soccer ball for kids','Série')),
+  Lv(2,E('V-tah v pohybu',40,'Veď míč, stáhni ho podrážkou a vnitřní stranou pošli šikmo dál.','turn','v pull soccer drill kids'),'pullPush'),
+  Lv(3,X('Změna směru s míčem',40,'Veď míč a zatoč, kam řeknu.','dribble','change of direction dribbling drill kids',['Vlevo!','Vpravo!','Otoč!'],[3,4.5])),
+  Lv(3,E('Přešlap v běhu',40,'Veď míč a před kuželem udělej přešlap, pak vyraz na druhou stranu.','dribble','step over in dribbling kids'),'stepover'),
+  Lv(3,E('Cruyff u kuželu',40,'U kuželu Cruyffova otočka a zpátky.','turn','cruyff turn tutorial kids'))]}};
+const FOC={doma:{'Mix':{speed:.3,run:.25,jump:.25,ball:.2},'Běh':{run:.6,speed:.4},'Rychlost':{speed:.6,jump:.2,run:.2},'Skoky':{jump:.6,speed:.2,run:.2},'Technika':{ball:.7,speed:.3}},
+ zahrada:{'Mix':{speed:.3,run:.2,shoot:.3,ball:.2},'Běh':{run:.6,speed:.4},'Rychlost':{speed:.6,run:.4},'Střelba':{shoot:.7,speed:.3},'Technika':{ball:.6,shoot:.4}}};
+const LVN={1:'Lehký',2:'Střední',3:'Těžký'},MULT={1:1,2:1.3,3:1.6},WR={1:[30,25],2:[35,20],3:[40,15]};
+function rng(seed){let h=1779033703^seed.length;for(const c of seed){h=Math.imul(h^c.charCodeAt(0),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return(h>>>0)/4294967296}}
+function gen(place,min,lvl,foc,seed){const r=rng(seed),[wk,rs]=WR[lvl],n=Math.max(3,Math.round((min*60-60+rs)/(wk+rs))),wts=FOC[place][foc]||FOC[place].Mix;const cats=Object.keys(wts).sort((a,b)=>wts[b]-wts[a]);const cnt={};cats.forEach(c=>cnt[c]=Math.round(wts[c]*n));let diff=n-cats.reduce((a,c)=>a+cnt[c],0);while(diff!==0){const c=cats[0];cnt[c]+=Math.sign(diff);diff-=Math.sign(diff)}
+ const picks=cats.map(c=>{const a=POOL[place][c].filter(s=>s.d<=lvl).map(s=>({s,k:(s.d===lvl?0:1)+r()*1.2})).sort((x,y)=>x.k-y.k).map(x=>x.s);const o=[];for(let i=0;o.length<cnt[c]&&a.length;i++)o.push(a[i%a.length]);return o});
+ const order=[];for(let i=0;order.length<n;i++){let added=0;picks.forEach(p=>{if(p[i]&&order.length<n){order.push(p[i]);added++}});if(!added)break}
+ const steps=[WARM(place==='doma'?'Lehké poskoky na místě a kroužení rukama. Připrav si pomůcky.':'Lehký klus po zahradě a kroužení rukama. Připrav si kužely, míč a branku.',30)];order.forEach((s,i)=>{steps.push({...s,s:wk});if(i<order.length-1)steps.push(R(rs))});steps.push(STR(30));
+ return{gen:1,lvl,place,min,foc,focus:foc==='Mix'?'Dynamika':foc,eq:place==='doma'?'žebřík, švihadlo, kužely, míč':'branka, kužely, míč',steps}}
+function daily(place,dk){const w=gen(place,10,2,'Mix',place+dk),d=parseD(dk);return Object.assign(w,{id:'D-'+place+'-'+dk,daily:1,name:'Trénink dne',d:'Každý den jiný mix na '+d.getDate()+'. '+(d.getMonth()+1)+'. Rychlost, technika běhu, skoky i míč.'})}
+function custom(place,min,lvl,foc,seed){return Object.assign(gen(place,min,lvl,foc,seed),{id:['C',place,lvl,min,foc].join('-'),name:'Vlastní trénink',d:min+' min · '+LVN[lvl]+' · '+foc+'.',seed})}
+// ---------- state ----------
+const blank=()=>({v:1,sessions:[]});
+let S=blank();
+try{const j=JSON.parse(localStorage.getItem('kt_state')||'null');if(j&&Array.isArray(j.sessions))S=j}catch(e){}
+let ref=null;
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>dkey(new Date());
+const parseD=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const addD=(k,n)=>{const d=parseD(k);d.setDate(d.getDate()+n);return dkey(d)};
+function save(){try{localStorage.setItem('kt_state',JSON.stringify(S))}catch(e){}if(ref){ref.set(JSON.parse(JSON.stringify(S))).catch(()=>{})}}
+const LV=[[0,'Nováček'],[150,'Talent'],[400,'Hráč akademie'],[800,'Kapitán'],[1400,'Reprezentant'],[2200,'Hvězda'],[3200,'Legenda']];
+function level(xp){let i=0;while(i+1<LV.length&&xp>=LV[i+1][0])i++;let extra=0;if(i===LV.length-1){extra=Math.floor((xp-LV[i][0])/1200)}const lo=i===LV.length-1?LV[i][0]+extra*1200:LV[i][0],hi=i===LV.length-1?lo+1200:LV[i+1][0];return{n:i+1+extra,name:LV[i][1]+(extra?' '+(extra+1):''),lo,hi}}
+function stats(){const ss=S.sessions;const xp=ss.reduce((a,s)=>a+(s.xp||0),0);const goals=ss.reduce((a,s)=>a+(s.g||0),0);const jug=ss.reduce((a,s)=>a+(s.j||0),0);const days=[...new Set(ss.map(s=>s.d))].sort();const set=new Set(days);let cur=0,k=today();if(!set.has(k))k=addD(k,-1);while(set.has(k)){cur++;k=addD(k,-1)}let best=0,run=0,prev=null;days.forEach(d=>{run=prev&&addD(prev,1)===d?run+1:1;best=Math.max(best,run);prev=d});const done=new Set(ss.map(s=>s.w));const speed=ss.filter(s=>{const w=byId(s.w);return w&&SPEEDF.includes(w.focus)}).length;const chal=ss.filter(s=>s.c).length;return{xp,goals,jug,cur,best,set,done,speed,chal,n:ss.length}}
+const IC={star:'M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21.1l1.5-7L2 9.3l7-.8z',flame:'M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z',ball:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 5l3.8 2.8-1.5 4.4H9.7L8.2 9.8z',bolt:'M13 2L4 14h6l-1 8 9-12h-6z',target:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm0 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',crown:'M3 7l5 4 4-7 4 7 5-4-2 12H5z',house:'M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z',tree:'M12 2l6 8h-3l4 6h-5v6h-4v-6H5l4-6H6z'};
+const BADGES=[
+ ['first','První trénink','Dokonči první trénink','star',s=>s.n>=1],
+ ['s3','Tři dny v řadě','Trénuj 3 dny po sobě','flame',s=>s.best>=3],
+ ['s7','Týden v kuse','Trénuj 7 dní po sobě','flame',s=>s.best>=7],
+ ['n10','Deset tréninků','Dokonči 10 tréninků','ball',s=>s.n>=10],
+ ['n30','Třicítka','Dokonči 30 tréninků','ball',s=>s.n>=30],
+ ['speed','Blesk','5 tréninků rychlosti nebo reakcí','bolt',s=>s.speed>=5],
+ ['goals','Kanonýr','Nastřílej 25 gólů','target',s=>s.goals>=25],
+ ['goals100','Král střelců','Nastřílej 100 gólů','target',s=>s.goals>=100],
+ ['jug','Žonglér','30 žonglovacích sérií','ball',s=>s.jug>=30],
+ ['home','Pán domu','Zkus všechny domácí tréninky','house',s=>W.doma.every(w=>s.done.has(w.id))],
+ ['garden','Král zahrady','Zkus všechny zahradní tréninky','tree',s=>W.zahrada.every(w=>s.done.has(w.id))],
+ ['chal','Lovec výzev','Splň 5 výzev dne','crown',s=>s.chal>=5]];
+const earned=st=>BADGES.filter(b=>b[4](st)).map(b=>b[0]);
+function chalId(){const k=today();let h=7;for(const c of k)h=(h*31+c.charCodeAt(0))%100003;return ALL[h%ALL.length].id}
+// ---------- render ----------
+let tab='doma';
+const DN=['Po','Út','St','Čt','Pá','So','Ne'];
+function renderTop(){const st=stats(),lv=level(st.xp);document.getElementById('lvn').textContent=lv.n;document.getElementById('lvname').textContent=lv.name;document.getElementById('xpbar').style.width=Math.min(100,(st.xp-lv.lo)/(lv.hi-lv.lo)*100)+'%';document.getElementById('xptxt').textContent=`${st.xp} XP · do dalšího levelu ${lv.hi-st.xp} XP`;document.getElementById('sStreak').textContent=st.cur;document.getElementById('sCount').textContent=st.n;document.getElementById('sGoals').textContent=st.goals;
+ const t=new Date(),wd=(t.getDay()+6)%7,mon=addD(today(),-wd);document.getElementById('week').innerHTML=DN.map((n,i)=>{const k=addD(mon,i);return`<div class="dy${st.set.has(k)?' on':''}${i===wd?' now':''}">${n}<i></i></div>`}).join('')}
+function card(w,st,ch){const n=S.sessions.filter(s=>s.w===w.id).length;return`<button class="wc" data-w="${w.id}" type="button"><div class="pic">${demo(mainKind(w))}${ch?'<span class="ribbon">Výzva dne · 2× XP</span>':''}${n?`<span class="done">${n}× hotovo</span>`:''}</div><div class="bd"><h3>${esc(w.name)}</h3><p>${esc(w.d)}</p><div class="chips"><span class="chip y">${Math.round(dur(w)/60)} min</span><span class="chip l${w.lvl}">${LVN[w.lvl]}</span><span class="chip d">${esc(w.focus)}</span><span class="chip">+${xpOf(w)} XP</span></div></div></button>`}
+const xpOf=w=>Math.round(dur(w)/6*MULT[w.lvl||2]);
+function dcard(w){const done=S.sessions.some(s=>s.w===w.id);const ex=w.steps.filter(s=>!s.rest&&s.k!=='warm'&&s.k!=='stretch');return`<button class="wc wide" data-w="${w.id}" type="button"><div class="pic">${demo(ex[0])}<span class="ribbon">Každý den jiný</span>${done?'<span class="done">dnes hotovo</span>':''}</div><div class="bd"><h3>${esc(w.name)}: ${ex.length} cviků za ${Math.round(dur(w)/60)} minut</h3><p>${esc(w.d)}</p><div class="chips">${ex.map(s=>`<span class="chip">${esc(s.n)}</span>`).join('')}</div></div></button>`}
+let B={min:7,lvl:2,foc:'Mix'},FL=0;try{const b=JSON.parse(localStorage.getItem('kt_build')||'null');if(b&&b.min)B=Object.assign(B,b)}catch(e){}
+function render(){renderTop();document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));const v=document.getElementById('view'),st=stats(),ch=chalId();
+ if(tab==='trofeje'){const got=new Set(earned(st));const hist=S.sessions.slice().reverse().slice(0,30);v.innerHTML=`<div class="lead"><h2>Trofeje</h2><p>${got.size} z ${BADGES.length} odznaků · nejdelší série ${st.best} dní</p></div><div class="bgs">${BADGES.map(b=>`<div class="bg${got.has(b[0])?' got':''}"><div class="md"><svg width="38" height="38" viewBox="0 0 24 24"><path d="${IC[b[3]]}" fill="currentColor" fill-rule="evenodd"/></svg></div><b>${b[1]}</b><span>${b[2]}</span></div>`).join('')}</div><h2 style="font-size:28px;margin-top:30px">Odehrané tréninky</h2><div class="hist">${hist.length?hist.map(s=>{const w=byId(s.w);const d=parseD(String(s.d));return`<div class="hr"><span class="dt">${d.getDate()}. ${d.getMonth()+1}.</span><span><b>${esc(w?w.name:'Trénink')}</b>${s.g?` · ${Number(s.g)} gólů`:''}${s.j?` · ${Number(s.j)} sérií`:''}${s.c?' · výzva dne':''}</span><span class="xp">+${Number(s.xp)||0} XP</span></div>`}).join(''):'<p class="note">Zatím žádný trénink. První odznak čeká!</p>'}</div><button class="reset" id="reset" type="button">Smazat celý postup</button>`;return}
+ const list=W[tab].filter(w=>!FL||w.lvl===FL),fo=Object.keys(FOC[tab]);if(!fo.includes(B.foc))B.foc='Mix';const pv=custom(tab,B.min,B.lvl,B.foc,'p'),nx=pv.steps.filter(s=>!s.rest&&s.k!=='warm'&&s.k!=='stretch').length;
+ const opt=(attr,val,lab,on)=>`<button class="opt" type="button" data-${attr}="${val}" aria-pressed="${on}">${lab}</button>`;
+ v.innerHTML=`<div class="lead"><h2>${tab==='doma'?'Trénink doma':'Trénink na zahradě'}</h2><p>${tab==='doma'?'Žebřík, švihadlo, kužely, míč a technika běhu':'Sprinty, běžecká abeceda, střelba a kličky'}</p></div>
+ <div class="top2">${dcard(daily(tab,today()))}<div class="build"><h3>Sestav si trénink</h3>
+ <div class="opts"><span>Délka</span>${[5,6,7,8,9,10].map(m=>opt('bmin',m,m+' min',B.min===m)).join('')}</div>
+ <div class="opts"><span>Obtížnost</span>${[1,2,3].map(l=>opt('blvl',l,LVN[l],B.lvl===l)).join('')}</div>
+ <div class="opts"><span>Zaměření</span>${fo.map(f=>opt('bfoc',f,f,B.foc===f)).join('')}</div>
+ <div class="bgo"><button class="big" id="bgo" type="button">Ukázat trénink</button><b>${nx} cviků · +${xpOf(pv)} XP</b></div></div></div>
+ <div class="opts flt"><span>Hotové tréninky</span>${[0,1,2,3].map(l=>opt('fl',l,l?LVN[l]:'Všechny',FL===l)).join('')}</div>
+ <div class="grid">${list.map(w=>card(w,st,w.id===ch)).join('')}</div><p class="note">Za těžší trénink jsou body navíc: střední ×1,3, těžký ×1,6. ${tab==='doma'?'Doma jen jemné doteky, žádné střely. Cvič v botách nebo bos, ne v ponožkách na hladké podlaze.':'Před tréninkem se napij a zkontroluj, že kolem branky nejsou okna ani lidi.'}</p>`}
+// ---------- voice ----------
+let voiceOn=true,csVoice=null,tts=null,ac=null;
+function pickVoice(){try{const vs=speechSynthesis.getVoices();csVoice=vs.find(v=>/^cs/i.test(v.lang))||null}catch(e){}}
+if('speechSynthesis' in window){pickVoice();try{speechSynthesis.onvoiceschanged=pickVoice}catch(e){}}
+window.claude?.use?.('tts').then(t=>{tts=t}).catch(()=>{});
+function say(text){if(!voiceOn)return;try{if(csVoice||(!tts&&'speechSynthesis' in window)){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='cs-CZ';if(csVoice)u.voice=csVoice;u.rate=1.05;speechSynthesis.speak(u);return}if(tts)tts.speak(text,{language:'cs'}).catch(()=>{})}catch(e){}}
+function beep(f,d){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.25,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+const vbtn=document.getElementById('vbtn');vbtn.onclick=()=>{voiceOn=!voiceOn;vbtn.setAttribute('aria-pressed',voiceOn);vbtn.textContent='Hlas trenéra: '+(voiceOn?'zapnutý':'vypnutý');if(!voiceOn)try{speechSynthesis.cancel();tts&&tts.stop()}catch(e){}else say('Ahoj Kryštofe, jdeme trénovat!')};
+// ---------- sheet ----------
+const ov=document.getElementById('ov'),ovc=document.getElementById('ovc');
+const mmss=s=>Math.floor(s/60)+':'+pad(s%60);
+function openSheet(w){ov.classList.add('on');document.getElementById('shade').style.display='';ovc.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(w.name)}"><div class="pic">${demo(mainKind(w))}</div><div class="in"><h2>${esc(w.name)}</h2><p style="margin:6px 0 0;font-weight:700;color:var(--mut)">${esc(w.d)} Potřebuješ: ${esc(w.eq)}. Celkem ${mmss(dur(w))} min · ${LVN[w.lvl||2]} · +${xpOf(w)} XP.</p><ol class="steps">${w.steps.map(s=>s.rest?`<li class="r"><span class="tm">${s.s} s</span><span></span><span>Pauza</span><span></span></li>`:`<li><span class="tm">${s.s} s</span><span class="mini">${demo(s)}</span><span><b>${esc(s.n)}</b><br><span style="font-size:14px;color:var(--mut)">${esc(s.t)}</span><span class="tip">Hlídej: ${(CUES[motionOf(s)]||[]).join(' · ')}</span></span>${s.q?`<a href="${yt(s.q)}" target="_blank" rel="noopener">Video</a>`:'<span></span>'}</li>`).join('')}</ol><div class="btns"><button class="big" id="go" type="button">Start</button><button class="ghost" id="cl" type="button">Zpět</button>${w.gen&&!w.daily?'<button class="ghost" id="mix" type="button">Zamíchat cviky</button>':''}</div></div></div>`;document.getElementById('go').onclick=()=>startRun(w);const mx=document.getElementById('mix');if(mx)mx.onclick=()=>openSheet(custom(w.place,w.min,w.lvl,w.foc,String(Math.random())));document.getElementById('cl').onclick=close;document.getElementById('go').focus()}
+function close(){stopRun();ov.classList.remove('on');ovc.innerHTML=''}
+document.getElementById('shade').onclick=close;
+// ---------- runner ----------
+let R0=null,raf=0,lock=null,SLOW=false;
+const COLMAP={'Žlutý!':'#ffd23f','Červený!':'#e63946','Modrý!':'#3a86ff','Zelený!':'#2ec27e'};
+function startRun(w){const steps=[{n:'Připrav se',s:5,rest:1,prep:1,t:'Za chvilku to začne.'},...w.steps];R0={w,steps,i:-1,end:0,left:0,paused:false,hits:{},chal:w.id===chalId(),next:0,last:'',lastSec:-1};beep(660,.08);go(0)}
+function stopRun(){cancelAnimationFrame(raf);R0=null;try{lock&&lock.release()}catch(e){}lock=null;try{speechSynthesis.cancel()}catch(e){}}
+function realIdx(){return R0.steps.slice(1).filter(s=>!s.rest)}
+function nextEx(i){for(let j=i+1;j<R0.steps.length;j++)if(!R0.steps[j].rest)return R0.steps[j];return null}
+function go(i){const r=R0;if(!r)return;if(i>=r.steps.length)return finish();r.i=i;const s=r.steps[i];r.end=performance.now()+s.s*1000;r.left=s.s;r.next=performance.now()+(s.calls?2500:1e12);r.lastSec=-1;
+ const nx=nextEx(i),shown=s.rest?(nx||s):s,exs=r.steps.filter(x=>!x.rest),ei=s.rest?-1:exs.indexOf(s);
+ ovc.innerHTML=`<div class="run${s.rest?' rest':''}"><div class="segs">${exs.map((x,j)=>`<i class="${j<ei||(s.rest&&nx&&j<exs.indexOf(nx))?'d':j===ei?'c':''}"></i>`).join('')}</div><div class="rhead"><span>${esc(r.w.name)}</span><span id="tot"></span></div><div class="rbody"><div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="8"/><circle id="arc" cx="50" cy="50" r="45" fill="none" stroke="${s.rest?'#8fd3ff':'#ffd23f'}" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/></svg><div class="num" id="num">${s.s}</div><div class="call" id="call"></div></div><div><div class="small" style="color:#fff;opacity:.8">${s.prep?'Začínáme':s.rest?'Pauza · další cvik':'Cvik '+(ei+1)+' z '+exs.length}</div><h2 class="rname">${esc(s.rest?(nx?nx.n:'Konec'):s.n)}</h2><p class="rtxt">${esc(s.rest?(nx?nx.t:''):s.t)}</p><div class="demo" id="demo">${demo(shown,SLOW?2.4:1)}<button class="slow" id="slow" type="button" aria-pressed="${SLOW}">${SLOW?"Normální rychlost":"Zpomalit"}</button></div><div class="how">${phases(shown)}${cues(shown)}</div>${shown.q?`<a class="vid" id="vid" href="${yt(shown.q)}" target="_blank" rel="noopener">Krátká videa na YouTube</a>`:''}${s.hit?`<div class="hit"><button id="hitb" type="button">+ ${esc(s.hit)}</button><b id="hitn">${r.hits[i]||0}</b></div>`:''}${!s.rest&&nx?`<div class="nxt">Potom: ${esc(nx.n)}</div>`:''}</div></div><div class="ctl"><button id="pz" type="button" class="p">Pauza</button><button id="sk" type="button">Přeskočit</button><button id="ex" type="button">Ukončit</button></div></div>`;
+ document.getElementById('pz').onclick=togglePause;document.getElementById('sk').onclick=()=>go(r.i+1);document.getElementById('ex').onclick=()=>{if(confirmExit())close()};
+ const sl=document.getElementById('slow');if(sl)sl.onclick=()=>{SLOW=!SLOW;const dm=document.getElementById('demo');dm.firstElementChild.outerHTML=demo(shown,SLOW?2.4:1);sl.textContent=SLOW?'Normální rychlost':'Zpomalit';sl.setAttribute('aria-pressed',SLOW)};const v=document.getElementById('vid');if(v)v.addEventListener('click',()=>{if(!r.paused)togglePause()});
+ const hb=document.getElementById('hitb');if(hb)hb.onclick=()=>{r.hits[i]=(r.hits[i]||0)+1;document.getElementById('hitn').textContent=r.hits[i];beep(990,.1)};
+ if(s.prep)say('Připrav se! První cvik: '+nx.n+'. '+nx.t);else if(s.rest)say(nx?'Pauza. Další bude: '+nx.n+'.':'Pauza.');else{beep(880,.25);say(s.n+'. '+s.t)}
+ cancelAnimationFrame(raf);tick()}
+let exitArm=0;function confirmExit(){const b=document.getElementById('ex');if(Date.now()-exitArm<3000)return true;exitArm=Date.now();b.textContent='Opravdu ukončit?';setTimeout(()=>{if(b.isConnected)b.textContent='Ukončit'},3000);return false}
+function togglePause(){const r=R0;if(!r)return;const b=document.getElementById('pz');if(r.paused){r.paused=false;r.end=performance.now()+r.left*1000;r.next=performance.now()+2000;b.textContent='Pauza';tick()}else{r.paused=true;r.left=Math.max(0,(r.end-performance.now())/1000);cancelAnimationFrame(raf);b.textContent='Pokračovat';try{speechSynthesis.cancel()}catch(e){}}}
+function tick(){const r=R0;if(!r||r.paused)return;const now=performance.now(),s=r.steps[r.i],rem=Math.max(0,(r.end-now)/1000),sec=Math.ceil(rem);
+ const num=document.getElementById('num'),arc=document.getElementById('arc');if(num)num.textContent=sec;if(arc)arc.setAttribute('stroke-dashoffset',(100-rem/s.s*100).toFixed(2));
+ const tl=r.steps.slice(r.i+1).reduce((a,x)=>a+x.s,0)+sec,tt=document.getElementById('tot');if(tt)tt.textContent='Zbývá '+mmss(tl);
+ if(sec!==r.lastSec){r.lastSec=sec;if(sec<=3&&sec>0)beep(sec===1?740:520,.12);if(!s.rest&&!s.calls&&!s.hit&&s.s>=30&&sec===Math.floor(s.s/2))say('Polovina, vydrž!');if(!s.rest&&sec===10&&s.s>=30&&!s.calls)say('Ještě deset sekund!')}
+ if(s.calls&&now>=r.next&&rem>2){let c;do{c=s.calls[Math.floor(Math.random()*s.calls.length)]}while(s.calls.length>1&&c===r.last);r.last=c;const el=document.getElementById('call');if(el){el.textContent=c.replace('!','');el.style.background=COLMAP[c]||'#fff';el.classList.remove('on');void el.offsetWidth;el.classList.add('on');setTimeout(()=>{if(el.isConnected&&r.last===c)el.classList.remove('on')},1400)}say(c);beep(1200,.08);const[a,b]=s.iv;r.next=now+(a+Math.random()*(b-a))*1000}
+ if(rem<=0){beep(990,.3);return go(r.i+1)}raf=requestAnimationFrame(tick)}
+function finish(){const r=R0;if(!r)return;const before=new Set(earned(stats())),lvB=level(stats().xp).n;let g=0,j=0;r.steps.forEach((s,i)=>{const h=r.hits[i]||0;if(s.hit==='Gól')g+=h;else if(s.hit)j+=h});const base=xpOf(r.w)*(r.chal?2:1),xp=base+g*5+j*3;S.sessions.push({d:today(),w:r.w.id,xp,g,j,c:r.chal?1:0,t:Date.now()});if(S.sessions.length>400)S.sessions=S.sessions.slice(-400);save();const st=stats(),nb=earned(st).filter(b=>!before.has(b)),lv=level(st.xp);stopRun();
+ ovc.innerHTML=`<div class="run"><div class="fin"><h2>Hotovo!</h2><p style="font-weight:800;font-size:20px">${esc(r.w.name)} je splněný.</p><div class="xpb">+${xp} XP</div>${r.chal?'<p style="font-weight:800">Výzva dne splněna, body se zdvojnásobily!</p>':''}${g?`<p style="font-weight:800">Gólů: ${g}</p>`:''}${lv.n>lvB?`<p class="disp" style="font-size:32px;color:#8fd3ff">Nový level ${lv.n}: ${esc(lv.name)}</p>`:''}${nb.length?`<p style="font-weight:800">Nové odznaky:</p><ul>${nb.map(id=>`<li>${BADGES.find(b=>b[0]===id)[1]}</li>`).join('')}</ul>`:''}<p style="font-weight:800">Série: ${st.cur} ${st.cur===1?'den':st.cur<5?'dny':'dní'} v řadě</p><div class="btns" style="justify-content:center;margin-top:18px"><button class="big" id="ok" type="button">Super!</button></div></div></div>`;
+ say('Hotovo! Výborná práce, Kryštofe. Získal jsi '+xp+' bodů.'+(nb.length?' A máš nový odznak!':''));beep(784,.15);setTimeout(()=>beep(1046,.3),180);document.getElementById('ok').onclick=()=>{close();render()}}
+// ---------- events ----------
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;tab=b.dataset.t;render()});
+document.getElementById('view').addEventListener('click',e=>{const c=e.target.closest('.wc');if(c){openSheet(byId(c.dataset.w));return}const o=e.target.closest('.opt');if(o){const d=o.dataset;if(d.bmin)B.min=+d.bmin;if(d.blvl)B.lvl=+d.blvl;if(d.bfoc)B.foc=d.bfoc;if(d.fl!==undefined)FL=+d.fl;try{localStorage.setItem('kt_build',JSON.stringify(B))}catch(_){}render();return}if(e.target.closest('#bgo')){openSheet(custom(tab,B.min,B.lvl,B.foc,String(Math.random())));return}if(e.target.id==='reset'){const b=e.target;if(b.dataset.arm){S=blank();save();render()}else{b.dataset.arm=1;b.textContent='Klikni znovu pro smazání všeho';setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent='Smazat celý postup'}},4000)}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('on')&&!R0)close();if(e.key===' '&&R0&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();togglePause()}});
+render();
+// ---------- cloud sync ----------
+(async()=>{try{const u=await window.claude?.use?.('user');const db=await window.claude?.use?.('db');if(!u||!db)return;const id=await u.id();if(!id)return;const r=db.collection('data/users/'+id).doc('progress');ref=r;r.onSnapshot(snap=>{if(snap.metadata&&snap.metadata.fromCache)return;if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.sessions)){if(d.sessions.length>=S.sessions.length){S=JSON.parse(JSON.stringify(d));try{localStorage.setItem('kt_state',JSON.stringify(S))}catch(e){}if(!R0)render();else renderTop()}else save()}}else if(S.sessions.length)save()},()=>{})}catch(e){}})();
+}
+</script>
+</body>
+</html>
