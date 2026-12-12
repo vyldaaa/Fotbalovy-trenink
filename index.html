@@ -96,7 +96,8 @@ main{padding:22px max(4vw,16px) 60px}
 .rpad b{font:800 clamp(34px,7vw,56px) "Baloo 2";line-height:1}.rpad span{font-weight:700}
 .rpad.wait{background:#0b2a5e}.rpad.go{background:#fff;color:#1d55b3;box-shadow:inset 0 0 0 6px #1d55b3}.rpad.early{background:#6fa3ef;color:#06204a}.rpad.res{background:#1d55b3}
 .sto{margin-top:16px}.stoc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}.stoc b{display:block;font:800 clamp(26px,5vw,40px) "Baloo 2";color:#1d55b3;line-height:1.1}.stoc span{font-size:13px;font-weight:700;color:var(--mut)}.stob{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.stob .sgo,.stob .smiss{flex:1;min-height:72px;border-radius:16px;font:800 30px "Baloo 2";touch-action:manipulation}.sgo{background:#1d55b3;color:#fff;box-shadow:0 5px 0 #0b2a5e}.smiss{background:var(--card);color:#1d55b3;border:3px solid #1d55b3!important}@media(max-width:560px){.stoc{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.eqbox{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 16px;margin-bottom:16px;display:grid;gap:8px}.eqbox b{font:800 20px "Baloo 2"}.eqbox>span{font-size:14px;color:var(--mut);font-weight:700}
+@media(max-width:560px){.tabs .wrap{gap:2px;overflow-x:auto;padding-left:8px;padding-right:8px}.tab{padding:10px 11px;font-size:17px;white-space:nowrap}}
+.eqbox{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 16px;margin-bottom:16px;display:grid;gap:8px}.eqbox b{font:800 20px "Baloo 2"}.eqbox .opt[aria-pressed=false]{text-decoration:line-through;opacity:.75}.eqbox>span{font-size:14px;color:var(--mut);font-weight:700}
 .recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px}
 .rec{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px}.rec b{display:block;font:800 30px "Baloo 2";color:#1d55b3}.rec span{font-size:14px;font-weight:700;color:var(--mut)}
 .note{margin:18px 0 0;font-size:14px;color:var(--mut);font-weight:700}
@@ -855,7 +856,7 @@ function render(){renderTop();document.querySelectorAll('.tab').forEach(b=>b.set
  const all0=W[tab].filter(w=>!FL||w.lvl===FL),list=all0.filter(w=>wFits(w,tab)),hidden=all0.length-list.length,fo=Object.keys(FOC[tab]);if(!fo.includes(B.foc))B.foc='Mix';const pv=custom(tab,B.min,B.lvl,B.foc,'p'),nx=pv.steps.filter(s=>!s.rest&&s.k!=='warm'&&s.k!=='stretch').length;
  const opt=(attr,val,lab,on)=>`<button class="opt" type="button" data-${attr}="${val}" aria-pressed="${on}">${lab}</button>`;
  v.innerHTML=`<div class="lead"><h2>${tab==='doma'?'Trénink doma':'Trénink na zahradě'}</h2><p>${tab==='doma'?'Žebřík, švihadlo, kužely, míč a technika běhu':'Sprinty, běžecká abeceda, střelba a kličky'}</p></div>
- <div class="eqbox"><b>${tab==='doma'?'Co mám doma':'Co mám venku'}</b><div class="opts">${EQL[tab].map(q=>`<button class="opt" type="button" data-eq="${q}" aria-pressed="${EQ[tab].includes(q)}">${q}</button>`).join('')}</div><span>Trénink dne a vlastní trénink použijí jen cviky s tímhle náčiním.</span></div>
+ <div class="eqbox"><b>${tab==='doma'?'Co mám doma':'Co mám venku'}</b><div class="opts">${EQL[tab].map(q=>`<button class="opt" type="button" data-eq="${q}" aria-pressed="${EQ[tab].includes(q)}">${EQ[tab].includes(q)?'✓ ':'✕ '}${q}</button>`).join('')}</div><span>Modré = mám, šedé = nemám. Klepnutím přepneš. Trénink dne, vlastní trénink i seznam tréninků se podle toho upraví.</span></div>
  <div class="top2">${dcard(daily(tab,today()))}<div class="build"><h3>Sestav si trénink</h3>
  <div class="opts"><span>Délka</span>${[5,6,7,8,9,10].map(m=>opt('bmin',m,m+' min',B.min===m)).join('')}</div>
  <div class="opts"><span>Obtížnost</span>${[1,2,3].map(l=>opt('blvl',l,LVN[l],B.lvl===l)).join('')}</div>
