@@ -190,6 +190,12 @@ main{padding:22px max(4vw,16px) 60px}
 @media(max-width:700px){.rbot{grid-template-columns:minmax(0,1fr)}.ring{width:96px}.ring .num{font-size:40px}.demo{height:auto;aspect-ratio:166/130}.rtop{gap:12px}}
 @media(max-width:420px){.lvl{width:78px;height:88px}.lvl b{font-size:32px}.st b{font-size:24px}.tab{padding:10px 14px;font-size:18px}.dy i{width:22px;height:22px}}
 @media(prefers-reduced-motion:reduce){.wc,.bar i{transition:none}.call{animation:none}}
+.acct{margin-left:8px}.acct.on{background:rgba(255,255,255,.28)}
+#authd{border:0;border-radius:20px;padding:0;max-width:min(420px,94vw);width:100%;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}#authd::backdrop{background:rgba(4,14,40,.6)}
+.authf{display:grid;gap:12px;padding:20px}.authf h2{margin:0;font:800 28px "Baloo 2"}.authf p{margin:0;color:var(--mut);font-weight:700;font-size:15px}.authf label{display:grid;gap:4px;font-weight:800;font-size:14px;color:var(--mut)}
+.authf input{min-height:52px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 18px system-ui,sans-serif;padding:0 12px}
+.authb{display:flex;gap:8px;flex-wrap:wrap}.authb button{flex:1;min-height:52px;border-radius:12px;font:800 18px "Baloo 2";border:2px solid var(--pitch);background:var(--pitch);color:#fff;padding:0 14px}.authb button.sec{background:transparent;color:var(--ink);border-color:var(--line)}
+.amsg{min-height:1.2em;font-weight:800;font-size:15px}.amsg.err{color:#d23a3a}.amsg.ok{color:var(--pitch)}
 </style>
 </head>
 <body>
@@ -199,7 +205,7 @@ main{padding:22px max(4vw,16px) 60px}
       <div class="club"><svg class="crest" viewBox="0 0 60 70" aria-hidden="true"><defs><clipPath id="cr"><path d="M30 3 56 11v22c0 17-12 29-26 34C16 62 4 50 4 33V11Z"/></clipPath></defs><g clip-path="url(#cr)"><rect width="60" height="70" fill="#fff"/><rect x="4" width="9" height="70" fill="#1d55b3"/><rect x="22" width="9" height="70" fill="#1d55b3"/><rect x="40" width="9" height="70" fill="#1d55b3"/><circle cx="30" cy="36" r="13" fill="#fff" stroke="#0d2a5c" stroke-width="2.5"/><path d="M30 28l5 4-2 6h-6l-2-6z" fill="#0d2a5c"/></g><path d="M30 3 56 11v22c0 17-12 29-26 34C16 62 4 50 4 33V11Z" fill="none" stroke="#0b2a5e" stroke-width="3.5"/></svg><span>Hráč SK Union Vršovice</span></div>
       <h1>Kryštofův trénink</h1>
       <p>Krátké tréninky na 5 až 10 minut. Spusť, poslouchej trenéra v telefonu a sbírej body, levely a odznaky.</p>
-      <button class="voice" id="vbtn" type="button" aria-pressed="true">Hlas trenéra: zapnutý</button>
+      <button class="voice" id="vbtn" type="button" aria-pressed="true">Hlas trenéra: zapnutý</button><button class="voice acct" id="abtn" type="button">☁️ Přihlásit</button>
     </div>
     <div class="board" aria-label="Světelná tabule">
       <div class="lvl"><svg viewBox="0 0 96 108" aria-hidden="true"><path d="M48 4 88 18v34c0 26-18 44-40 52C26 96 8 78 8 52V18Z" fill="#fff" stroke="#8cc0ff" stroke-width="4"/></svg><b id="lvn">1</b></div>
@@ -222,6 +228,17 @@ main{padding:22px max(4vw,16px) 60px}
 </div></nav>
 <main><div class="sec" id="view"></div></main>
 <div class="ov" id="ov"><div class="shade" id="shade"></div><div id="ovc"></div></div>
+<dialog id="authd" aria-labelledby="authh"><form class="authf" id="authf" method="dialog">
+<h2 id="authh">Přihlášení</h2>
+<div id="aout"><p>Po přihlášení se body, tréninky a rekordy uloží do cloudu a uvidíš je na každém telefonu i počítači.</p>
+<label>E-mail<input id="aem" type="email" autocomplete="email" inputmode="email" required></label>
+<label>Heslo (aspoň 6 znaků)<input id="apw" type="password" autocomplete="current-password" minlength="6" required></label>
+<div class="authb"><button type="button" id="ain">Přihlásit</button><button type="button" class="sec" id="aup">Nový účet</button></div></div>
+<div id="ain2" hidden><p id="awho"></p><p id="async"></p><div class="authb"><button type="button" id="anow">Synchronizovat</button><button type="button" class="sec" id="aoff">Odhlásit</button></div></div>
+<div class="amsg" id="amsg" role="status"></div>
+<div class="authb"><button type="button" class="sec" id="acl">Zavřít</button></div>
+</form></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" async onload="window.ktCloud&&ktCloud()"></script>
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -793,12 +810,14 @@ const blank=()=>({v:1,sessions:[]});
 let S=blank();
 try{const j=JSON.parse(localStorage.getItem('kt_state')||'null');if(j&&Array.isArray(j.sessions))S=j}catch(e){}
 let ref=null;
+let sb=null,sbUser=null,sbBusy=false,sbLast=0;
+let pushT=null;
 const pad=n=>String(n).padStart(2,'0');
 const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const today=()=>dkey(new Date());
 const parseD=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
 const addD=(k,n)=>{const d=parseD(k);d.setDate(d.getDate()+n);return dkey(d)};
-function save(){try{localStorage.setItem('kt_state',JSON.stringify(S))}catch(e){}if(ref){ref.set(JSON.parse(JSON.stringify(S))).catch(()=>{})}}
+function save(){S.u=Date.now();try{localStorage.setItem('kt_state',JSON.stringify(S))}catch(e){}if(ref){ref.set(JSON.parse(JSON.stringify(S))).catch(()=>{})}cloudSoon()}
 const LV=[[0,'Nováček'],[150,'Talent'],[400,'Hráč akademie'],[800,'Kapitán'],[1400,'Reprezentant'],[2200,'Hvězda'],[3200,'Legenda']];
 function level(xp){let i=0;while(i+1<LV.length&&xp>=LV[i+1][0])i++;let extra=0;if(i===LV.length-1){extra=Math.floor((xp-LV[i][0])/1200)}const lo=i===LV.length-1?LV[i][0]+extra*1200:LV[i][0],hi=i===LV.length-1?lo+1200:LV[i+1][0];return{n:i+1+extra,name:LV[i][1]+(extra?' '+(extra+1):''),lo,hi}}
 const STO_XP=50;
@@ -983,6 +1002,46 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contai
 render();
 // ---------- cloud sync ----------
 (async()=>{try{const u=await window.claude?.use?.('user');const db=await window.claude?.use?.('db');if(!u||!db)return;const id=await u.id();if(!id)return;const r=db.collection('data/users/'+id).doc('progress');ref=r;r.onSnapshot(snap=>{if(snap.metadata&&snap.metadata.fromCache)return;if(snap.exists){const d=snap.data();if(d&&Array.isArray(d.sessions)){if(d.sessions.length>=S.sessions.length){S=JSON.parse(JSON.stringify(d));try{localStorage.setItem('kt_state',JSON.stringify(S))}catch(e){}if(!R0)render();else renderTop()}else save()}}else if(S.sessions.length)save()},()=>{})}catch(e){}})();
+// ---------- cloud sync (Supabase) ----------
+const SB_URL='https://onfjjpibituelretyhfb.supabase.co',SB_KEY='SUPABASE_ANON_KEY';
+const $a=id=>document.getElementById(id);
+function amsg(t,c){const m=$a('amsg');m.textContent=t||'';m.className='amsg'+(c?' '+c:'')}
+function aui(){const b=$a('abtn');if(sbUser){b.textContent='☁️ '+(sbUser.email||'').split('@')[0];b.classList.add('on')}else{b.textContent='☁️ Přihlásit';b.classList.remove('on')}
+ $a('aout').hidden=!!sbUser;$a('ain2').hidden=!sbUser;$a('authh').textContent=sbUser?'Účet':'Přihlášení';
+ if(sbUser){$a('awho').textContent='Přihlášen jako '+sbUser.email;$a('async').textContent=sbLast?'Naposledy uloženo do cloudu '+new Date(sbLast).toLocaleString('cs-CZ'):'Zatím neuloženo.'}}
+const arrMerge=(a,b)=>{const seen=new Set,o=[];(a||[]).concat(b||[]).forEach(x=>{const k=JSON.stringify(x);if(!seen.has(k)){seen.add(k);o.push(x)}});return o};
+function mergeState(l,r){const o=Object.assign({},r,l);Object.keys(Object.assign({},l,r)).forEach(k=>{if(Array.isArray(l[k])||Array.isArray(r[k]))o[k]=arrMerge(r[k],l[k])});
+ ['sessions','react','rope','shots','part','bonus'].forEach(k=>{if(Array.isArray(o[k]))o[k].sort((x,y)=>(x.t||0)-(y.t||0)||String(x.d||'').localeCompare(String(y.d||'')))});return o}
+function applyState(n){S=n;try{localStorage.setItem('kt_state',JSON.stringify(S))}catch(e){}try{render()}catch(e){try{renderTop()}catch(_){}}}
+async function cloudPush(){if(!sb||!sbUser)return;const{error}=await sb.from('progress').upsert({user_id:sbUser.id,data:S,updated_at:new Date().toISOString()});if(error)throw error;sbLast=Date.now();try{localStorage.setItem('kt_sync_uid',sbUser.id)}catch(e){}aui()}
+function cloudSoon(){if(!sb||!sbUser)return;clearTimeout(pushT);pushT=setTimeout(()=>cloudPush().catch(e=>console.warn('cloud',e)),1500)}
+async function cloudPull(){if(!sb||!sbUser||sbBusy)return;sbBusy=true;try{
+ const{data,error}=await sb.from('progress').select('data,updated_at').eq('user_id',sbUser.id).maybeSingle();if(error)throw error;
+ let linked=null;try{linked=localStorage.getItem('kt_sync_uid')}catch(e){}
+ const r=data&&data.data&&Array.isArray(data.data.sessions)?data.data:null;
+ if(!r){await cloudPush()}
+ else if(linked!==sbUser.id){const m=mergeState(S,r);m.u=Date.now();applyState(m);await cloudPush()}
+ else if((r.u||0)>(S.u||0)){applyState(r);sbLast=Date.parse(data.updated_at)||Date.now();aui()}
+ else if((S.u||0)>(r.u||0)){await cloudPush()}
+ else{sbLast=Date.parse(data.updated_at)||Date.now();aui()}
+}finally{sbBusy=false}}
+window.ktCloud=async function(){if(sb||!window.supabase||SB_KEY.indexOf('ANON')>=0&&SB_KEY.length<30)return;
+ sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'kt_auth'}});
+ sb.auth.onAuthStateChange((ev,ses)=>{const u=ses&&ses.user||null,changed=(u&&u.id)!==(sbUser&&sbUser.id);sbUser=u;aui();if(u&&changed)setTimeout(()=>cloudPull().catch(e=>{console.warn('cloud',e);amsg('Synchronizace se nepovedla: '+(e.message||e),'err')}),0)});
+ const{data}=await sb.auth.getSession();sbUser=data.session&&data.session.user||null;aui()};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')cloudPull().catch(()=>{})});
+window.addEventListener('online',()=>cloudPull().catch(()=>{}));
+const czErr=e=>{const m=(e&&e.message)||String(e);if(/Invalid login/i.test(m))return'Špatný e-mail nebo heslo.';if(/not confirmed/i.test(m))return'E-mail ještě není potvrzený. Klikni na odkaz v e-mailu.';if(/already registered|already exists/i.test(m))return'Tenhle e-mail už účet má. Zkus se přihlásit.';if(/at least 6|Password should/i.test(m))return'Heslo musí mít aspoň 6 znaků.';if(/fetch|network/i.test(m))return'Není připojení k internetu.';return m};
+$a('abtn').onclick=()=>{amsg('');aui();if(!sb)amsg('Cloud se ještě načítá nebo není dostupný. Zkus to za chvíli.','err');$a('authd').showModal()};
+$a('acl').onclick=()=>$a('authd').close();
+async function auth(up){if(!sb)return amsg('Cloud není dostupný.','err');const email=$a('aem').value.trim(),password=$a('apw').value;if(!email||password.length<6)return amsg('Vyplň e-mail a heslo (aspoň 6 znaků).','err');amsg('Moment…');
+ try{if(up){const{data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});if(error)throw error;if(!data.session){amsg('Účet je vytvořený. Potvrď ho odkazem v e-mailu a pak se přihlas.','ok');return}}
+ else{const{error}=await sb.auth.signInWithPassword({email,password});if(error)throw error}
+ $a('apw').value='';amsg('Přihlášeno. Postup se ukládá do cloudu.','ok')}catch(e){amsg(czErr(e),'err')}}
+$a('ain').onclick=()=>auth(false);$a('aup').onclick=()=>auth(true);
+$a('anow').onclick=async()=>{amsg('Synchronizuji…');try{await cloudPull();await cloudPush();amsg('Hotovo, vše je v cloudu.','ok')}catch(e){amsg(czErr(e),'err')}};
+$a('aoff').onclick=async()=>{await sb.auth.signOut();try{localStorage.removeItem('kt_sync_uid')}catch(e){}amsg('Odhlášeno. Postup zůstává i v tomto telefonu.','ok')};
+if(window.supabase)ktCloud();
 }
 </script>
 </body>
